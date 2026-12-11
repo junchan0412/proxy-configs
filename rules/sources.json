@@ -46,7 +46,7 @@
   },
   {
     "name": "douyin",
-    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/DouYin/DouYin.list",
+    "url": "https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/surge/douyin.list",
     "type": "RULE-SET"
   },
   {
@@ -187,11 +187,6 @@
   {
     "name": "asn.china",
     "url": "https://fastly.jsdelivr.net/gh/VirgilClyne/GetSomeFries@main/ruleset/ASN.China.list",
-    "type": "RULE-SET"
-  },
-  {
-    "name": "lan",
-    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list",
     "type": "RULE-SET"
   },
   {

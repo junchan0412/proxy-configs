@@ -19,7 +19,7 @@ def sections(path):
     result = {}
     current = None
     for raw in path.read_text().splitlines():
-        line = raw.strip()
+        line = re.split(r'\s+//', raw.strip(), maxsplit=1)[0]
         if line.startswith('#!include '):
             included = sections(path.parent / line.removeprefix('#!include '))
             for name, values in included.items():
@@ -76,7 +76,8 @@ def import_surge(path):
     data = sections(path)
     data['General'] = [line for line in data['General']
                        if line.split('=', 1)[0].strip() not in
-                       {'http-api', 'http-api-web-dashboard', 'http-api-tls', 'external-controller-access'}]
+                       {'http-api', 'http-api-mcp', 'http-api-web-dashboard', 'http-api-tls',
+                        'external-controller-access'}]
     data['Proxy'] = ['# 在此添加节点；也可为「机场合集」添加 policy-path=你的 Surge 订阅地址。',
                      '占位节点 = http, 127.0.0.1, 9']
     source_groups = groups(data['Proxy Group'])
@@ -125,7 +126,9 @@ def source_sets(source, refresh):
             kind = previous[slug]['type'] if url.startswith(BASE) else kind
             entries.append((url, upstream, kind, slug))
     entries = list(dict.fromkeys(entries))
-    urls = [upstream for _, upstream, _, slug in entries if refresh or not (ROOT / 'rules' / 'source' / (slug + '.list')).exists()]
+    urls = [upstream for _, upstream, kind, slug in entries
+            if refresh or not (ROOT / 'rules' / 'source' / (slug + '.list')).exists()
+            or previous.get(slug) != {'name': slug, 'url': upstream, 'type': kind}]
     with ThreadPoolExecutor(max_workers=8) as pool:
         payloads = dict(zip(urls, pool.map(download, urls)))
     result = {}
@@ -141,6 +144,9 @@ def source_sets(source, refresh):
         result[url] = (slug, active((ROOT / path).read_text()))
         manifest.append({'name': slug, 'url': upstream, 'type': kind})
     write('rules/sources.json', json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    for slug in previous.keys() - {entry['name'] for entry in manifest}:
+        for folder, suffix in [('source', '.list'), ('mihomo', '.list'), ('egern', '.yaml')]:
+            (ROOT / 'rules' / folder / (slug + suffix)).unlink(missing_ok=True)
     return result
 
 

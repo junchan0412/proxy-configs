@@ -58,7 +58,23 @@ function main(config) {
       "tplogin.cn": "system://",
       "tplinklogin.net": "system://",
       "melogin.cn": "system://",
-      "falogin.cn": "system://"
+      "falogin.cn": "system://",
+      "*.id.ui.direct": "system://",
+      "unifi.local": "system://",
+      "instant.arubanetworks.com": "system://",
+      "setmeup.arubanetworks.com": "system://",
+      "tplinkwifi.net": "system://",
+      "tendawifi.com": "system://",
+      "leike.cc": "system://",
+      "zte.home": "system://",
+      "p.to": "system://",
+      "phicomm.me": "system://",
+      "hiwifi.com": "system://",
+      "peiluyou.com": "system://",
+      "_hotspot_.m2m": "system://",
+      "hotspot.cslwifi.com": "system://",
+      "stun.l.google.com": "system://",
+      "stun?.l.google.com": "system://"
     },
     "fake-ip-filter-mode": "rule",
     "fake-ip-filter": [
@@ -113,7 +129,7 @@ function main(config) {
         "REJECT"
       ],
       "include-all": true,
-      "filter": "(?:^(?=.*(?:(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇯🇵|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇰🇷|韩国|韓國|首尔|首爾|\\bKR\\b|Korea)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)",
+      "filter": "^(?=.*(?:^(?!.*ikuuu).*))(?=(?:^(?=.*(?:(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇯🇵|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇰🇷|韩国|韓國|首尔|首爾|\\bKR\\b|Korea)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)).*",
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
@@ -138,6 +154,7 @@ function main(config) {
         "账号出口",
         "REJECT"
       ],
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png",
       "hidden": false
     },
     {
@@ -265,6 +282,7 @@ function main(config) {
       "interval": 300,
       "lazy": true,
       "tolerance": 50,
+      "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/01Country/taiwan(2).png",
       "hidden": true
     },
     {
@@ -334,6 +352,19 @@ function main(config) {
       "hidden": true
     },
     {
+      "name": "账号-日本",
+      "type": "fallback",
+      "proxies": [
+        "REJECT"
+      ],
+      "include-all": true,
+      "filter": "(?:^(?=.*(?:(🇯🇵|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 600,
+      "lazy": true,
+      "hidden": true
+    },
+    {
       "name": "账号-美国",
       "type": "fallback",
       "proxies": [
@@ -353,10 +384,11 @@ function main(config) {
       "proxies": [
         "账号-新加坡",
         "账号-台湾",
+        "账号-日本",
         "账号-美国",
         "REJECT"
       ],
-      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_Safari.png",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png",
       "hidden": false
     },
     {
@@ -714,15 +746,6 @@ function main(config) {
       "path": "./rules/asn.china.list",
       "proxy": "DIRECT"
     },
-    "lan": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/lan.list",
-      "path": "./rules/lan.list",
-      "proxy": "DIRECT"
-    },
     "cncidr-resolve": {
       "type": "http",
       "behavior": "classical",
@@ -753,6 +776,7 @@ function main(config) {
     "RULE-SET,ai-suite,AI,no-resolve",
     "RULE-SET,ai,AI,no-resolve",
     "RULE-SET,gits,国际基础服务,no-resolve",
+    "DOMAIN,speed.cloudflare.com,SpeedTest",
     "RULE-SET,private,DIRECT,no-resolve",
     "OR,((DST-PORT,25),(DST-PORT,110),(DST-PORT,143),(DST-PORT,465),(DST-PORT,587)),DIRECT",
     "AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com),(DOMAIN-SUFFIX,pool.ntp.org))),(DST-PORT,123)),DIRECT",
@@ -787,7 +811,6 @@ function main(config) {
     "RULE-SET,proxy,PROXY,no-resolve",
     "RULE-SET,domestic,DIRECT,no-resolve",
     "RULE-SET,asn.china,DIRECT,no-resolve",
-    "RULE-SET,lan,DIRECT,no-resolve",
     "RULE-SET,cncidr-resolve,DIRECT,no-resolve",
     "GEOIP,CN,DIRECT,no-resolve",
     "MATCH,兜底"

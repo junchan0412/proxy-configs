@@ -88,10 +88,10 @@ Loon 保留独立的分流方案：默认使用 Cloudflare DoH，国内主要域
 | 策略组 | 用途与默认选择 |
 |---|---|
 | `PROXY` | 普通代理入口，默认 `Auto` |
-| `Auto` | 香港、台湾、新加坡、日本、美国、韩国节点的自动选择 |
+| `Auto` | 香港、台湾、新加坡、日本、美国、韩国节点的自动选择，排除名称含 `ikuuu` 的节点 |
 | `兜底` | 未命中规则的流量，默认 `PROXY`，可手动切换为 `DIRECT` |
-| `账号出口` | 手选新加坡、台湾或美国的账号池，默认新加坡 |
-| `账号-新加坡` / `账号-台湾` / `账号-美国` | 只在选定地区的节点之间故障转移 |
+| `账号出口` | 手选新加坡、台湾、日本或美国的账号池，默认新加坡 |
+| `账号-新加坡` / `账号-台湾` / `账号-日本` / `账号-美国` | 只在选定地区的节点之间故障转移 |
 | `AI` / `国际基础服务` | 默认使用 `账号出口` |
 | `国际社媒` | 默认 `PROXY`，也可选择 `账号出口` |
 | `Emby` | 从订阅节点中自动选线，供自定义规则使用 |
@@ -118,6 +118,8 @@ Surge 的预匹配拦截优先执行，其余规则按配置顺序匹配：
 
 公共规则保存在 `rules/source/`；Mihomo 和 Egern 使用各自原生格式的规则文件。Quantumult X 使用一份带策略名称的 `routing.list`，保留规则之间的相对位置。规则来源记录在 [rules/sources.json](rules/sources.json)。
 
+`speed.cloudflare.com` 在通用 Cloudflare 规则之前交给 `SpeedTest`。路由器管理域名和 Google STUN 域名按 Surge 的 Host 设置使用系统 DNS。
+
 ## 维护
 
 公共分流源为 [surge/Surge.conf](surge/Surge.conf)。修改它后，在仓库根目录运行：
@@ -127,6 +129,8 @@ python3 scripts/generate.py
 ```
 
 需要 Python 3.9+ 和 Ruby；脚本使用标准库。此命令更新四种客户端配置、Mihomo 覆写和原生规则文件。
+
+导入时会清除行尾注释，更新来源发生变化的规则快照，并移除不再引用的规则文件。
 
 刷新上游规则快照：
 
@@ -144,6 +148,15 @@ python3 scripts/generate.py \
 ```
 
 `根配置/` 和 `private-backup/` 保留本机配置，已加入 Git 忽略。公开配置中的订阅需要由使用者自行填写；本机节点密钥、控制接口和 MITM 证书不随模板发布。
+
+校验导入逻辑与 Mihomo 原生规则加载：
+
+```sh
+python3 -m unittest discover -s tests
+python3 scripts/check-native.py /path/to/mihomo
+```
+
+已有 `Country.mmdb` 和 `ASN.mmdb` 时，可追加 `--geodata-dir /path/to/geodata` 使用本地数据库。
 
 ## 已知差异
 

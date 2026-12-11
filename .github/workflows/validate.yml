@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check source import and rule snapshots
+        run: python3 -m unittest discover -s tests
       - name: Parse YAML
         run: ruby -ryaml -e 'ARGV.each { |path| YAML.load_file(path) }' mihomo/*.yaml egern/egern.yaml rules/egern/*.yaml
       - name: Check published profiles match the source
@@ -22,17 +24,19 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          pattern = re.compile(r'psk=|ca-p12\s*=\s*\S+|ca-passphrase\s*=\s*\S+|sub\.store/download|http-api\s*=|external-controller-access\s*=')
+          pattern = re.compile(r'psk=|ca-p12\s*=\s*\S+|ca-passphrase\s*=\s*\S+|sub\.store/download|http-api(?:-mcp|-tls|-web-dashboard)?\s*=|external-controller-access\s*=')
           matches = [str(path) for folder in ['surge', 'loon', 'mihomo', 'shadowrocket', 'quantumultx', 'egern']
                      for path in Path(folder).rglob('*') if path.is_file() and pattern.search(path.read_text())]
           if matches:
               raise SystemExit('Credentials found in: ' + ', '.join(matches))
           print('Public credential scan passed')
           PY
-      - name: Install Mihomo
+      - name: Install Mihomo and geodata
         run: |
           curl -fsSL https://github.com/MetaCubeX/mihomo/releases/download/v1.19.33/mihomo-linux-amd64-v1.19.33.gz -o /tmp/mihomo.gz
           gzip -d /tmp/mihomo.gz
           chmod +x /tmp/mihomo
+          curl -fsSL https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb -o /tmp/Country.mmdb
+          curl -fsSL https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/GeoLite2-ASN.mmdb -o /tmp/ASN.mmdb
       - name: Check Mihomo with local rule files
-        run: python3 scripts/check-native.py /tmp/mihomo
+        run: python3 scripts/check-native.py /tmp/mihomo --geodata-dir /tmp
