@@ -154,14 +154,14 @@ python3 scripts/check-native.py /path/to/mihomo
 
 已有 `Country.mmdb` 和 `ASN.mmdb` 时，可追加 `--geodata-dir /path/to/geodata` 使用本地数据库。
 
-## 已知差异
+## 已知差异与原生适配
 
-- Surge 的 Smart 组会按站点粘性和线路健康情况择优；Mihomo、Shadowrocket、Quantumult X、Loon 使用延迟测试组；Egern 使用原生 Smart 算法。
-- QUIC 拦截规则在 Surge 使用 `PROTOCOL,UDP/QUIC` + `REJECT-NO-DROP`，在 Mihomo 自动转换为 `NETWORK,UDP` + `REJECT`，在 Egern 使用原生 `protocol: udp/quic` + `REJECT`，在 Shadowrocket/Loon 转换为 `PROTOCOL,UDP` + `REJECT`。
-- Mihomo 不支持 Surge 的 URL 正则与 User-Agent 规则（快照中有 41 条 `URL-REGEX` 与 15 条 `USER-AGENT` 未参与 Mihomo 分流，详见 [rules/unsupported.json](rules/unsupported.json)）。
-- Quantumult X 不支持逻辑规则（`AND`/`OR`）、进程规则与 URL 规则，保留域名、IP、ASN、GeoIP 和 User-Agent 规则。
-- Egern 的规则快照不包含 120 条进程规则，端口、协议与域名逻辑规则使用原生 `and` / `or` 表达。
-- URL 重写与请求头重写在 Surge、Shadowrocket、Quantumult X 和 Egern 中提供；HTTPS 重写需在客户端内自行创建并信任 MITM 证书。
+- **订阅容器与代理集差异**：Surge 需要通过 `[Proxy Group]` 中的 `机场合集`/`账号合集` 挂载 `policy-path`；Mihomo、Shadowrocket、Quantumult X 和 Loon 均在顶层原生管理订阅/代理集，因此**不生成多余的 `机场合集` 与 `账号合集` 策略组**，改由各客户端原生过滤机制直接从订阅池筛选节点。Egern 因通过策略组 `urls` 挂载订阅，仅保留 1 个隐藏的 `机场合集` 挂载点（移除 `账号合集`），且仅在叶子组启用 `flatten`。
+- **账号出口与 AI 稳定策略**：Surge 使用支持站点粘性的 Smart 组；Mihomo、Shadowrocket、Loon、Egern 对 `账号-*` 与 `AI全解锁` 采用原生 `fallback`（Quantumult X 采用原生 `available`），保证账号/AI 固定首台健康节点不因延迟抖动乱跳 IP、仅在失效时自动容灾；日常地区组、`Auto`、`Emby自动` 仍按延迟择优（Egern 使用原生 Smart）。
+- **正则精准筛选**：Mihomo 使用原生 `filter` + `exclude-filter`（无前瞻嵌套）；所有非 Surge 客户端的 `账号出口` 与 `AI` 均自动剔除香港、澳门、中国回国、俄罗斯、`ikuuu` 及套餐信息行，同时不误杀 `广港IEPL 日本` 等中转前缀节点，并支持自动识别 `GPT`/`Gemini`/`Claude`/`AI`/`家宽`/`住宅`/`原生`/`ISP` 节点。
+- **QUIC 拦截规则**：Surge 使用 `PROTOCOL,UDP/QUIC` + `REJECT-NO-DROP`，Mihomo 自动转换为 `NETWORK,UDP` + `REJECT`，Egern 使用原生 `protocol: udp/quic` + `REJECT`，Shadowrocket/Loon 转换为 `PROTOCOL,UDP` + `REJECT`。
+- **规则类型支持范围**：Mihomo 不支持 `URL-REGEX` 与 `USER-AGENT`（快照中省略 41 条 URL 与 15 条 UA 规则，详见 [rules/unsupported.json](rules/unsupported.json)）；Quantumult X 不支持逻辑规则（`AND`/`OR`）、进程规则与 URL 规则；Egern 快照不含 120 条进程规则，逻辑规则以原生 `and`/`or` 表达。
+- **重写与 MITM**：URL 重写与请求头重写在 Surge、Shadowrocket、Quantumult X 和 Egern 中提供；HTTPS 重写需在客户端内自行创建并信任 MITM 证书。
 
 ## 参考与许可
 

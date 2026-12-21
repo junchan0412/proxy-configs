@@ -29,47 +29,41 @@ bypass-tun = 0.0.0.0/8,127.0.0.0/8,169.254.0.0/16,224.0.0.0/4,255.255.255.255/32
 
 
 [Remote Filter]
-全球节点 = NameRegex, FilterKey = "^(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*"
-账号节点 = NameRegex, FilterKey = "^(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-香港节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-台湾节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-新加坡节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-日本节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-美国节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-欧洲节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-账号-日本节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
-账号-美国节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
-账号-新加坡节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
-账号-欧洲节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
-账号-台湾节点 = NameRegex, FilterKey = "^(?=(?!.*ikuuu).*(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+香港节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港)"
+台湾节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+新加坡节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)"
+日本节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+美国节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b)"
+欧洲节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+账号节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇸🇬|新加坡|Singapore|\\bSG\\b|SGP|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+AI节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z]))"
+全部节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*"
 
 [Proxy Group]
 PROXY = select,Auto,香港,台湾,新加坡,日本,美国,欧洲,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
 账号出口 = select,账号-日本,账号-美国,账号-新加坡,账号-欧洲,账号-台湾,REJECT,账号节点,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
 兜底 = select,PROXY,DIRECT,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
-AI = select,AI全解锁,账号出口,账号-日本,账号-美国,账号-欧洲,账号-新加坡,账号-台湾,REJECT,账号-日本节点,账号-美国节点,账号-欧洲节点,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
+AI = select,AI全解锁,账号出口,账号-日本,账号-美国,账号-欧洲,账号-新加坡,账号-台湾,REJECT,AI节点,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
 国际基础服务 = select,账号出口,PROXY,账号-日本,账号-美国,账号-新加坡,账号-欧洲,账号-台湾,REJECT,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
 国际媒体 = select,PROXY,香港,台湾,新加坡,日本,美国,欧洲,账号出口,REJECT,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
 国际社媒 = select,PROXY,账号出口,香港,台湾,新加坡,日本,美国,欧洲,REJECT,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meta.png
 Emby = select,Emby自动,香港,新加坡,台湾,日本,PROXY,DIRECT,REJECT,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
 Game = select,PROXY,香港,日本,新加坡,台湾,美国,欧洲,DIRECT,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_GameCenter.png
-SpeedTest = select,DIRECT,PROXY,REJECT,全球节点,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/speedtest(3).png
-机场合集 = select,REJECT,全球节点
-账号合集 = select,REJECT,账号节点
+SpeedTest = select,DIRECT,PROXY,REJECT,全部节点,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/speedtest(3).png
 Auto = url-test,香港节点,台湾节点,新加坡节点,日本节点,美国节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
 Emby自动 = url-test,香港节点,新加坡节点,台湾节点,日本节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
-AI全解锁 = url-test,账号-日本节点,账号-美国节点,账号-欧洲节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
+AI全解锁 = fallback,AI节点,interval = 300,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
 香港 = url-test,香港节点,interval = 300,tolerance = 50
 台湾 = url-test,台湾节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/01Country/taiwan(2).png
 新加坡 = url-test,新加坡节点,interval = 300,tolerance = 50
 日本 = url-test,日本节点,interval = 300,tolerance = 50
 美国 = url-test,美国节点,interval = 300,tolerance = 50
 欧洲 = url-test,欧洲节点,interval = 300,tolerance = 50
-账号-日本 = url-test,账号-日本节点,interval = 300,tolerance = 50
-账号-美国 = url-test,账号-美国节点,interval = 300,tolerance = 50,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png
-账号-新加坡 = url-test,账号-新加坡节点,interval = 300,tolerance = 50,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
-账号-欧洲 = url-test,账号-欧洲节点,interval = 300,tolerance = 50
-账号-台湾 = url-test,账号-台湾节点,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
+账号-日本 = fallback,日本节点,interval = 300
+账号-美国 = fallback,美国节点,interval = 300,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png
+账号-新加坡 = fallback,新加坡节点,interval = 300,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
+账号-欧洲 = fallback,欧洲节点,interval = 300
+账号-台湾 = fallback,台湾节点,interval = 300,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
 
 [Rule]
 DEST-PORT,53,REJECT

@@ -135,7 +135,10 @@ proxy-groups:
   - 账号-台湾
   - REJECT
   include-all: true
-  filter: "^(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
   hidden: false
 - name: 兜底
@@ -157,9 +160,10 @@ proxy-groups:
   - 账号-台湾
   - REJECT
   include-all: true
-  filter: "^(?:(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-    States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
-    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*)"
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b|\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z]))"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
   hidden: false
 - name: 国际基础服务
@@ -236,28 +240,15 @@ proxy-groups:
   - PROXY
   - REJECT
   include-all: true
-  filter: "^(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*"
+  exclude-filter: "(?i)(官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/speedtest(3).png
   hidden: false
-- name: 机场合集
-  type: select
-  proxies:
-  - REJECT
-  include-all: true
-  filter: "^(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*"
-  hidden: true
-- name: 账号合集
-  type: select
-  proxies:
-  - REJECT
-  include-all: true
-  filter: "^(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
-  hidden: true
 - name: Auto
   type: url-test
   include-all: true
-  filter: "^(?:(?=(?!.*ikuuu).*(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-    States|\\bUSA\\b|\\bUS\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)"
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
@@ -267,7 +258,8 @@ proxy-groups:
 - name: Emby自动
   type: url-test
   include-all: true
-  filter: "^(?:(?=(?!.*ikuuu).*(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)"
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
@@ -275,21 +267,22 @@ proxy-groups:
   icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
   hidden: true
 - name: AI全解锁
-  type: url-test
+  type: fallback
   include-all: true
-  filter: "^(?:(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-    States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
-    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*)"
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b|\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z]))"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
-  tolerance: 50
   icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
   hidden: true
 - name: 香港
   type: url-test
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
@@ -298,7 +291,8 @@ proxy-groups:
 - name: 台湾
   type: url-test
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+  filter: "(?i)(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
@@ -308,7 +302,8 @@ proxy-groups:
 - name: 新加坡
   type: url-test
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+  filter: "(?i)(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
@@ -317,7 +312,8 @@ proxy-groups:
 - name: 日本
   type: url-test
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
@@ -326,8 +322,9 @@ proxy-groups:
 - name: 美国
   type: url-test
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-    States|\\bUSA\\b|\\bUS\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+  filter: "(?i)(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
@@ -336,61 +333,62 @@ proxy-groups:
 - name: 欧洲
   type: url-test
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
-    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+  filter: "(?i)(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
   hidden: true
 - name: 账号-日本
-  type: url-test
+  type: fallback
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
-  tolerance: 50
   hidden: true
 - name: 账号-美国
-  type: url-test
+  type: fallback
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-    States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+  filter: "(?i)(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
-  tolerance: 50
   icon: https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png
   hidden: true
 - name: 账号-新加坡
-  type: url-test
+  type: fallback
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+  filter: "(?i)(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
-  tolerance: 50
   icon: https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
   hidden: true
 - name: 账号-欧洲
-  type: url-test
+  type: fallback
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
-    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+  filter: "(?i)(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
-  tolerance: 50
   hidden: true
 - name: 账号-台湾
-  type: url-test
+  type: fallback
   include-all: true
-  filter: "^(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+  filter: "(?i)(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
-  tolerance: 50
   icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
   hidden: true
 rule-providers:

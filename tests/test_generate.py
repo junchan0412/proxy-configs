@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -61,6 +62,50 @@ class SourceImportTests(unittest.TestCase):
             self.assertNotIn('policy-regex-filter', parsed['AI全解锁'][2])
             self.assertEqual(parsed['AI全解锁'][2]['include-other-group'], generate.PUBLIC_AI_REGIONS)
             self.assertEqual(generate.mapping(public['MITM']), {'hostname': 'g.cn, api.abema.io'})
+
+
+class NonSurgeNativeAdaptationTests(unittest.TestCase):
+    def test_semantic_filters_handle_transit_names_ai_tags_and_exclusions(self):
+        ai_inc, ai_exc = generate.group_filter_spec('AI全解锁')
+        ai_rx = re.compile(generate.combine_regex(ai_inc, ai_exc))
+        # Should match JP/US/EU, transit-prefixed JP, and non-HK residential/AI-tagged nodes.
+        for name in [
+            '🇯🇵 JP-01 飞鸟云',
+            '广港IEPL 日本 01',
+            '🇺🇸 US-26 Enzonic [GPT|Gemini|Claude]',
+            '🇬🇧 Britain 01',
+            '🇪🇺 EU-01 Enzonic',
+            '🇸🇬 SG-02 家宽',
+        ]:
+            self.assertRegex(name, ai_rx)
+        # Should reject HK (even with residential tag), Taiwan/Dubai (contains 'ai'), CN/MO/RU, ikuuu, junk.
+        for name in [
+            '🇭🇰 HK-01 良心云',
+            '港01 家宽',
+            '🇹🇼 Taiwan 01',
+            '🇦🇪 Dubai 01',
+            '🇸🇬 SG-01 飞鸟云',
+            '🇯🇵 JP-19 ikuuu',
+            '🇲🇴 澳门 01',
+            '🇨🇳 回国 01',
+            '🇷🇺 俄罗斯 01',
+            '剩余流量：100 GB',
+        ]:
+            self.assertNotRegex(name, ai_rx)
+
+        hk_inc, hk_exc = generate.group_filter_spec('香港')
+        hk_rx = re.compile(generate.combine_regex(hk_inc, hk_exc))
+        self.assertRegex('🇭🇰 HK-01 良心云', hk_rx)
+        self.assertRegex('港01 良心云', hk_rx)
+        self.assertNotRegex('广港IEPL 日本 01', hk_rx)
+        self.assertNotRegex('深港专线 新加坡 01', hk_rx)
+
+    def test_sticky_failover_classification(self):
+        self.assertTrue(generate.is_sticky_failover_group('AI全解锁'))
+        self.assertTrue(generate.is_sticky_failover_group('账号-日本'))
+        self.assertFalse(generate.is_sticky_failover_group('日本'))
+        self.assertFalse(generate.is_sticky_failover_group('Auto'))
+        self.assertFalse(generate.is_sticky_failover_group('Emby自动'))
 
 
 class RuleSnapshotTests(unittest.TestCase):

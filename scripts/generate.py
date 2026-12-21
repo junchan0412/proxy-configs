@@ -15,6 +15,95 @@ CDN = 'https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/'
 
 PUBLIC_AI_REGIONS = '账号-日本, 账号-美国, 账号-欧洲'
 
+# Semantic node-matching primitives for non-Surge clients (no Surge pool wrapper groups).
+JUNK_EXCLUDE = (
+    r'官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|'
+    r'防失联|电报|文档|签到|白嫖网|维护|用户|https?://|'
+    r'\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\b'
+)
+CLEAN_EXCLUDE = r'ikuuu|' + JUNK_EXCLUDE
+NON_HK_EXCLUDE = (
+    r'🇭🇰|香港|虚通|HKG|\bHK\b|Hong\s?Kong|(?:^|[\s\-_|])港|'
+    r'🇲🇴|澳门|澳門|\bMO\b|Macau|'
+    r'🇨🇳|中国|中國|回国|'
+    r'🇷🇺|俄罗斯|俄羅斯|\bRU\b|Russia|'
+    + CLEAN_EXCLUDE
+)
+
+REGION_PATTERNS = {
+    '香港': r'🇭🇰|香港|虚通|HKG|\bHK\b|Hong\s?Kong|(?:^|[\s\-_|])港',
+    '台湾': r'🇹🇼|台湾|臺灣|台北|台中|高雄|\bTW\b|Taipei|Taiwan',
+    '新加坡': r'🇸🇬|新加坡|Singapore|\bSG\b|SGP',
+    '日本': r'🇯🇵|日本|东京|大阪|埼玉|\bJP\b|Japan',
+    '美国': (
+        r'🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|'
+        r'芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|'
+        r'费利蒙|圣克拉拉|United States|\bUSA\b|\bUS\b'
+    ),
+    '欧洲': (
+        r'🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|'
+        r'欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|'
+        r'伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|'
+        r'Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|'
+        r'\bEU\b|\bUK\b|\bGB\b|\bDE\b|\bNL\b|\bFR\b'
+    ),
+}
+
+AI_TAG_PATTERN = (
+    r'ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|'
+    r'(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z])'
+)
+
+SURGE_POOL_GROUPS = {'机场合集', '账号合集'}
+ACCOUNT_REGION_GROUPS = {'账号-日本', '账号-美国', '账号-新加坡', '账号-欧洲', '账号-台湾'}
+
+
+def union_patterns(*patterns):
+    return '|'.join(patterns)
+
+
+AUTO_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '台湾', '新加坡', '日本', '美国')))
+EMBY_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '新加坡', '台湾', '日本')))
+ACCOUNT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '新加坡', '欧洲', '台湾')))
+AI_UNLOCK_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲')), AI_TAG_PATTERN)
+AI_SELECT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲', '新加坡', '台湾')), AI_TAG_PATTERN)
+
+
+def combine_regex(include_pat, exclude_pat):
+    """Build a single-layer case-insensitive PCRE/ICU regex for clients without separate exclude-filter."""
+    if include_pat and exclude_pat:
+        return '(?i)^(?!.*(?:' + exclude_pat + ')).*(?:' + include_pat + ')'
+    if exclude_pat:
+        return '(?i)^(?!.*(?:' + exclude_pat + ')).*'
+    return '(?i)(?:' + include_pat + ')'
+
+
+def group_filter_spec(name):
+    """Return (include_pat, exclude_pat) for a non-Surge dynamic group, or (None, None) if static."""
+    if name in REGION_PATTERNS:
+        return REGION_PATTERNS[name], CLEAN_EXCLUDE
+    if name in ACCOUNT_REGION_GROUPS:
+        region = name.removeprefix('账号-')
+        return REGION_PATTERNS[region], NON_HK_EXCLUDE
+    if name == 'Auto':
+        return AUTO_INCLUDE, CLEAN_EXCLUDE
+    if name == 'Emby自动':
+        return EMBY_INCLUDE, CLEAN_EXCLUDE
+    if name == 'AI全解锁':
+        return AI_UNLOCK_INCLUDE, NON_HK_EXCLUDE
+    if name == '账号出口':
+        return ACCOUNT_INCLUDE, NON_HK_EXCLUDE
+    if name == 'AI':
+        return AI_SELECT_INCLUDE, NON_HK_EXCLUDE
+    if name == 'SpeedTest':
+        return None, JUNK_EXCLUDE
+    return None, None
+
+
+def is_sticky_failover_group(name):
+    """Account regions and AI全解锁 use failover (fallback/available) on non-Surge clients to keep egress IP sticky."""
+    return name in ACCOUNT_REGION_GROUPS or name == 'AI全解锁'
+
 
 def sections(path):
     result = {}
@@ -89,7 +178,7 @@ def import_surge(path):
             'external-controller-access',
         }
     ]
-    data['Proxy'] = ['# 在此添加节点；也可为「机场合集」添加 policy-path=你的 Surge 订阅地址。']
+    data['Proxy'] = []
     source_groups = groups(data['Proxy Group'])
     names = set(source_groups) | {'DIRECT', 'REJECT'}
     public_groups = []
@@ -101,13 +190,9 @@ def import_surge(path):
             attrs['include-all-proxies'] = '1'
             attrs.pop('update-interval', None)
         elif name == '账号合集':
-            # Public single-subscription fallback: inherit from 机场合集 while keeping
-            # the option to replace with a dedicated clean-node policy-path.
             attrs['include-other-group'] = '机场合集'
             attrs.pop('update-interval', None)
         elif name == 'AI全解锁':
-            # Remove private Sub-Store Gemini rename tag dependency for public templates;
-            # fall back to non-HK clean account regions so one subscription works out of the box.
             attrs.pop('policy-regex-filter', None)
             attrs['include-other-group'] = PUBLIC_AI_REGIONS
         parts = [kind] + members + [format_attr(key, value) for key, value in attrs.items()]
@@ -182,28 +267,6 @@ def ordered_rules(source, sets):
     return pre + regular
 
 
-def lookahead(pattern):
-    if pattern.startswith('^'):
-        return '(?=' + pattern[1:] + ')'
-    return '(?=.*(?:' + pattern + '))'
-
-
-def node_filter(name, spec):
-    _, _, attrs = spec[name]
-    own = attrs.get('policy-regex-filter')
-    includes = [item.strip() for item in attrs.get('include-other-group', '').split(',') if item.strip()]
-    if includes:
-        children = [node_filter(child, spec) for child in includes]
-        unique = list(dict.fromkeys(children))
-        child_pat = unique[0] if len(unique) == 1 else '^(?:' + '|'.join(c.lstrip('^') for c in unique) + ')'
-        if own:
-            if own == child_pat:
-                return own
-            return '^' + lookahead(own) + lookahead(child_pat) + '.*'
-        return child_pat
-    return own or '.*'
-
-
 def expanded_rules(rules, sets):
     by_slug = {slug: lines for slug, lines in sets.values()}
     for line in rules:
@@ -236,23 +299,36 @@ def translate_udp_rule(line, network_token, reject_policy):
 
 
 def mihomo(source, rules, sets):
+    """Generate native Mihomo config: no Surge pool groups, native filter/exclude-filter, fallback for sticky accounts."""
     general = mapping(source['General'])
     spec = groups(source['Proxy Group'])
     node_groups = []
     for name, (kind, members, attrs) in spec.items():
-        group = {'name': name, 'type': {'smart': 'url-test'}.get(kind, kind)}
+        if name in SURGE_POOL_GROUPS:
+            continue
+        inc_pat, exc_pat = group_filter_spec(name)
+        if kind == 'select':
+            mh_type = 'select'
+        elif is_sticky_failover_group(name):
+            mh_type = 'fallback'
+        else:
+            mh_type = {'smart': 'url-test'}.get(kind, kind)
+        group = {'name': name, 'type': mh_type}
         if members:
-            group['proxies'] = list(members)
-        if kind != 'select' or attrs.get('include-other-group') or name == '机场合集':
+            group['proxies'] = [m for m in members if m not in SURGE_POOL_GROUPS]
+        if inc_pat is not None or exc_pat is not None:
             group['include-all'] = True
-            group['filter'] = node_filter(name, spec)
-        if kind != 'select':
+            if inc_pat:
+                group['filter'] = '(?i)(' + inc_pat + ')'
+            if exc_pat:
+                group['exclude-filter'] = '(?i)(' + exc_pat + ')'
+        if mh_type != 'select':
             group.update(
                 url=general['proxy-test-url'],
                 interval=int(attrs.get('interval', '300')),
                 lazy=True,
             )
-            if kind == 'smart':
+            if mh_type == 'url-test':
                 group['tolerance'] = int(attrs.get('tolerance', '50'))
         icon = attrs.get('icon-url', '')
         if icon.startswith('https://'):
@@ -334,6 +410,7 @@ def mihomo(source, rules, sets):
 
 
 def shadowrocket(source, rules):
+    """Generate native Shadowrocket config: no Surge pool groups, fallback for sticky accounts, single-layer regexes."""
     general = mapping(source['General'])
     spec = groups(source['Proxy Group'])
     sr_rules = [translate_udp_rule(line, 'PROTOCOL,UDP', 'REJECT') for line in rules]
@@ -358,18 +435,27 @@ def shadowrocket(source, rules):
         ],
     }
     for name, (kind, members, attrs) in spec.items():
-        kind = {'smart': 'url-test'}.get(kind, kind)
-        parts = [kind] + members
-        if kind != 'select' or attrs.get('include-other-group') or name == '机场合集':
-            parts += ['policy-regex-filter=' + node_filter(name, spec)]
-        if kind != 'select':
+        if name in SURGE_POOL_GROUPS:
+            continue
+        inc_pat, exc_pat = group_filter_spec(name)
+        if kind == 'select':
+            sr_kind = 'select'
+        elif is_sticky_failover_group(name):
+            sr_kind = 'fallback'
+        else:
+            sr_kind = {'smart': 'url-test'}.get(kind, kind)
+        clean_members = [m for m in members if m not in SURGE_POOL_GROUPS]
+        parts = [sr_kind] + clean_members
+        if inc_pat is not None or exc_pat is not None:
+            parts.append('policy-regex-filter=' + combine_regex(inc_pat, exc_pat))
+        if sr_kind != 'select':
             parts += [
                 'url=' + general['proxy-test-url'],
                 'interval=' + attrs.get('interval', '300'),
                 'timeout=' + general['test-timeout'],
             ]
-            if kind == 'url-test':
-                parts += ['tolerance=' + attrs.get('tolerance', '50')]
+            if sr_kind == 'url-test':
+                parts.append('tolerance=' + attrs.get('tolerance', '50'))
         data['Proxy Group'].append(name + ' = ' + ', '.join(parts))
     for index, line in enumerate(source['Header Rewrite']):
         _, pattern, _, _, _ = line.split()
@@ -381,16 +467,25 @@ def shadowrocket(source, rules):
 
 
 def quantumultx(source, rules, sets):
+    """Generate native Quantumult X config: no Surge pool groups, available for sticky accounts, direct server_remote filtering."""
     general = mapping(source['General'])
     spec = groups(source['Proxy Group'])
     builtin = lambda name: {'DIRECT': 'direct', 'REJECT': 'reject', 'REJECT-NO-DROP': 'reject'}.get(name, name)
     policies = []
     for name, (kind, members, attrs) in spec.items():
-        dynamic = attrs.get('include-other-group') or attrs.get('policy-regex-filter') or name == '机场合集'
-        policy_kind = 'available' if kind == 'fallback' else 'static' if kind == 'select' else 'url-latency-benchmark'
-        parts = [name] + [builtin(member) for member in members]
-        if dynamic:
-            parts += ['resource-tag-regex=.*', 'server-tag-regex=' + node_filter(name, spec)]
+        if name in SURGE_POOL_GROUPS:
+            continue
+        inc_pat, exc_pat = group_filter_spec(name)
+        if kind == 'select':
+            policy_kind = 'static'
+        elif is_sticky_failover_group(name) or kind == 'fallback':
+            policy_kind = 'available'
+        else:
+            policy_kind = 'url-latency-benchmark'
+        clean_members = [builtin(m) for m in members if m not in SURGE_POOL_GROUPS]
+        parts = [name] + clean_members
+        if inc_pat is not None or exc_pat is not None:
+            parts += ['resource-tag-regex=.*', 'server-tag-regex=' + combine_regex(inc_pat, exc_pat)]
         if policy_kind == 'url-latency-benchmark':
             parts += ['check-interval=' + attrs.get('interval', '300'), 'tolerance=' + attrs.get('tolerance', '50')]
         icon = attrs.get('icon-url', '')
@@ -495,31 +590,58 @@ def egern_condition(text):
 
 
 def egern(source, rules, sets):
+    """Generate native Egern config: single hidden subscription mount (no 账号合集), flatten only on leaf groups, fallback for sticky accounts."""
     general = mapping(source['General'])
     spec = groups(source['Proxy Group'])
     policy_groups = []
     for name, (kind, members, attrs) in spec.items():
-        entry = {'name': name, 'policies': members.copy(), 'hidden': attrs.get('hidden') == '1'}
-        includes = [part.strip() for part in attrs.get('include-other-group', '').split(',') if part.strip()]
-        if includes:
-            entry['policies'] += [inc for inc in includes if inc not in entry['policies']]
-            entry['flatten'] = True
-            pat = node_filter(name, spec)
-            entry['filter'] = '(?:^REJECT$|' + pat + ')' if 'REJECT' in members else pat
-        if kind == 'fallback':
-            entry['interval'] = int(attrs.get('interval', '600'))
-        if kind == 'smart' and attrs.get('policy-priority'):
-            entry['priorities'] = dict(
-                (item.rsplit(':', 1)[0], float(item.rsplit(':', 1)[1]))
-                for item in attrs['policy-priority'].split(';')
-            )
+        if name == '账号合集':
+            continue
+        inc_pat, exc_pat = group_filter_spec(name)
+        if name == '机场合集':
+            eg_kind = 'select'
+            entry = {
+                'name': '机场合集',
+                'policies': ['REJECT'],
+                'filter': combine_regex(None, JUNK_EXCLUDE),
+                'hidden': True,
+                'icon': 'globe',
+                'latency_test_url': general['proxy-test-url'],
+            }
+            policy_groups.append({eg_kind: entry})
+            continue
+
+        if kind == 'select':
+            eg_kind = 'select'
+            clean_members = [m for m in members if m not in SURGE_POOL_GROUPS]
+            if name == 'SpeedTest':
+                # In Egern, avoid flatten:true on select groups that contain sub-groups (it flattens ALL sub-groups).
+                clean_members = ['DIRECT', 'PROXY', '香港', '台湾', '新加坡', '日本', '美国', '欧洲', 'REJECT']
+            entry = {'name': name, 'policies': clean_members, 'hidden': attrs.get('hidden') == '1'}
+        else:
+            eg_kind = 'fallback' if is_sticky_failover_group(name) else kind
+            entry = {
+                'name': name,
+                'policies': ['机场合集'],
+                'flatten': True,
+                'filter': combine_regex(inc_pat, exc_pat),
+                'hidden': attrs.get('hidden') == '1',
+            }
+            if eg_kind == 'fallback':
+                entry['interval'] = int(attrs.get('interval', '300'))
+            if eg_kind == 'smart' and attrs.get('policy-priority'):
+                entry['priorities'] = dict(
+                    (item.rsplit(':', 1)[0], float(item.rsplit(':', 1)[1]))
+                    for item in attrs['policy-priority'].split(';')
+                )
+
         entry['latency_test_url'] = general['proxy-test-url']
         icon = attrs.get('icon-url', '')
         if icon.startswith('https://'):
             entry['icon'] = icon
         elif icon.startswith('EMOJI::'):
             entry['icon'] = 'globe'
-        policy_groups.append({kind: entry})
+        policy_groups.append({eg_kind: entry})
 
     omitted = Counter()
     for slug, entries in sets.values():
@@ -599,71 +721,63 @@ def egern(source, rules, sets):
     return dict(omitted)
 
 
-def loon_filters(spec):
-    """Build Loon Remote Filter entries matching each Surge dynamic group."""
-    filters = {}
-    pool_filter = {}
-    for name, (kind, members, attrs) in spec.items():
-        if name == '机场合集':
-            filters['全球节点'] = node_filter(name, spec)
-            pool_filter[name] = '全球节点'
-        elif name == '账号合集':
-            filters['账号节点'] = node_filter(name, spec)
-            pool_filter[name] = '账号节点'
-        elif attrs.get('policy-regex-filter'):
-            filter_name = name + '节点'
-            filters[filter_name] = node_filter(name, spec)
-            pool_filter[name] = filter_name
-    return filters, pool_filter
-
-
-def loon_expand_includes(includes, spec, pool_filter):
-    expanded = []
-    for inc in includes:
-        if inc in pool_filter:
-            target = pool_filter[inc]
-            if target not in expanded:
-                expanded.append(target)
-        elif inc in spec and spec[inc][2].get('include-other-group'):
-            sub_includes = [p.strip() for p in spec[inc][2]['include-other-group'].split(',') if p.strip()]
-            for item in loon_expand_includes(sub_includes, spec, pool_filter):
-                if item not in expanded:
-                    expanded.append(item)
-        elif inc not in expanded:
-            expanded.append(inc)
-    return expanded
-
-
 def loon_groups(source):
+    """Build native Loon Remote Filters (9 clean filters) and Proxy Groups (no Surge pool groups, fallback for sticky accounts)."""
     spec = groups(source['Proxy Group'])
-    filters, pool_filter = loon_filters(spec)
+    filter_defs = {
+        '香港节点': combine_regex(REGION_PATTERNS['香港'], CLEAN_EXCLUDE),
+        '台湾节点': combine_regex(REGION_PATTERNS['台湾'], CLEAN_EXCLUDE),
+        '新加坡节点': combine_regex(REGION_PATTERNS['新加坡'], CLEAN_EXCLUDE),
+        '日本节点': combine_regex(REGION_PATTERNS['日本'], CLEAN_EXCLUDE),
+        '美国节点': combine_regex(REGION_PATTERNS['美国'], CLEAN_EXCLUDE),
+        '欧洲节点': combine_regex(REGION_PATTERNS['欧洲'], CLEAN_EXCLUDE),
+        '账号节点': combine_regex(ACCOUNT_INCLUDE, NON_HK_EXCLUDE),
+        'AI节点': combine_regex(AI_UNLOCK_INCLUDE, NON_HK_EXCLUDE),
+        '全部节点': combine_regex(None, JUNK_EXCLUDE),
+    }
+
     result = []
     for name, (kind, members, attrs) in spec.items():
-        loon_kind = {'smart': 'url-test'}.get(kind, kind)
-        expanded = list(members)
-        includes = [part.strip() for part in attrs.get('include-other-group', '').split(',') if part.strip()]
-        if name in pool_filter and kind != 'select':
-            expanded.append(pool_filter[name])
-        elif name == '机场合集':
-            expanded.append('全球节点')
-        elif name == '账号合集':
+        if name in SURGE_POOL_GROUPS:
+            continue
+        if kind == 'select':
+            loon_kind = 'select'
+        elif is_sticky_failover_group(name):
+            loon_kind = 'fallback'
+        else:
+            loon_kind = {'smart': 'url-test'}.get(kind, kind)
+
+        expanded = [m for m in members if m not in SURGE_POOL_GROUPS]
+        if name in REGION_PATTERNS:
+            expanded.append(name + '节点')
+        elif name in ACCOUNT_REGION_GROUPS:
+            expanded.append(name.removeprefix('账号-') + '节点')
+        elif name == 'Auto':
+            expanded += ['香港节点', '台湾节点', '新加坡节点', '日本节点', '美国节点']
+        elif name == 'Emby自动':
+            expanded += ['香港节点', '新加坡节点', '台湾节点', '日本节点']
+        elif name == 'AI全解锁':
+            expanded.append('AI节点')
+        elif name == '账号出口':
             expanded.append('账号节点')
-        elif includes:
-            for item in loon_expand_includes(includes, spec, pool_filter):
-                if item not in expanded:
-                    expanded.append(item)
+        elif name == 'AI':
+            expanded.append('AI节点')
+        elif name == 'SpeedTest':
+            expanded.append('全部节点')
+
         parts = [loon_kind] + expanded
         if loon_kind != 'select':
-            parts += ['interval = ' + attrs.get('interval', '300')]
-            if kind == 'smart' or attrs.get('tolerance'):
-                parts += ['tolerance = ' + attrs.get('tolerance', '50')]
+            parts.append('interval = ' + attrs.get('interval', '300'))
+            if loon_kind == 'url-test':
+                parts.append('tolerance = ' + attrs.get('tolerance', '50'))
         icon = attrs.get('icon-url', '')
         if icon.startswith('https://'):
-            parts += ['img-url = ' + icon]
+            parts.append('img-url = ' + icon)
         result.append(name + ' = ' + ','.join(parts))
+
     remote_filters = [
-        name + ' = NameRegex, FilterKey = ' + json.dumps(pattern, ensure_ascii=False)
-        for name, pattern in filters.items()
+        fname + ' = NameRegex, FilterKey = ' + json.dumps(pattern, ensure_ascii=False)
+        for fname, pattern in filter_defs.items()
     ]
     return result, remote_filters
 
@@ -699,7 +813,6 @@ def loon(source, rules, template_path):
     data['Rule'] = ['DEST-PORT,53,REJECT'] + loon_rules
     data['Remote Rule'] = []
 
-    # Merge Surge Host entries not already present in Loon Host.
     loon_host = mapping(data.get('Host', []))
     for host, value in mapping(source['Host']).items():
         loon_host.setdefault(host, value)
