@@ -4,7 +4,7 @@ hijack_dns:
 - "*"
 geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
 proxy_latency_test_url: http://cp.cloudflare.com/generate_204
-direct_latency_test_url: http://connectivitycheck.gstatic.com/generate_204
+direct_latency_test_url: http://connectivitycheck.platform.hicloud.com/generate_204
 real_ip_domains:
 - "*.msftncsi.com"
 - "*.msftconnecttest.com"
@@ -89,6 +89,9 @@ dns:
       match: "*.bilibili.com"
       value: https://1.12.12.12/dns-query
   - domain_wildcard:
+      match: "*.hdslb.com"
+      value: https://1.12.12.12/dns-query
+  - domain_wildcard:
       match: hdslb.com
       value: https://1.12.12.12/dns-query
   - domain_wildcard:
@@ -111,15 +114,6 @@ dns:
       value: https://1.12.12.12/dns-query
   - domain_wildcard:
       match: "*.xiaomi.com"
-      value: https://1.12.12.12/dns-query
-  - domain_wildcard:
-      match: dl.google.com
-      value: https://1.12.12.12/dns-query
-  - domain_wildcard:
-      match: dl.l.google.com
-      value: https://1.12.12.12/dns-query
-  - domain_wildcard:
-      match: update.googleapis.com
       value: https://1.12.12.12/dns-query
   - domain_wildcard:
       match: amplifi.lan
@@ -220,11 +214,6 @@ dns:
   - domain_wildcard:
       match: "*"
       value: 默认DNS
-proxies:
-- http:
-    name: 占位节点
-    server: 127.0.0.1
-    port: 9
 policy_groups:
 - select:
     name: PROXY
@@ -235,33 +224,25 @@ policy_groups:
     - 新加坡
     - 日本
     - 美国
-    - 韩国
-    - 英国
+    - 欧洲
     hidden: false
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
-- smart:
-    name: Auto
+- select:
+    name: 账号出口
     policies:
-    - 占位节点
-    - 香港
-    - 台湾
-    - 新加坡
-    - 日本
-    - 美国
-    - 韩国
+    - 账号-日本
+    - 账号-美国
+    - 账号-新加坡
+    - 账号-欧洲
+    - 账号-台湾
+    - REJECT
+    - 账号合集
     hidden: false
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:^(?!.*ikuuu).*))(?=(?:^(?=.*(?:(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong
-      Kong|HongKong)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-      States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(\U0001F1F0\U0001F1F7|韩国|韓國|首尔|首爾|\\bKR\\b|Korea)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)).*)"
-    priorities:
-      "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK)": 0.7
-      "(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore)": 0.8
-      "(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai)": 0.9
-      "(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪)": 0.95
+    filter: "(?:^REJECT$|^(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)"
     latency_test_url: http://cp.cloudflare.com/generate_204
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
 - select:
     name: 兜底
     policies:
@@ -271,54 +252,91 @@ policy_groups:
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
 - select:
+    name: AI
+    policies:
+    - AI全解锁
+    - 账号出口
+    - 账号-日本
+    - 账号-美国
+    - 账号-欧洲
+    - 账号-新加坡
+    - 账号-台湾
+    - REJECT
+    hidden: false
+    flatten: true
+    filter: "(?:^REJECT$|^(?:(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+      States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*))"
+    latency_test_url: http://cp.cloudflare.com/generate_204
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
+- select:
     name: 国际基础服务
     policies:
     - 账号出口
+    - PROXY
+    - 账号-日本
+    - 账号-美国
+    - 账号-新加坡
+    - 账号-欧洲
+    - 账号-台湾
     - REJECT
     hidden: false
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
 - select:
-    name: AI
+    name: 国际媒体
     policies:
+    - PROXY
+    - 香港
+    - 台湾
+    - 新加坡
+    - 日本
+    - 美国
+    - 欧洲
     - 账号出口
     - REJECT
     hidden: false
     latency_test_url: http://cp.cloudflare.com/generate_204
-    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
 - select:
     name: 国际社媒
     policies:
     - PROXY
     - 账号出口
+    - 香港
+    - 台湾
+    - 新加坡
+    - 日本
+    - 美国
+    - 欧洲
     - REJECT
     hidden: false
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meta.png
-- smart:
+- select:
     name: Emby
     policies:
-    - 占位节点
-    - 机场合集
+    - Emby自动
+    - 香港
+    - 新加坡
+    - 台湾
+    - 日本
+    - PROXY
+    - DIRECT
+    - REJECT
     hidden: false
-    flatten: true
-    filter: "(?:^REJECT$|^占位节点$|(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*))"
-    priorities:
-      "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK)": 0.7
-      "(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore)": 0.8
-      "(\U0001F1F0\U0001F1F7|韩国|韩|KR|Korea|South Korea)": 0.9
-      "(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai)": 0.95
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
 - select:
     name: Game
     policies:
+    - PROXY
     - 香港
     - 日本
-    - 美国
+    - 新加坡
     - 台湾
-    - Auto
-    - PROXY
+    - 美国
+    - 欧洲
     - DIRECT
     hidden: false
     latency_test_url: http://cp.cloudflare.com/generate_204
@@ -326,162 +344,189 @@ policy_groups:
 - select:
     name: SpeedTest
     policies:
-    - 测速节点
     - DIRECT
+    - PROXY
+    - REJECT
+    - 机场合集
     hidden: false
+    flatten: true
+    filter: "(?:^REJECT$|^(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/speedtest(3).png
 - select:
     name: 机场合集
     policies:
     - REJECT
-    - 占位节点
     hidden: true
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: globe
-- smart:
-    name: 新加坡
+- select:
+    name: 账号合集
     policies:
-    - 占位节点
+    - REJECT
     - 机场合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)"
+    filter: "(?:^REJECT$|^(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: globe
 - smart:
-    name: 日本
+    name: Auto
     policies:
-    - 占位节点
-    - 机场合集
+    - 香港
+    - 台湾
+    - 新加坡
+    - 日本
+    - 美国
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)"
+    filter: "^(?:(?=(?!.*ikuuu).*(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+      States|\\bUSA\\b|\\bUS\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)"
+    priorities:
+      "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK)": 0.7
+      "(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore)": 0.8
+      "(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai)": 0.9
+      "(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪)": 0.95
     latency_test_url: http://cp.cloudflare.com/generate_204
-    icon: globe
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+- smart:
+    name: Emby自动
+    policies:
+    - 香港
+    - 新加坡
+    - 台湾
+    - 日本
+    hidden: true
+    flatten: true
+    filter: "^(?:(?=(?!.*ikuuu).*(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)"
+    priorities:
+      "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK)": 0.7
+      "(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore)": 0.8
+      "(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai)": 0.9
+      "(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪)": 0.95
+    latency_test_url: http://cp.cloudflare.com/generate_204
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
+- smart:
+    name: AI全解锁
+    policies:
+    - 账号-日本
+    - 账号-美国
+    - 账号-欧洲
+    hidden: true
+    flatten: true
+    filter: "^(?:(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+      States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*)"
+    priorities:
+      "(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪)": 0.85
+      "(\U0001F1FA\U0001F1F8|美国|美國|US|United States)": 0.95
+      "(\U0001F1EA\U0001F1FA|欧洲|歐洲|EU|Europe)": 1.1
+    latency_test_url: http://cp.cloudflare.com/generate_204
+    icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
 - smart:
     name: 香港
     policies:
-    - 占位节点
     - 机场合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong
-      Kong|HongKong)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)"
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1ED\U0001F1F0|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: globe
 - smart:
     name: 台湾
     policies:
-    - 占位节点
     - 机场合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)"
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/01Country/taiwan(2).png
-- select:
-    name: 韩国
+- smart:
+    name: 新加坡
     policies:
-    - REJECT
     - 机场合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:(\U0001F1F0\U0001F1F7|韩国|韓國|首尔|首爾|\\bKR\\b|Korea)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)"
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
+    latency_test_url: http://cp.cloudflare.com/generate_204
+    icon: globe
+- smart:
+    name: 日本
+    policies:
+    - 机场合集
+    hidden: true
+    flatten: true
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: globe
 - smart:
     name: 美国
     policies:
-    - 占位节点
     - 机场合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-      States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)"
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+      States|\\bUSA\\b|\\bUS\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: globe
 - smart:
-    name: 英国
+    name: 欧洲
     policies:
-    - 占位节点
     - 机场合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|^(?=.*(?:(\U0001F1EC\U0001F1E7|英国|英國|英格兰|英格蘭|London|United
-      Kingdom|\\bUK\\b|\\bGB\\b|Britain|British)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)"
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: globe
-- fallback:
-    name: 账号-新加坡
-    policies:
-    - REJECT
-    - 新加坡
-    hidden: true
-    flatten: true
-    filter: "(?:^REJECT$|^占位节点$|(?:^(?=.*(?:(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*))"
-    interval: 600
-    latency_test_url: http://cp.cloudflare.com/generate_204
-    icon: https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
-- fallback:
-    name: 账号-台湾
-    policies:
-    - REJECT
-    - 台湾
-    hidden: true
-    flatten: true
-    filter: "(?:^REJECT$|^占位节点$|(?:^(?=.*(?:(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*))"
-    interval: 600
-    latency_test_url: http://cp.cloudflare.com/generate_204
-    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
-- fallback:
+- smart:
     name: 账号-日本
     policies:
-    - REJECT
-    - 日本
+    - 账号合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|(?:^(?=.*(?:(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*))"
-    interval: 600
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: globe
-- fallback:
+- smart:
     name: 账号-美国
     policies:
-    - REJECT
-    - 美国
+    - 账号合集
     hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|(?:^(?=.*(?:(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-      States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*))"
-    interval: 600
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+      States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png
-- select:
-    name: 账号出口
+- smart:
+    name: 账号-新加坡
     policies:
-    - 账号-新加坡
-    - 账号-台湾
-    - 账号-日本
-    - 账号-美国
-    - REJECT
-    hidden: false
-    latency_test_url: http://cp.cloudflare.com/generate_204
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
-- select:
-    name: 测速节点
-    policies:
-    - REJECT
-    - 机场合集
-    hidden: false
+    - 账号合集
+    hidden: true
     flatten: true
-    filter: "(?:^REJECT$|^占位节点$|(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*))"
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
     latency_test_url: http://cp.cloudflare.com/generate_204
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png
+    icon: https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
+- smart:
+    name: 账号-欧洲
+    policies:
+    - 账号合集
+    hidden: true
+    flatten: true
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+    latency_test_url: http://cp.cloudflare.com/generate_204
+    icon: globe
+- smart:
+    name: 账号-台湾
+    policies:
+    - 账号合集
+    hidden: true
+    flatten: true
+    filter: "^(?=(?!.*ikuuu).*(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*"
+    latency_test_url: http://cp.cloudflare.com/generate_204
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
 rules:
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/adblock.yaml
-    policy: REJECT
 - domain:
     match: dns.google
     policy: REJECT
@@ -523,24 +568,58 @@ rules:
     match: 120.53.53.53/32
     policy: DIRECT
     no_resolve: true
+- and:
+    match:
+    - or:
+        match:
+        - protocol:
+            match: udp
+        - protocol:
+            match: quic
+    - dest_port:
+        match: '443'
+    - or:
+        match:
+        - domain_suffix:
+            match: google.com
+        - domain_suffix:
+            match: googleapis.com
+        - domain_suffix:
+            match: gstatic.com
+        - domain_suffix:
+            match: googleusercontent.com
+        - domain_suffix:
+            match: youtube.com
+        - domain_suffix:
+            match: googlevideo.com
+        - domain_suffix:
+            match: ytimg.com
+        - domain_suffix:
+            match: ggpht.com
+        - domain_suffix:
+            match: gvt1.com
+        - domain_suffix:
+            match: gvt2.com
+        - domain_suffix:
+            match: gateway.icloud.com
+        - domain_suffix:
+            match: openai.com
+        - domain_suffix:
+            match: chatgpt.com
+        - domain_suffix:
+            match: oaistatic.com
+        - domain_suffix:
+            match: oaiusercontent.com
+        - domain_suffix:
+            match: claude.ai
+        - domain_suffix:
+            match: anthropic.com
+        - domain_suffix:
+            match: perplexity.ai
+    policy: REJECT
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/apns.yaml
-    policy: DIRECT
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/apple-cn.yaml
-    policy: DIRECT
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/ai-suite.yaml
-    policy: AI
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/ai.yaml
-    policy: AI
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/gits.yaml
-    policy: 国际基础服务
-- domain:
-    match: speed.cloudflare.com
-    policy: SpeedTest
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/adblock.yaml
+    policy: REJECT
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/private.yaml
     policy: DIRECT
@@ -571,35 +650,179 @@ rules:
         match: '123'
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/chinamax_all_no_resolve.yaml
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/apns.yaml
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/oracle.yaml
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/apple-cn.yaml
     policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/douyin.yaml
-    policy: DIRECT
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/ai.yaml
+    policy: AI
+- domain_suffix:
+    match: augment.com
+    policy: AI
+- domain_suffix:
+    match: augmentcode.com
+    policy: AI
+- domain_suffix:
+    match: grokusercontent.com
+    policy: AI
+- domain:
+    match: accounts.spacex.ai
+    policy: AI
+- domain:
+    match: openaiapi-site.azureedge.net
+    policy: AI
+- domain:
+    match: chat.openai.com.cdn.cloudflare.net
+    policy: AI
+- domain:
+    match: cdn.openaimerge.com
+    policy: AI
+- domain_suffix:
+    match: udify.app
+    policy: AI
+- domain_suffix:
+    match: traeapi.us
+    policy: AI
+- domain:
+    match: trae-api-sg.mchost.guru
+    policy: AI
+- domain:
+    match: trae-api-us.mchost.guru
+    policy: AI
+- domain_suffix:
+    match: yt3.googleusercontent.com
+    policy: 国际媒体
+- domain_suffix:
+    match: wide-youtube.l.google.com
+    policy: 国际媒体
+- domain_suffix:
+    match: withyoutube.com
+    policy: 国际媒体
+- domain_suffix:
+    match: youtube
+    policy: 国际媒体
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/paypal.yaml
-    policy: DIRECT
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/youtube.yaml
+    policy: 国际媒体
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/socialmedia-cn.yaml
-    policy: DIRECT
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/spotify.yaml
+    policy: 国际媒体
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/dmca.yaml
-    policy: DIRECT
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/netflix.yaml
+    policy: 国际媒体
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/cdn.yaml
-    policy: DIRECT
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/disney.yaml
+    policy: 国际媒体
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/games-cn.yaml
-    policy: DIRECT
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/twitch.yaml
+    policy: 国际媒体
+- domain_suffix:
+    match: static.microsoft
+    policy: PROXY
+- domain_suffix:
+    match: download.microsoft.com
+    policy: PROXY
+- domain_suffix:
+    match: download.visualstudio.microsoft.com
+    policy: PROXY
+- domain_suffix:
+    match: vscode.download.prss.microsoft.com
+    policy: PROXY
+- domain:
+    match: objects.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: release-assets.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: github-releases.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: raw.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: codeload.github.com
+    policy: PROXY
+- domain:
+    match: storage.googleapis.com
+    policy: PROXY
+- domain_suffix:
+    match: dl.google.com
+    policy: PROXY
+- domain_suffix:
+    match: edgedl.me.gvt1.com
+    policy: PROXY
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/games.yaml
-    policy: Game
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/google-fcm.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/google.yaml
+    policy: 国际基础服务
+- domain_suffix:
+    match: google
+    policy: 国际基础服务
+- domain_suffix:
+    match: ggpht.com
+    policy: 国际基础服务
+- domain_suffix:
+    match: ggpht.cn
+    policy: 国际基础服务
+- domain_suffix:
+    match: gvt1.com
+    policy: 国际基础服务
+- domain_suffix:
+    match: gvt2.com
+    policy: 国际基础服务
+- domain_suffix:
+    match: firebase.com
+    policy: 国际基础服务
+- domain_suffix:
+    match: app-measurement.com
+    policy: 国际基础服务
+- domain_suffix:
+    match: googleadservices.com
+    policy: 国际基础服务
+- domain:
+    match: speed.cloudflare.com
+    policy: SpeedTest
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/speedtest.yaml
     policy: SpeedTest
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/gits.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/cloudflare.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/paypal.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/notion.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/wikipedia.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/dropbox.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/aol.yaml
+    policy: 国际基础服务
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/telegram.yaml
+    policy: 国际社媒
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/socialmedia.yaml
+    policy: 国际社媒
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/forum.yaml
+    policy: 国际社媒
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/pornhub.yaml
+    policy: 国际社媒
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/apple-tv.yaml
     policy: DIRECT
@@ -616,41 +839,11 @@ rules:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/microsoft.yaml
     policy: 国际基础服务
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/google-fcm.yaml
-    policy: 国际基础服务
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/games-cn.yaml
+    policy: DIRECT
 - rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/google.yaml
-    policy: 国际基础服务
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/cloudflare.yaml
-    policy: 国际基础服务
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/telegram.yaml
-    policy: 国际社媒
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/socialmedia.yaml
-    policy: 国际社媒
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/forum.yaml
-    policy: 国际社媒
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/youtube.yaml
-    policy: 国际社媒
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/pornhub.yaml
-    policy: 国际社媒
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/notion.yaml
-    policy: 国际基础服务
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/wikipedia.yaml
-    policy: 国际基础服务
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/dropbox.yaml
-    policy: 国际基础服务
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/aol.yaml
-    policy: 国际基础服务
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/games.yaml
+    policy: Game
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/gfw.yaml
     policy: PROXY
@@ -658,18 +851,29 @@ rules:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/proxy.yaml
     policy: PROXY
 - rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/chinamax_domain.yaml
+    policy: DIRECT
+- rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/domestic.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/oracle.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/douyin.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/socialmedia-cn.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/dmca.yaml
     policy: DIRECT
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/asn.china.yaml
     policy: DIRECT
-- rule_set:
-    match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/cncidr-resolve.yaml
-    policy: DIRECT
 - geoip:
     match: CN
     policy: DIRECT
-    no_resolve: true
 - default:
     policy: 兜底
 url_rewrites:
@@ -678,39 +882,6 @@ url_rewrites:
   status_code: 302
 - match: "^https?://(?:ditu|maps)\\.google\\.cn(?=/|$)(.*)$"
   location: https://maps.google.com$1
-  status_code: 302
-- match: "^http://(?:www\\.)?taobao\\.com/(.*)$"
-  location: https://taobao.com/$1
-  status_code: 302
-- match: "^https://www\\.taobao\\.com/(.*)$"
-  location: https://taobao.com/$1
-  status_code: 302
-- match: "^http://(?:www\\.)?jd\\.com/(.*)$"
-  location: https://www.jd.com/$1
-  status_code: 302
-- match: "^https://jd\\.com/(.*)$"
-  location: https://www.jd.com/$1
-  status_code: 302
-- match: "^http://(?:www\\.)?mi\\.com/(.*)$"
-  location: https://www.mi.com/$1
-  status_code: 302
-- match: "^https://mi\\.com/(.*)$"
-  location: https://www.mi.com/$1
-  status_code: 302
-- match: "^http://you\\.163\\.com/(.*)$"
-  location: https://you.163.com/$1
-  status_code: 302
-- match: "^http://(?:www\\.)?suning\\.com/(.*)$"
-  location: https://suning.com/$1
-  status_code: 302
-- match: "^https://www\\.suning\\.com/(.*)$"
-  location: https://suning.com/$1
-  status_code: 302
-- match: "^http://(?:www\\.)?yhd\\.com/(.*)$"
-  location: https://yhd.com/$1
-  status_code: 302
-- match: "^https://www\\.yhd\\.com/(.*)$"
-  location: https://yhd.com/$1
   status_code: 302
 - match: "^https?://api\\.abema\\.io/v\\d/ip/check"
   location: http://reject/
@@ -734,15 +905,6 @@ mitm:
     - www.google.cn
     - ditu.google.cn
     - maps.google.cn
-    - www.taobao.com
-    - taobao.com
-    - jd.com
-    - mi.com
-    - www.suning.com
-    - www.yhd.com
     - api.abema.io
-    - github.com
-    - raw.githubusercontent.com
-    - gist.githubusercontent.com
     excludes:
     - "*.icloud.com"

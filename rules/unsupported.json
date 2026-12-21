@@ -1,15 +1,15 @@
 {
   "Mihomo": {
     "URL-REGEX": 41,
-    "USER-AGENT": 74
+    "USER-AGENT": 15
   },
   "Quantumult X": {
+    "AND": 2,
     "URL-REGEX": 41,
     "OR": 1,
-    "AND": 1,
-    "PROCESS-NAME": 127
+    "PROCESS-NAME": 120
   },
   "Egern": {
-    "PROCESS-NAME": 127
+    "PROCESS-NAME": 120
   }
 }

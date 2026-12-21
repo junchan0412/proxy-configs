@@ -26,7 +26,7 @@ class SourceImportTests(unittest.TestCase):
                 '*.example.com': 'server:https://223.5.5.5/dns-query',
             })
 
-    def test_import_removes_private_controller_node_and_certificate(self):
+    def test_import_removes_private_data_placeholders_and_adapts_public_pools(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / 'private.conf'
@@ -36,17 +36,31 @@ class SourceImportTests(unittest.TestCase):
                 'http-api-web-dashboard = true\nexternal-controller-access = test\n'
                 'dns-server = 223.5.5.5\n'
                 '[Proxy]\nPrivate = snell, example.test, 443, psk=test\n'
-                '[Proxy Group]\n机场合集 = select, Private, REJECT, '
-                'policy-path=https://example.test/private-subscription\n'
-                '[MITM]\nhostname = example.test\nca-p12 = test\nca-passphrase = test\n')
+                '[Proxy Group]\n'
+                '机场合集 = select, Private, REJECT, '
+                'policy-path=https://example.test/private-subscription, update-interval=3600\n'
+                '账号合集 = select, REJECT, '
+                'policy-path=https://example.test/account-subscription, update-interval=-1\n'
+                'AI全解锁 = smart, policy-regex-filter=^(?!.*ikuuu).*Gemini.*, include-other-group=账号合集\n'
+                '[Rule]\nFINAL,DIRECT\n'
+                '[Host]\n'
+                '[URL Rewrite]\n'
+                '[Header Rewrite]\n'
+                '[MITM]\nhostname = g.cn, api.abema.io\nca-p12 = test\nca-passphrase = test\n'
+                '[Script]\ntask = type=cron,cronexp=0 0 * * *,script-path=https://example.test/a.js\n')
             with patch.object(generate, 'ROOT', root):
                 generate.import_surge(source)
             public = generate.sections(root / 'surge/Surge.conf')
             self.assertEqual(public['General'], ['dns-server = 223.5.5.5'])
-            self.assertEqual(public['Proxy'], ['占位节点 = http, 127.0.0.1, 9'])
-            self.assertNotIn('policy-path', public['Proxy Group'][0])
-            self.assertEqual(generate.groups(public['Proxy Group'])['机场合集'][1], ['REJECT'])
-            self.assertFalse({'ca-p12', 'ca-passphrase'} & generate.mapping(public['MITM']).keys())
+            self.assertEqual(public['Proxy'], [])
+            self.assertEqual(public['Script'], [])
+            parsed = generate.groups(public['Proxy Group'])
+            self.assertNotIn('policy-path', parsed['机场合集'][2])
+            self.assertEqual(parsed['机场合集'][2]['include-all-proxies'], '1')
+            self.assertEqual(parsed['账号合集'][2]['include-other-group'], '机场合集')
+            self.assertNotIn('policy-regex-filter', parsed['AI全解锁'][2])
+            self.assertEqual(parsed['AI全解锁'][2]['include-other-group'], generate.PUBLIC_AI_REGIONS)
+            self.assertEqual(generate.mapping(public['MITM']), {'hostname': 'g.cn, api.abema.io'})
 
 
 class RuleSnapshotTests(unittest.TestCase):
@@ -75,6 +89,17 @@ class RuleSnapshotTests(unittest.TestCase):
                 download.assert_not_called()
             for folder, suffix in [('source', '.list'), ('mihomo', '.list'), ('egern', '.yaml')]:
                 self.assertFalse((root / 'rules' / folder / ('obsolete' + suffix)).exists())
+
+    def test_udp_quic_rule_translation(self):
+        rule = 'AND,((OR,((PROTOCOL,UDP), (PROTOCOL,QUIC))), (DEST-PORT,443), (DOMAIN-SUFFIX,google.com)),REJECT-NO-DROP'
+        self.assertEqual(
+            generate.translate_udp_rule(rule, 'NETWORK,UDP', 'REJECT').replace('DEST-PORT,', 'DST-PORT,'),
+            'AND,((NETWORK,UDP), (DST-PORT,443), (DOMAIN-SUFFIX,google.com)),REJECT',
+        )
+        self.assertEqual(
+            generate.translate_udp_rule(rule, 'PROTOCOL,UDP', 'REJECT'),
+            'AND,((PROTOCOL,UDP), (DEST-PORT,443), (DOMAIN-SUFFIX,google.com)),REJECT',
+        )
 
 
 if __name__ == '__main__':

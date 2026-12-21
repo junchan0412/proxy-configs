@@ -32,6 +32,7 @@ function main(config) {
       "*.jd.com": "https://1.12.12.12/dns-query",
       "*.tencent.com": "https://1.12.12.12/dns-query",
       "*.bilibili.com": "https://1.12.12.12/dns-query",
+      "*.hdslb.com": "https://1.12.12.12/dns-query",
       "hdslb.com": "https://1.12.12.12/dns-query",
       "*.163.com": "https://1.12.12.12/dns-query",
       "*.126.com": "https://1.12.12.12/dns-query",
@@ -40,9 +41,6 @@ function main(config) {
       "*.netease.com": "https://1.12.12.12/dns-query",
       "*.mi.com": "https://1.12.12.12/dns-query",
       "*.xiaomi.com": "https://1.12.12.12/dns-query",
-      "dl.google.com": "https://1.12.12.12/dns-query",
-      "dl.l.google.com": "https://1.12.12.12/dns-query",
-      "update.googleapis.com": "https://1.12.12.12/dns-query",
       "amplifi.lan": "system://",
       "router.synology.com": "system://",
       "sila.razer.com": "system://",
@@ -116,25 +114,25 @@ function main(config) {
         "新加坡",
         "日本",
         "美国",
-        "韩国",
-        "英国"
+        "欧洲"
       ],
       "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png",
       "hidden": false
     },
     {
-      "name": "Auto",
-      "type": "url-test",
+      "name": "账号出口",
+      "type": "select",
       "proxies": [
+        "账号-日本",
+        "账号-美国",
+        "账号-新加坡",
+        "账号-欧洲",
+        "账号-台湾",
         "REJECT"
       ],
       "include-all": true,
-      "filter": "^(?=.*(?:^(?!.*ikuuu).*))(?=(?:^(?=.*(?:(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇯🇵|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*|^(?=.*(?:(🇰🇷|韩国|韓國|首尔|首爾|\\bKR\\b|Korea)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)).*",
-      "url": "http://cp.cloudflare.com/generate_204",
-      "interval": 300,
-      "lazy": true,
-      "tolerance": 50,
-      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png",
+      "filter": "^(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png",
       "hidden": false
     },
     {
@@ -148,23 +146,54 @@ function main(config) {
       "hidden": false
     },
     {
+      "name": "AI",
+      "type": "select",
+      "proxies": [
+        "AI全解锁",
+        "账号出口",
+        "账号-日本",
+        "账号-美国",
+        "账号-欧洲",
+        "账号-新加坡",
+        "账号-台湾",
+        "REJECT"
+      ],
+      "include-all": true,
+      "filter": "^(?:(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*)",
+      "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png",
+      "hidden": false
+    },
+    {
       "name": "国际基础服务",
       "type": "select",
       "proxies": [
         "账号出口",
+        "PROXY",
+        "账号-日本",
+        "账号-美国",
+        "账号-新加坡",
+        "账号-欧洲",
+        "账号-台湾",
         "REJECT"
       ],
       "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png",
       "hidden": false
     },
     {
-      "name": "AI",
+      "name": "国际媒体",
       "type": "select",
       "proxies": [
+        "PROXY",
+        "香港",
+        "台湾",
+        "新加坡",
+        "日本",
+        "美国",
+        "欧洲",
         "账号出口",
         "REJECT"
       ],
-      "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png",
       "hidden": false
     },
     {
@@ -173,6 +202,12 @@ function main(config) {
       "proxies": [
         "PROXY",
         "账号出口",
+        "香港",
+        "台湾",
+        "新加坡",
+        "日本",
+        "美国",
+        "欧洲",
         "REJECT"
       ],
       "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meta.png",
@@ -180,16 +215,17 @@ function main(config) {
     },
     {
       "name": "Emby",
-      "type": "url-test",
+      "type": "select",
       "proxies": [
+        "Emby自动",
+        "香港",
+        "新加坡",
+        "台湾",
+        "日本",
+        "PROXY",
+        "DIRECT",
         "REJECT"
       ],
-      "include-all": true,
-      "filter": "(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)",
-      "url": "http://cp.cloudflare.com/generate_204",
-      "interval": 300,
-      "lazy": true,
-      "tolerance": 50,
       "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png",
       "hidden": false
     },
@@ -197,12 +233,13 @@ function main(config) {
       "name": "Game",
       "type": "select",
       "proxies": [
+        "PROXY",
         "香港",
         "日本",
-        "美国",
+        "新加坡",
         "台湾",
-        "Auto",
-        "PROXY",
+        "美国",
+        "欧洲",
         "DIRECT"
       ],
       "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_GameCenter.png",
@@ -212,9 +249,12 @@ function main(config) {
       "name": "SpeedTest",
       "type": "select",
       "proxies": [
-        "测速节点",
-        "DIRECT"
+        "DIRECT",
+        "PROXY",
+        "REJECT"
       ],
+      "include-all": true,
+      "filter": "^(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*",
       "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/speedtest(3).png",
       "hidden": false
     },
@@ -225,45 +265,60 @@ function main(config) {
         "REJECT"
       ],
       "include-all": true,
-      "filter": "^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*",
+      "filter": "^(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*",
       "hidden": true
     },
     {
-      "name": "新加坡",
-      "type": "url-test",
+      "name": "账号合集",
+      "type": "select",
       "proxies": [
         "REJECT"
       ],
       "include-all": true,
-      "filter": "^(?=.*(?:(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*",
-      "url": "http://cp.cloudflare.com/generate_204",
-      "interval": 300,
-      "lazy": true,
-      "tolerance": 50,
+      "filter": "^(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
       "hidden": true
     },
     {
-      "name": "日本",
+      "name": "Auto",
       "type": "url-test",
-      "proxies": [
-        "REJECT"
-      ],
       "include-all": true,
-      "filter": "^(?=.*(?:(🇯🇵|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*",
+      "filter": "^(?:(?=(?!.*ikuuu).*(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)",
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
       "tolerance": 50,
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png",
+      "hidden": true
+    },
+    {
+      "name": "Emby自动",
+      "type": "url-test",
+      "include-all": true,
+      "filter": "^(?:(?=(?!.*ikuuu).*(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*|(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*)",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 300,
+      "lazy": true,
+      "tolerance": 50,
+      "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png",
+      "hidden": true
+    },
+    {
+      "name": "AI全解锁",
+      "type": "url-test",
+      "include-all": true,
+      "filter": "^(?:(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*|(?=(?!.*ikuuu).*(🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*)",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 300,
+      "lazy": true,
+      "tolerance": 50,
+      "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png",
       "hidden": true
     },
     {
       "name": "香港",
       "type": "url-test",
-      "proxies": [
-        "REJECT"
-      ],
       "include-all": true,
-      "filter": "^(?=.*(?:(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*",
+      "filter": "^(?=(?!.*ikuuu).*(🇭🇰|香港|港|虚通|HKG|\\bHK\\b|Hong Kong|HongKong))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
@@ -273,11 +328,8 @@ function main(config) {
     {
       "name": "台湾",
       "type": "url-test",
-      "proxies": [
-        "REJECT"
-      ],
       "include-all": true,
-      "filter": "^(?=.*(?:(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*",
+      "filter": "^(?=(?!.*ikuuu).*(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
@@ -286,23 +338,32 @@ function main(config) {
       "hidden": true
     },
     {
-      "name": "韩国",
-      "type": "select",
-      "proxies": [
-        "REJECT"
-      ],
+      "name": "新加坡",
+      "type": "url-test",
       "include-all": true,
-      "filter": "^(?=.*(?:(🇰🇷|韩国|韓國|首尔|首爾|\\bKR\\b|Korea)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*",
+      "filter": "^(?=(?!.*ikuuu).*(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 300,
+      "lazy": true,
+      "tolerance": 50,
+      "hidden": true
+    },
+    {
+      "name": "日本",
+      "type": "url-test",
+      "include-all": true,
+      "filter": "^(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 300,
+      "lazy": true,
+      "tolerance": 50,
       "hidden": true
     },
     {
       "name": "美国",
       "type": "url-test",
-      "proxies": [
-        "REJECT"
-      ],
       "include-all": true,
-      "filter": "^(?=.*(?:(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*",
+      "filter": "^(?=(?!.*ikuuu).*(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
@@ -310,97 +371,73 @@ function main(config) {
       "hidden": true
     },
     {
-      "name": "英国",
+      "name": "欧洲",
       "type": "url-test",
-      "proxies": [
-        "REJECT"
-      ],
       "include-all": true,
-      "filter": "^(?=.*(?:(🇬🇧|英国|英國|英格兰|英格蘭|London|United Kingdom|\\bUK\\b|\\bGB\\b|Britain|British)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*",
+      "filter": "^(?=(?!.*ikuuu).*(🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*",
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
       "tolerance": 50,
-      "hidden": true
-    },
-    {
-      "name": "账号-新加坡",
-      "type": "fallback",
-      "proxies": [
-        "REJECT"
-      ],
-      "include-all": true,
-      "filter": "(?:^(?=.*(?:(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)",
-      "url": "http://cp.cloudflare.com/generate_204",
-      "interval": 600,
-      "lazy": true,
-      "icon": "https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png",
-      "hidden": true
-    },
-    {
-      "name": "账号-台湾",
-      "type": "fallback",
-      "proxies": [
-        "REJECT"
-      ],
-      "include-all": true,
-      "filter": "(?:^(?=.*(?:(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)",
-      "url": "http://cp.cloudflare.com/generate_204",
-      "interval": 600,
-      "lazy": true,
-      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png",
       "hidden": true
     },
     {
       "name": "账号-日本",
-      "type": "fallback",
-      "proxies": [
-        "REJECT"
-      ],
+      "type": "url-test",
       "include-all": true,
-      "filter": "(?:^(?=.*(?:(🇯🇵|日本|东京|大阪|埼玉|JP|Japan)))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)",
+      "filter": "^(?=(?!.*ikuuu).*(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*",
       "url": "http://cp.cloudflare.com/generate_204",
-      "interval": 600,
+      "interval": 300,
       "lazy": true,
+      "tolerance": 50,
       "hidden": true
     },
     {
       "name": "账号-美国",
-      "type": "fallback",
-      "proxies": [
-        "REJECT"
-      ],
+      "type": "url-test",
       "include-all": true,
-      "filter": "(?:^(?=.*(?:(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS[-_ ])))(?=(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)).*)",
+      "filter": "^(?=(?!.*ikuuu).*(🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*",
       "url": "http://cp.cloudflare.com/generate_204",
-      "interval": 600,
+      "interval": 300,
       "lazy": true,
+      "tolerance": 50,
       "icon": "https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png",
       "hidden": true
     },
     {
-      "name": "账号出口",
-      "type": "select",
-      "proxies": [
-        "账号-新加坡",
-        "账号-台湾",
-        "账号-日本",
-        "账号-美国",
-        "REJECT"
-      ],
-      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png",
-      "hidden": false
+      "name": "账号-新加坡",
+      "type": "url-test",
+      "include-all": true,
+      "filter": "^(?=(?!.*ikuuu).*(🇸🇬|新加坡|Singapore|\\bSG\\b|SGP))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 300,
+      "lazy": true,
+      "tolerance": 50,
+      "icon": "https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png",
+      "hidden": true
     },
     {
-      "name": "测速节点",
-      "type": "select",
-      "proxies": [
-        "REJECT"
-      ],
+      "name": "账号-欧洲",
+      "type": "url-test",
       "include-all": true,
-      "filter": "(?:^(?!.*(官网|套餐|重置|剩余|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https:|com|org|net|top|co)).*)",
-      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png",
-      "hidden": false
+      "filter": "^(?=(?!.*ikuuu).*(🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 300,
+      "lazy": true,
+      "tolerance": 50,
+      "hidden": true
+    },
+    {
+      "name": "账号-台湾",
+      "type": "url-test",
+      "include-all": true,
+      "filter": "^(?=(?!.*ikuuu).*(🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan))(?=(?=(?!.*(ikuuu|官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*)(?=(?!.*(官网|套餐|重置|剩余|过期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*).*).*",
+      "url": "http://cp.cloudflare.com/generate_204",
+      "interval": 300,
+      "lazy": true,
+      "tolerance": 50,
+      "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png",
+      "hidden": true
     }
   ],
   "rule-providers": {
@@ -411,6 +448,15 @@ function main(config) {
       "interval": 43200,
       "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/adblock.list",
       "path": "./rules/adblock.list",
+      "proxy": "DIRECT"
+    },
+    "private": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/private.list",
+      "path": "./rules/private.list",
       "proxy": "DIRECT"
     },
     "apns": {
@@ -431,15 +477,6 @@ function main(config) {
       "path": "./rules/apple-cn.list",
       "proxy": "DIRECT"
     },
-    "ai-suite": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/ai-suite.list",
-      "path": "./rules/ai-suite.list",
-      "proxy": "DIRECT"
-    },
     "ai": {
       "type": "http",
       "behavior": "classical",
@@ -447,6 +484,78 @@ function main(config) {
       "interval": 43200,
       "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/ai.list",
       "path": "./rules/ai.list",
+      "proxy": "DIRECT"
+    },
+    "youtube": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/youtube.list",
+      "path": "./rules/youtube.list",
+      "proxy": "DIRECT"
+    },
+    "spotify": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/spotify.list",
+      "path": "./rules/spotify.list",
+      "proxy": "DIRECT"
+    },
+    "netflix": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/netflix.list",
+      "path": "./rules/netflix.list",
+      "proxy": "DIRECT"
+    },
+    "disney": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/disney.list",
+      "path": "./rules/disney.list",
+      "proxy": "DIRECT"
+    },
+    "twitch": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/twitch.list",
+      "path": "./rules/twitch.list",
+      "proxy": "DIRECT"
+    },
+    "google-fcm": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/google-fcm.list",
+      "path": "./rules/google-fcm.list",
+      "proxy": "DIRECT"
+    },
+    "google": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/google.list",
+      "path": "./rules/google.list",
+      "proxy": "DIRECT"
+    },
+    "speedtest": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/speedtest.list",
+      "path": "./rules/speedtest.list",
       "proxy": "DIRECT"
     },
     "gits": {
@@ -458,40 +567,13 @@ function main(config) {
       "path": "./rules/gits.list",
       "proxy": "DIRECT"
     },
-    "private": {
+    "cloudflare": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/private.list",
-      "path": "./rules/private.list",
-      "proxy": "DIRECT"
-    },
-    "chinamax_all_no_resolve": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/chinamax_all_no_resolve.list",
-      "path": "./rules/chinamax_all_no_resolve.list",
-      "proxy": "DIRECT"
-    },
-    "oracle": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/oracle.list",
-      "path": "./rules/oracle.list",
-      "proxy": "DIRECT"
-    },
-    "douyin": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/douyin.list",
-      "path": "./rules/douyin.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/cloudflare.list",
+      "path": "./rules/cloudflare.list",
       "proxy": "DIRECT"
     },
     "paypal": {
@@ -503,58 +585,76 @@ function main(config) {
       "path": "./rules/paypal.list",
       "proxy": "DIRECT"
     },
-    "socialmedia-cn": {
+    "notion": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/socialmedia-cn.list",
-      "path": "./rules/socialmedia-cn.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/notion.list",
+      "path": "./rules/notion.list",
       "proxy": "DIRECT"
     },
-    "dmca": {
+    "wikipedia": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/dmca.list",
-      "path": "./rules/dmca.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/wikipedia.list",
+      "path": "./rules/wikipedia.list",
       "proxy": "DIRECT"
     },
-    "cdn": {
+    "dropbox": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/cdn.list",
-      "path": "./rules/cdn.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/dropbox.list",
+      "path": "./rules/dropbox.list",
       "proxy": "DIRECT"
     },
-    "games-cn": {
+    "aol": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/games-cn.list",
-      "path": "./rules/games-cn.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/aol.list",
+      "path": "./rules/aol.list",
       "proxy": "DIRECT"
     },
-    "games": {
+    "telegram": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/games.list",
-      "path": "./rules/games.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/telegram.list",
+      "path": "./rules/telegram.list",
       "proxy": "DIRECT"
     },
-    "speedtest": {
+    "socialmedia": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/speedtest.list",
-      "path": "./rules/speedtest.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/socialmedia.list",
+      "path": "./rules/socialmedia.list",
+      "proxy": "DIRECT"
+    },
+    "forum": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/forum.list",
+      "path": "./rules/forum.list",
+      "proxy": "DIRECT"
+    },
+    "pornhub": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/pornhub.list",
+      "path": "./rules/pornhub.list",
       "proxy": "DIRECT"
     },
     "apple-tv": {
@@ -602,112 +702,22 @@ function main(config) {
       "path": "./rules/microsoft.list",
       "proxy": "DIRECT"
     },
-    "google-fcm": {
+    "games-cn": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/google-fcm.list",
-      "path": "./rules/google-fcm.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/games-cn.list",
+      "path": "./rules/games-cn.list",
       "proxy": "DIRECT"
     },
-    "google": {
+    "games": {
       "type": "http",
       "behavior": "classical",
       "format": "text",
       "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/google.list",
-      "path": "./rules/google.list",
-      "proxy": "DIRECT"
-    },
-    "cloudflare": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/cloudflare.list",
-      "path": "./rules/cloudflare.list",
-      "proxy": "DIRECT"
-    },
-    "telegram": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/telegram.list",
-      "path": "./rules/telegram.list",
-      "proxy": "DIRECT"
-    },
-    "socialmedia": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/socialmedia.list",
-      "path": "./rules/socialmedia.list",
-      "proxy": "DIRECT"
-    },
-    "forum": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/forum.list",
-      "path": "./rules/forum.list",
-      "proxy": "DIRECT"
-    },
-    "youtube": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/youtube.list",
-      "path": "./rules/youtube.list",
-      "proxy": "DIRECT"
-    },
-    "pornhub": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/pornhub.list",
-      "path": "./rules/pornhub.list",
-      "proxy": "DIRECT"
-    },
-    "notion": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/notion.list",
-      "path": "./rules/notion.list",
-      "proxy": "DIRECT"
-    },
-    "wikipedia": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/wikipedia.list",
-      "path": "./rules/wikipedia.list",
-      "proxy": "DIRECT"
-    },
-    "dropbox": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/dropbox.list",
-      "path": "./rules/dropbox.list",
-      "proxy": "DIRECT"
-    },
-    "aol": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/aol.list",
-      "path": "./rules/aol.list",
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/games.list",
+      "path": "./rules/games.list",
       "proxy": "DIRECT"
     },
     "gfw": {
@@ -728,6 +738,15 @@ function main(config) {
       "path": "./rules/proxy.list",
       "proxy": "DIRECT"
     },
+    "chinamax_domain": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/chinamax_domain.list",
+      "path": "./rules/chinamax_domain.list",
+      "proxy": "DIRECT"
+    },
     "domestic": {
       "type": "http",
       "behavior": "classical",
@@ -735,6 +754,42 @@ function main(config) {
       "interval": 43200,
       "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/domestic.list",
       "path": "./rules/domestic.list",
+      "proxy": "DIRECT"
+    },
+    "oracle": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/oracle.list",
+      "path": "./rules/oracle.list",
+      "proxy": "DIRECT"
+    },
+    "douyin": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/douyin.list",
+      "path": "./rules/douyin.list",
+      "proxy": "DIRECT"
+    },
+    "socialmedia-cn": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/socialmedia-cn.list",
+      "path": "./rules/socialmedia-cn.list",
+      "proxy": "DIRECT"
+    },
+    "dmca": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "interval": 43200,
+      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/dmca.list",
+      "path": "./rules/dmca.list",
       "proxy": "DIRECT"
     },
     "asn.china": {
@@ -745,20 +800,9 @@ function main(config) {
       "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/asn.china.list",
       "path": "./rules/asn.china.list",
       "proxy": "DIRECT"
-    },
-    "cncidr-resolve": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "text",
-      "interval": 43200,
-      "url": "https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/cncidr-resolve.list",
-      "path": "./rules/cncidr-resolve.list",
-      "proxy": "DIRECT"
     }
   },
   "rules": [
-    "DOMAIN,fastly.jsdelivr.net,DIRECT",
-    "RULE-SET,adblock,REJECT,no-resolve",
     "DOMAIN,dns.google,REJECT",
     "DOMAIN-SUFFIX,dns.google.com,REJECT",
     "DOMAIN-SUFFIX,mozilla.cloudflare-dns.com,REJECT",
@@ -771,48 +815,86 @@ function main(config) {
     "IP-CIDR,119.29.29.29/32,DIRECT,no-resolve",
     "IP-CIDR,1.12.12.12/32,DIRECT,no-resolve",
     "IP-CIDR,120.53.53.53/32,DIRECT,no-resolve",
-    "RULE-SET,apns,DIRECT,no-resolve",
-    "RULE-SET,apple-cn,DIRECT,no-resolve",
-    "RULE-SET,ai-suite,AI,no-resolve",
-    "RULE-SET,ai,AI,no-resolve",
-    "RULE-SET,gits,国际基础服务,no-resolve",
-    "DOMAIN,speed.cloudflare.com,SpeedTest",
+    "AND,((NETWORK,UDP),(DST-PORT,443),(OR,((DOMAIN-SUFFIX,google.com),(DOMAIN-SUFFIX,googleapis.com),(DOMAIN-SUFFIX,gstatic.com),(DOMAIN-SUFFIX,googleusercontent.com),(DOMAIN-SUFFIX,youtube.com),(DOMAIN-SUFFIX,googlevideo.com),(DOMAIN-SUFFIX,ytimg.com),(DOMAIN-SUFFIX,ggpht.com),(DOMAIN-SUFFIX,gvt1.com),(DOMAIN-SUFFIX,gvt2.com),(DOMAIN-SUFFIX,gateway.icloud.com),(DOMAIN-SUFFIX,openai.com),(DOMAIN-SUFFIX,chatgpt.com),(DOMAIN-SUFFIX,oaistatic.com),(DOMAIN-SUFFIX,oaiusercontent.com),(DOMAIN-SUFFIX,claude.ai),(DOMAIN-SUFFIX,anthropic.com),(DOMAIN-SUFFIX,perplexity.ai)))),REJECT",
+    "RULE-SET,adblock,REJECT,no-resolve",
     "RULE-SET,private,DIRECT,no-resolve",
     "OR,((DST-PORT,25),(DST-PORT,110),(DST-PORT,143),(DST-PORT,465),(DST-PORT,587)),DIRECT",
     "AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com),(DOMAIN-SUFFIX,pool.ntp.org))),(DST-PORT,123)),DIRECT",
-    "RULE-SET,chinamax_all_no_resolve,DIRECT,no-resolve",
-    "RULE-SET,oracle,DIRECT,no-resolve",
-    "RULE-SET,douyin,DIRECT,no-resolve",
-    "RULE-SET,paypal,DIRECT,no-resolve",
-    "RULE-SET,socialmedia-cn,DIRECT,no-resolve",
-    "RULE-SET,dmca,DIRECT,no-resolve",
-    "RULE-SET,cdn,DIRECT,no-resolve",
-    "RULE-SET,games-cn,DIRECT,no-resolve",
-    "RULE-SET,games,Game,no-resolve",
+    "RULE-SET,apns,DIRECT,no-resolve",
+    "RULE-SET,apple-cn,DIRECT,no-resolve",
+    "RULE-SET,ai,AI,no-resolve",
+    "DOMAIN-SUFFIX,augment.com,AI",
+    "DOMAIN-SUFFIX,augmentcode.com,AI",
+    "DOMAIN-SUFFIX,grokusercontent.com,AI",
+    "DOMAIN,accounts.spacex.ai,AI",
+    "DOMAIN,openaiapi-site.azureedge.net,AI",
+    "DOMAIN,chat.openai.com.cdn.cloudflare.net,AI",
+    "DOMAIN,cdn.openaimerge.com,AI",
+    "DOMAIN-SUFFIX,udify.app,AI",
+    "DOMAIN-SUFFIX,traeapi.us,AI",
+    "DOMAIN,trae-api-sg.mchost.guru,AI",
+    "DOMAIN,trae-api-us.mchost.guru,AI",
+    "DOMAIN-SUFFIX,yt3.googleusercontent.com,国际媒体",
+    "DOMAIN-SUFFIX,wide-youtube.l.google.com,国际媒体",
+    "DOMAIN-SUFFIX,withyoutube.com,国际媒体",
+    "DOMAIN-SUFFIX,youtube,国际媒体",
+    "RULE-SET,youtube,国际媒体,no-resolve",
+    "RULE-SET,spotify,国际媒体,no-resolve",
+    "RULE-SET,netflix,国际媒体,no-resolve",
+    "RULE-SET,disney,国际媒体,no-resolve",
+    "RULE-SET,twitch,国际媒体,no-resolve",
+    "DOMAIN-SUFFIX,static.microsoft,PROXY",
+    "DOMAIN-SUFFIX,download.microsoft.com,PROXY",
+    "DOMAIN-SUFFIX,download.visualstudio.microsoft.com,PROXY",
+    "DOMAIN-SUFFIX,vscode.download.prss.microsoft.com,PROXY",
+    "DOMAIN,objects.githubusercontent.com,PROXY",
+    "DOMAIN,release-assets.githubusercontent.com,PROXY",
+    "DOMAIN,github-releases.githubusercontent.com,PROXY",
+    "DOMAIN,raw.githubusercontent.com,PROXY",
+    "DOMAIN,codeload.github.com,PROXY",
+    "DOMAIN,storage.googleapis.com,PROXY",
+    "DOMAIN-SUFFIX,dl.google.com,PROXY",
+    "DOMAIN-SUFFIX,edgedl.me.gvt1.com,PROXY",
+    "RULE-SET,google-fcm,国际基础服务,no-resolve",
+    "RULE-SET,google,国际基础服务,no-resolve",
+    "DOMAIN-SUFFIX,google,国际基础服务",
+    "DOMAIN-SUFFIX,ggpht.com,国际基础服务",
+    "DOMAIN-SUFFIX,ggpht.cn,国际基础服务",
+    "DOMAIN-SUFFIX,gvt1.com,国际基础服务",
+    "DOMAIN-SUFFIX,gvt2.com,国际基础服务",
+    "DOMAIN-SUFFIX,firebase.com,国际基础服务",
+    "DOMAIN-SUFFIX,app-measurement.com,国际基础服务",
+    "DOMAIN-SUFFIX,googleadservices.com,国际基础服务",
+    "DOMAIN,speed.cloudflare.com,SpeedTest",
     "RULE-SET,speedtest,SpeedTest,no-resolve",
+    "RULE-SET,gits,国际基础服务,no-resolve",
+    "RULE-SET,cloudflare,国际基础服务,no-resolve",
+    "RULE-SET,paypal,国际基础服务,no-resolve",
+    "RULE-SET,notion,国际基础服务,no-resolve",
+    "RULE-SET,wikipedia,国际基础服务,no-resolve",
+    "RULE-SET,dropbox,国际基础服务,no-resolve",
+    "RULE-SET,aol,国际基础服务,no-resolve",
+    "RULE-SET,telegram,国际社媒,no-resolve",
+    "RULE-SET,socialmedia,国际社媒,no-resolve",
+    "RULE-SET,forum,国际社媒,no-resolve",
+    "RULE-SET,pornhub,国际社媒,no-resolve",
     "RULE-SET,apple-tv,DIRECT,no-resolve",
     "RULE-SET,apple,DIRECT,no-resolve",
     "RULE-SET,onedrive,DIRECT,no-resolve",
     "RULE-SET,microsoft-cn,DIRECT,no-resolve",
     "RULE-SET,microsoft,国际基础服务,no-resolve",
-    "RULE-SET,google-fcm,国际基础服务,no-resolve",
-    "RULE-SET,google,国际基础服务,no-resolve",
-    "RULE-SET,cloudflare,国际基础服务,no-resolve",
-    "RULE-SET,telegram,国际社媒,no-resolve",
-    "RULE-SET,socialmedia,国际社媒,no-resolve",
-    "RULE-SET,forum,国际社媒,no-resolve",
-    "RULE-SET,youtube,国际社媒,no-resolve",
-    "RULE-SET,pornhub,国际社媒,no-resolve",
-    "RULE-SET,notion,国际基础服务,no-resolve",
-    "RULE-SET,wikipedia,国际基础服务,no-resolve",
-    "RULE-SET,dropbox,国际基础服务,no-resolve",
-    "RULE-SET,aol,国际基础服务,no-resolve",
+    "RULE-SET,games-cn,DIRECT,no-resolve",
+    "RULE-SET,games,Game,no-resolve",
     "RULE-SET,gfw,PROXY",
     "RULE-SET,proxy,PROXY,no-resolve",
+    "RULE-SET,chinamax_domain,DIRECT",
     "RULE-SET,domestic,DIRECT,no-resolve",
-    "RULE-SET,asn.china,DIRECT,no-resolve",
-    "RULE-SET,cncidr-resolve,DIRECT,no-resolve",
-    "GEOIP,CN,DIRECT,no-resolve",
+    "RULE-SET,oracle,DIRECT,no-resolve",
+    "RULE-SET,douyin,DIRECT,no-resolve",
+    "RULE-SET,socialmedia-cn,DIRECT,no-resolve",
+    "RULE-SET,dmca,DIRECT,no-resolve",
+    "RULE-SET,asn.china,DIRECT",
+    "GEOIP,CN,DIRECT",
     "MATCH,兜底"
   ],
   "geox-url": {
