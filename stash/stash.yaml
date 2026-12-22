@@ -1,0 +1,652 @@
+# Stash 5.1+，添加订阅后请在 AI 组手选带完整标签的节点，默认 REJECT。
+mode: rule
+log-level: warning
+dns:
+  ipv6: false
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
+  - https://120.53.53.53/dns-query
+  proxy-server-nameserver:
+  - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
+  - https://120.53.53.53/dns-query
+  nameserver-policy:
+    "*.taobao.com": https://223.5.5.5/dns-query
+    "*.tmall.com": https://223.5.5.5/dns-query
+    "*.tbcache.com": https://223.5.5.5/dns-query
+    tb.cn: https://223.5.5.5/dns-query
+    "*.alipay.com": https://223.5.5.5/dns-query
+    "*.alipay.com.cn": https://223.5.5.5/dns-query
+    "*.alipaydns.com": https://223.5.5.5/dns-query
+    "*.qq.com": https://1.12.12.12/dns-query
+    "*.weixin.com": https://1.12.12.12/dns-query
+    "*.wechat.com": https://1.12.12.12/dns-query
+    "*.servicewechat.com": https://1.12.12.12/dns-query
+    url.cn: https://1.12.12.12/dns-query
+    "*.alicdn.com": https://223.5.5.5/dns-query
+    "*.aliyun.com": https://223.5.5.5/dns-query
+    "*.jd.com": https://1.12.12.12/dns-query
+    "*.tencent.com": https://1.12.12.12/dns-query
+    "*.bilibili.com": https://1.12.12.12/dns-query
+    "*.hdslb.com": https://1.12.12.12/dns-query
+    hdslb.com: https://1.12.12.12/dns-query
+    "*.163.com": https://1.12.12.12/dns-query
+    "*.126.com": https://1.12.12.12/dns-query
+    "*.126.net": https://1.12.12.12/dns-query
+    "*.127.net": https://1.12.12.12/dns-query
+    "*.netease.com": https://1.12.12.12/dns-query
+    "*.mi.com": https://1.12.12.12/dns-query
+    "*.xiaomi.com": https://1.12.12.12/dns-query
+    amplifi.lan: system
+    router.synology.com: system
+    sila.razer.com: system
+    router.asus.com: system
+    routerlogin.net: system
+    orbilogin.com: system
+    www.LinksysSmartWiFi.com: system
+    LinksysSmartWiFi.com: system
+    myrouter.local: system
+    www.miwifi.com: system
+    miwifi.com: system
+    mediarouter.home: system
+    tplogin.cn: system
+    tplinklogin.net: system
+    melogin.cn: system
+    falogin.cn: system
+    "*.id.ui.direct": system
+    unifi.local: system
+    instant.arubanetworks.com: system
+    setmeup.arubanetworks.com: system
+    tplinkwifi.net: system
+    tendawifi.com: system
+    leike.cc: system
+    zte.home: system
+    p.to: system
+    phicomm.me: system
+    hiwifi.com: system
+    peiluyou.com: system
+    _hotspot_.m2m: system
+    hotspot.cslwifi.com: system
+    stun.l.google.com: system
+    stun?.l.google.com: system
+  fake-ip-filter:
+  - "*.msftncsi.com"
+  - "*.msftconnecttest.com"
+  - dns.msftncsi.com
+  - "*.stun.playstation.net"
+  - xbox.*.microsoft.com
+  - "*.xboxlive.com"
+  - "*.srv.nintendo.net"
+  - "*.stun.twilio.com"
+  - "*.turn.twilio.com"
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - time.*.apple.com
+  - time?.*.com
+  - ntp.*.com
+  - ntp?.*.com
+  - "*.time.edu.cn"
+  - "*.ntp.org.cn"
+  - "*.pool.ntp.org"
+  - time*.cloud.tencent.com
+  - ntp?.aliyun.com
+  - "*.local"
+  - "*.lan"
+  - localhost
+http:
+  mitm:
+  - "-*.icloud.com"
+  - g.cn
+  - www.g.cn
+  - google.cn
+  - www.google.cn
+  - ditu.google.cn
+  - maps.google.cn
+  - api.abema.io
+  url-rewrite:
+  - "^https?://(?:www\\.)?(?:g|google)\\.cn(/.*)?$ https://www.google.com$1 302"
+  - "^https?://(?:ditu|maps)\\.google\\.cn(/.*)?$ https://maps.google.com$1 302"
+  - "^https?://api\\.abema\\.io/v\\d/ip/check - reject"
+  header-rewrite:
+  - "^https:\\/\\/github\\.com\\/ request-replace Accept-Language en-us"
+  - "^https:\\/\\/(raw|gist)\\.githubusercontent\\.com\\/ request-replace Accept-Language
+    en-us"
+proxy-groups:
+- name: PROXY
+  type: select
+  proxies:
+  - Auto
+  - 香港
+  - 台湾
+  - 新加坡
+  - 日本
+  - 美国
+  - 欧洲
+  interval: -1
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+  hidden: false
+- name: 账号出口
+  type: select
+  proxies:
+  - 账号-日本
+  - 账号-美国
+  - 账号-新加坡
+  - 账号-欧洲
+  - 账号-台湾
+  - REJECT
+  include-all: true
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: -1
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Static.png
+  hidden: false
+- name: 兜底
+  type: select
+  proxies:
+  - PROXY
+  - DIRECT
+  interval: -1
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+  hidden: false
+- name: AI
+  type: select
+  proxies:
+  - REJECT
+  - 账号出口
+  - 账号-日本
+  - 账号-美国
+  - 账号-欧洲
+  - 账号-新加坡
+  - 账号-台湾
+  include-all: true
+  filter: "(?i)(\\[\\s*(?:GPT\\s*\\|\\s*Gemini\\s*\\|\\s*Claude|GPT\\s*\\|\\s*Claude\\s*\\|\\s*Gemini|Gemini\\s*\\|\\s*GPT\\s*\\|\\s*Claude|Gemini\\s*\\|\\s*Claude\\s*\\|\\s*GPT|Claude\\s*\\|\\s*GPT\\s*\\|\\s*Gemini|Claude\\s*\\|\\s*Gemini\\s*\\|\\s*GPT)\\s*\\])"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: -1
+  icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png
+  hidden: false
+- name: 国际基础服务
+  type: select
+  proxies:
+  - 账号出口
+  - PROXY
+  - 账号-日本
+  - 账号-美国
+  - 账号-新加坡
+  - 账号-欧洲
+  - 账号-台湾
+  - REJECT
+  interval: -1
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+  hidden: false
+- name: 国际媒体
+  type: select
+  proxies:
+  - PROXY
+  - 香港
+  - 台湾
+  - 新加坡
+  - 日本
+  - 美国
+  - 欧洲
+  - 账号出口
+  - REJECT
+  interval: -1
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+  hidden: false
+- name: 国际社媒
+  type: select
+  proxies:
+  - PROXY
+  - 账号出口
+  - 香港
+  - 台湾
+  - 新加坡
+  - 日本
+  - 美国
+  - 欧洲
+  - REJECT
+  interval: -1
+  icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meta.png
+  hidden: false
+- name: Emby
+  type: select
+  proxies:
+  - Emby自动
+  - 香港
+  - 新加坡
+  - 台湾
+  - 日本
+  - PROXY
+  - DIRECT
+  - REJECT
+  interval: -1
+  icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
+  hidden: false
+- name: Game
+  type: select
+  proxies:
+  - PROXY
+  - 香港
+  - 日本
+  - 新加坡
+  - 台湾
+  - 美国
+  - 欧洲
+  - DIRECT
+  interval: -1
+  icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_GameCenter.png
+  hidden: false
+- name: SpeedTest
+  type: select
+  proxies:
+  - DIRECT
+  - PROXY
+  - REJECT
+  include-all: true
+  exclude-filter: "(?i)(官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: -1
+  icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/speedtest(3).png
+  hidden: false
+- name: Auto
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  policy-priority: "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK):0.70;(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore):0.80;(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai):0.90;(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪):0.95"
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+  hidden: true
+- name: Emby自动
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  policy-priority: "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK):0.70;(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore):0.80;(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai):0.90;(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪):0.95"
+  icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
+  hidden: true
+- name: 香港
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  hidden: true
+- name: 台湾
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/01Country/taiwan(2).png
+  hidden: true
+- name: 新加坡
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  hidden: true
+- name: 日本
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  hidden: true
+- name: 美国
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  hidden: true
+- name: 欧洲
+  type: smart
+  include-all: true
+  filter: "(?i)(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+  exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  hidden: true
+- name: 账号-日本
+  type: fallback
+  include-all: true
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: 600
+  lazy: true
+  hidden: true
+- name: 账号-美国
+  type: fallback
+  include-all: true
+  filter: "(?i)(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+    States|\\bUSA\\b|\\bUS\\b)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: 600
+  lazy: true
+  icon: https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png
+  hidden: true
+- name: 账号-新加坡
+  type: fallback
+  include-all: true
+  filter: "(?i)(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: 600
+  lazy: true
+  icon: https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
+  hidden: true
+- name: 账号-欧洲
+  type: fallback
+  include-all: true
+  filter: "(?i)(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+    Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: 600
+  lazy: true
+  hidden: true
+- name: 账号-台湾
+  type: fallback
+  include-all: true
+  filter: "(?i)(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+  exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
+  interval: 600
+  lazy: true
+  icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
+  hidden: true
+rule-providers:
+  adblock:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/adblock.list
+  private:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/private.list
+  apns:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/apns.list
+  apple-cn:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/apple-cn.list
+  ai:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/ai.list
+  youtube:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/youtube.list
+  spotify:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/spotify.list
+  netflix:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/netflix.list
+  disney:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/disney.list
+  twitch:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/twitch.list
+  google-fcm:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/google-fcm.list
+  google:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/google.list
+  speedtest:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/speedtest.list
+  gits:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/gits.list
+  cloudflare:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/cloudflare.list
+  paypal:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/paypal.list
+  notion:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/notion.list
+  wikipedia:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/wikipedia.list
+  dropbox:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/dropbox.list
+  aol:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/aol.list
+  telegram:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/telegram.list
+  socialmedia:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/socialmedia.list
+  forum:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/forum.list
+  pornhub:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/pornhub.list
+  apple-tv:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/apple-tv.list
+  apple:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/apple.list
+  onedrive:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/onedrive.list
+  microsoft-cn:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/microsoft-cn.list
+  microsoft:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/microsoft.list
+  games-cn:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/games-cn.list
+  games:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/games.list
+  gfw:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/gfw.list
+  proxy:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/proxy.list
+  chinamax_domain:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/chinamax_domain.list
+  domestic:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/source/domestic.list
+  oracle:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/oracle.list
+  douyin:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/douyin.list
+  socialmedia-cn:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/socialmedia-cn.list
+  dmca:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/dmca.list
+  asn.china:
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/asn.china.list
+rules:
+- DOMAIN,dns.google,REJECT,pre-matching
+- DOMAIN-SUFFIX,dns.google.com,REJECT,pre-matching
+- DOMAIN-SUFFIX,mozilla.cloudflare-dns.com,REJECT,pre-matching
+- DOMAIN-SUFFIX,doh.opendns.com,REJECT,pre-matching
+- DOMAIN,dns.quad9.net,REJECT,pre-matching
+- DOMAIN-SUFFIX,dns.adguard.com,REJECT,pre-matching
+- DOMAIN-SUFFIX,dns.nextdns.io,REJECT,pre-matching
+- IP-CIDR,95.161.76.100/31,REJECT,pre-matching,no-resolve
+- IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
+- IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
+- IP-CIDR,1.12.12.12/32,DIRECT,no-resolve
+- IP-CIDR,120.53.53.53/32,DIRECT,no-resolve
+- AND,((OR,((PROTOCOL,UDP),(PROTOCOL,QUIC))),(DST-PORT,443),(OR,((DOMAIN-SUFFIX,google.com),(DOMAIN-SUFFIX,googleapis.com),(DOMAIN-SUFFIX,gstatic.com),(DOMAIN-SUFFIX,googleusercontent.com),(DOMAIN-SUFFIX,youtube.com),(DOMAIN-SUFFIX,googlevideo.com),(DOMAIN-SUFFIX,ytimg.com),(DOMAIN-SUFFIX,ggpht.com),(DOMAIN-SUFFIX,gvt1.com),(DOMAIN-SUFFIX,gvt2.com),(DOMAIN-SUFFIX,gateway.icloud.com),(DOMAIN-SUFFIX,openai.com),(DOMAIN-SUFFIX,chatgpt.com),(DOMAIN-SUFFIX,oaistatic.com),(DOMAIN-SUFFIX,oaiusercontent.com),(DOMAIN-SUFFIX,claude.ai),(DOMAIN-SUFFIX,anthropic.com),(DOMAIN-SUFFIX,perplexity.ai)))),REJECT-NO-DROP
+- RULE-SET,adblock,REJECT
+- RULE-SET,private,DIRECT
+- OR,((DST-PORT,25),(DST-PORT,110),(DST-PORT,143),(DST-PORT,465),(DST-PORT,587)),DIRECT
+- AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com),(DOMAIN-SUFFIX,pool.ntp.org))),(DST-PORT,123)),DIRECT
+- RULE-SET,apns,DIRECT
+- RULE-SET,apple-cn,DIRECT
+- RULE-SET,ai,AI
+- DOMAIN-SUFFIX,augment.com,AI
+- DOMAIN-SUFFIX,augmentcode.com,AI
+- DOMAIN-SUFFIX,grokusercontent.com,AI
+- DOMAIN,accounts.spacex.ai,AI
+- DOMAIN,openaiapi-site.azureedge.net,AI
+- DOMAIN,chat.openai.com.cdn.cloudflare.net,AI
+- DOMAIN,cdn.openaimerge.com,AI
+- DOMAIN-SUFFIX,udify.app,AI
+- DOMAIN-SUFFIX,traeapi.us,AI
+- DOMAIN,trae-api-sg.mchost.guru,AI
+- DOMAIN,trae-api-us.mchost.guru,AI
+- DOMAIN-SUFFIX,yt3.googleusercontent.com,国际媒体
+- DOMAIN-SUFFIX,wide-youtube.l.google.com,国际媒体
+- DOMAIN-SUFFIX,withyoutube.com,国际媒体
+- DOMAIN-SUFFIX,youtube,国际媒体
+- RULE-SET,youtube,国际媒体
+- RULE-SET,spotify,国际媒体
+- RULE-SET,netflix,国际媒体
+- RULE-SET,disney,国际媒体
+- RULE-SET,twitch,国际媒体
+- DOMAIN-SUFFIX,static.microsoft,PROXY
+- DOMAIN-SUFFIX,download.microsoft.com,PROXY
+- DOMAIN-SUFFIX,download.visualstudio.microsoft.com,PROXY
+- DOMAIN-SUFFIX,vscode.download.prss.microsoft.com,PROXY
+- DOMAIN,objects.githubusercontent.com,PROXY
+- DOMAIN,release-assets.githubusercontent.com,PROXY
+- DOMAIN,github-releases.githubusercontent.com,PROXY
+- DOMAIN,raw.githubusercontent.com,PROXY
+- DOMAIN,codeload.github.com,PROXY
+- DOMAIN,storage.googleapis.com,PROXY
+- DOMAIN-SUFFIX,dl.google.com,PROXY
+- DOMAIN-SUFFIX,edgedl.me.gvt1.com,PROXY
+- RULE-SET,google-fcm,国际基础服务
+- RULE-SET,google,国际基础服务
+- DOMAIN-SUFFIX,google,国际基础服务
+- DOMAIN-SUFFIX,ggpht.com,国际基础服务
+- DOMAIN-SUFFIX,ggpht.cn,国际基础服务
+- DOMAIN-SUFFIX,gvt1.com,国际基础服务
+- DOMAIN-SUFFIX,gvt2.com,国际基础服务
+- DOMAIN-SUFFIX,firebase.com,国际基础服务
+- DOMAIN-SUFFIX,app-measurement.com,国际基础服务
+- DOMAIN-SUFFIX,googleadservices.com,国际基础服务
+- DOMAIN,speed.cloudflare.com,SpeedTest
+- RULE-SET,speedtest,SpeedTest
+- RULE-SET,gits,国际基础服务
+- RULE-SET,cloudflare,国际基础服务
+- RULE-SET,paypal,国际基础服务
+- RULE-SET,notion,国际基础服务
+- RULE-SET,wikipedia,国际基础服务
+- RULE-SET,dropbox,国际基础服务
+- RULE-SET,aol,国际基础服务
+- RULE-SET,telegram,国际社媒
+- RULE-SET,socialmedia,国际社媒
+- RULE-SET,forum,国际社媒
+- RULE-SET,pornhub,国际社媒
+- RULE-SET,apple-tv,DIRECT
+- RULE-SET,apple,DIRECT
+- RULE-SET,onedrive,DIRECT
+- RULE-SET,microsoft-cn,DIRECT
+- RULE-SET,microsoft,国际基础服务
+- RULE-SET,games-cn,DIRECT
+- RULE-SET,games,Game
+- RULE-SET,gfw,PROXY
+- RULE-SET,proxy,PROXY
+- RULE-SET,chinamax_domain,DIRECT
+- RULE-SET,domestic,DIRECT
+- RULE-SET,oracle,DIRECT
+- RULE-SET,douyin,DIRECT
+- RULE-SET,socialmedia-cn,DIRECT
+- RULE-SET,dmca,DIRECT
+- RULE-SET,asn.china,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,兜底

@@ -150,7 +150,7 @@ function main(config) {
       "name": "AI",
       "type": "select",
       "proxies": [
-        "AI全解锁",
+        "AI候选",
         "账号出口",
         "账号-日本",
         "账号-美国",
@@ -160,7 +160,7 @@ function main(config) {
         "REJECT"
       ],
       "include-all": true,
-      "filter": "(?i)(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|🇸🇬|新加坡|Singapore|\\bSG\\b|SGP|🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z]))",
+      "filter": "(?i)(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇸🇬|新加坡|Singapore|\\bSG\\b|SGP|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)",
       "exclude-filter": "(?i)(🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)",
       "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png",
       "hidden": false
@@ -287,14 +287,15 @@ function main(config) {
       "hidden": true
     },
     {
-      "name": "AI全解锁",
+      "name": "AI候选",
       "type": "fallback",
       "include-all": true,
-      "filter": "(?i)(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z]))",
+      "filter": "(?i)(🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)",
       "exclude-filter": "(?i)(🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)",
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
+      "empty-fallback": "REJECT",
       "icon": "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/chatgpt4.0.png",
       "hidden": true
     },
@@ -380,6 +381,7 @@ function main(config) {
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
+      "empty-fallback": "REJECT",
       "hidden": true
     },
     {
@@ -391,6 +393,7 @@ function main(config) {
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
+      "empty-fallback": "REJECT",
       "icon": "https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png",
       "hidden": true
     },
@@ -403,6 +406,7 @@ function main(config) {
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
+      "empty-fallback": "REJECT",
       "icon": "https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png",
       "hidden": true
     },
@@ -415,6 +419,7 @@ function main(config) {
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
+      "empty-fallback": "REJECT",
       "hidden": true
     },
     {
@@ -426,6 +431,7 @@ function main(config) {
       "url": "http://cp.cloudflare.com/generate_204",
       "interval": 300,
       "lazy": true,
+      "empty-fallback": "REJECT",
       "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png",
       "hidden": true
     }

@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -106,6 +107,122 @@ class NonSurgeNativeAdaptationTests(unittest.TestCase):
         self.assertFalse(generate.is_sticky_failover_group('日本'))
         self.assertFalse(generate.is_sticky_failover_group('Auto'))
         self.assertFalse(generate.is_sticky_failover_group('Emby自动'))
+
+
+class ClientProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = generate.sections(generate.ROOT / 'surge/Surge.conf')
+        cls.mihomo, cls.stash, cls.override = json.loads(subprocess.check_output([
+            'ruby', '-ryaml', '-rjson', '-e', 'puts ARGV.map { |p| YAML.load_file(p) }.to_json',
+            'mihomo/mihomo.yaml', 'stash/stash.yaml', 'mihomo/mihomo-override.yaml',
+        ], cwd=generate.ROOT))
+
+    @staticmethod
+    def matches(group, node):
+        return re.search(group['filter'], node) and not re.search(group['exclude-filter'], node)
+
+    def test_mihomo_candidates_work_without_tags(self):
+        groups = {g['name']: g for g in self.mihomo['proxy-groups']}
+        self.assertEqual(self.mihomo['proxy-groups'], self.override['proxy-groups'])
+        self.assertNotIn('AI全解锁', groups)
+        self.assertEqual(groups['AI']['proxies'][0], 'AI候选')
+        candidates = groups['AI候选']
+        for name in generate.ACCOUNT_REGION_GROUPS | {'AI候选'}:
+            self.assertEqual(groups[name]['type'], 'fallback')
+            self.assertEqual(groups[name]['empty-fallback'], 'REJECT')
+        for node in ['广港IEPL 日本 01', 'US-02', '伦敦 03']:
+            self.assertTrue(self.matches(candidates, node), node)
+        for node in ['SG-02 家宽', '台湾 01']:
+            self.assertFalse(self.matches(candidates, node), node)
+            self.assertTrue(self.matches(groups['AI'], node), node)
+        for node in ['Dubai [GPT|Gemini|Claude]', '住宅 ISP', '香港 日本', 'US 到期', 'JP ikuuu']:
+            self.assertFalse(self.matches(candidates, node), node)
+            self.assertFalse(self.matches(groups['AI'], node), node)
+
+    def test_stash_only_adds_complete_unlock_tags_to_ai(self):
+        ai = next(g for g in self.stash['proxy-groups'] if g['name'] == 'AI')
+        self.assertEqual(ai['proxies'][0], 'REJECT')
+        self.assertIn('账号出口', ai['proxies'])
+        self.assertTrue(ai['include-all'])
+        for node in ['广港IEPL 日本 01 [GPT|Gemini|Claude]', 'SG [claude | GPT | gemini]']:
+            self.assertTrue(self.matches(ai, node), node)
+        for node in ['日本 原生 AI', '美国 [GPT|Gemini]', 'SG [GPT|GPT|Claude]',
+                     'JP [GPT] [Gemini] [Claude]', 'JP [GPT|Gemini|Claude] 流量',
+                     '香港 [GPT|Gemini|Claude]', 'RU [GPT|Gemini|Claude]']:
+            self.assertFalse(self.matches(ai, node), node)
+
+    def test_stash_native_settings_and_references(self):
+        groups = {g['name']: g for g in self.stash['proxy-groups']}
+        self.assertEqual(sum(not g['hidden'] for g in groups.values()), 10)
+        self.assertNotIn('AI全解锁', groups)
+        for group in groups.values():
+            self.assertFalse(set(group.get('proxies', [])) - groups.keys() - {'DIRECT', 'REJECT'})
+            if group['type'] == 'select':
+                self.assertEqual(group['interval'], -1)
+            elif group['name'] in generate.ACCOUNT_REGION_GROUPS:
+                self.assertEqual(group['type'], 'fallback')
+                self.assertTrue(group['lazy'])
+            else:
+                self.assertEqual(group['type'], 'smart')
+                self.assertFalse({'proxies', 'interval', 'lazy', 'tolerance'} & group.keys())
+        self.assertIn('policy-priority', groups['Auto'])
+        self.assertFalse({'tun', 'geox-url', 'proxies', 'proxy-providers'} & self.stash.keys())
+        self.assertEqual(self.stash['dns']['nameserver-policy']['myrouter.local'], 'system')
+        self.assertIn('*.lan', self.stash['dns']['fake-ip-filter'])
+        self.assertIn('request-replace', self.stash['http']['header-rewrite'][0])
+        self.assertTrue(self.stash['http']['url-rewrite'][-1].endswith(' - reject'))
+        rules = self.stash['rules']
+        self.assertEqual([r for r in rules if ',pre-matching' in r],
+                         [r for r in self.source['Rule'] if ',pre-matching' in r])
+        self.assertFalse(any(',pre-matching' in r for r in self.mihomo['rules']))
+        self.assertEqual(rules[-1], 'MATCH,兜底')
+        self.assertTrue(any('PROTOCOL,QUIC' in r and r.endswith(',REJECT-NO-DROP') for r in rules))
+        refs = [r.split(',') for r in rules if r.startswith('RULE-SET,')]
+        self.assertTrue(all(len(parts) == 3 for parts in refs))
+        self.assertEqual({r[1] for r in refs}, self.stash['rule-providers'].keys())
+        for name, provider in self.stash['rule-providers'].items():
+            snapshot = f'rules/source/{name}.list'
+            entries = generate.active((generate.ROOT / snapshot).read_text())
+            if any(r.startswith(('URL-REGEX,', 'USER-AGENT,')) for r in entries):
+                self.assertEqual(provider['url'], generate.CDN + snapshot)
+            else:
+                self.assertEqual(provider['url'], self.mihomo['rule-providers'][name]['url'])
+            self.assertFalse({'type', 'path', 'proxy'} & provider.keys())
+        omissions = json.loads((generate.ROOT / 'rules/unsupported.json').read_text())
+        self.assertEqual(omissions['Stash'], {})
+
+    def test_loon_remote_rules_keep_policy_order_and_local_ip_flags(self):
+        loon = generate.sections(generate.ROOT / 'loon/loon.lcf')
+        expected = [generate.fields(r)[1:3] for r in self.source['Rule'] if r.startswith('RULE-SET,')]
+        self.assertEqual(loon['Remote Rule'], [
+            f'{url},policy={policy},tag={Path(url).stem},enabled=true' for url, policy in expected])
+        local = loon['Rule']
+        self.assertFalse(any(r.startswith('RULE-SET,') for r in local))
+        self.assertEqual(local[-1], 'FINAL,兜底')
+        self.assertCountEqual([r for r in local if r.startswith('IP-CIDR,')], [
+            r.replace(',pre-matching', '') for r in self.source['Rule'] if r.startswith('IP-CIDR,')])
+        self.assertLess(local.index('DOMAIN-SUFFIX,gemini.google,AI'),
+                        local.index('DOMAIN-SUFFIX,google,国际基础服务'))
+
+    def test_loon_preserves_overlapping_subscription_domains(self):
+        first, second = 'https://example.org/a.list', 'https://example.org/b.list'
+        sets = {
+            first: ('a', ['DOMAIN-SUFFIX,safe.example', 'DOMAIN-SUFFIX,covered.test']),
+            second: ('b', ['DOMAIN,bad.safe.example', 'DOMAIN-SUFFIX,media.example', 'DOMAIN,other.org']),
+        }
+        local, _ = generate.loon_rules([
+            f'RULE-SET,{first},DIRECT,no-resolve', f'RULE-SET,{second},PROXY',
+            'DOMAIN-SUFFIX,example,DIRECT', 'DOMAIN,child.covered.test,AI',
+            'IP-CIDR,192.0.2.1/32,DIRECT,no-resolve', 'FINAL,兜底',
+        ], sets)
+        self.assertLess(local.index('DOMAIN-SUFFIX,safe.example,DIRECT'),
+                        local.index('DOMAIN,bad.safe.example,PROXY'))
+        self.assertLess(local.index('DOMAIN-SUFFIX,media.example,PROXY'),
+                        local.index('DOMAIN-SUFFIX,example,DIRECT'))
+        self.assertNotIn('DOMAIN,child.covered.test,AI', local)
+        self.assertNotIn('DOMAIN,other.org,PROXY', local)
+        self.assertEqual(local[-2:], ['IP-CIDR,192.0.2.1/32,DIRECT,no-resolve', 'FINAL,兜底'])
 
 
 class RuleSnapshotTests(unittest.TestCase):

@@ -5,6 +5,7 @@ import re
 import subprocess
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from itertools import permutations
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
@@ -65,8 +66,13 @@ def union_patterns(*patterns):
 AUTO_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '台湾', '新加坡', '日本', '美国')))
 EMBY_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '新加坡', '台湾', '日本')))
 ACCOUNT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '新加坡', '欧洲', '台湾')))
-AI_UNLOCK_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲')), AI_TAG_PATTERN)
+AI_CANDIDATE_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲')))
+AI_UNLOCK_INCLUDE = union_patterns(AI_CANDIDATE_INCLUDE, AI_TAG_PATTERN)
 AI_SELECT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲', '新加坡', '台湾')), AI_TAG_PATTERN)
+# Match one complete Sub-Store result without relying on regex lookaheads.
+STASH_AI_INCLUDE = r'\[\s*(?:' + union_patterns(*(
+    r'\s*\|\s*'.join(tags) for tags in permutations(('GPT', 'Gemini', 'Claude'))
+)) + r')\s*\]'
 
 
 def combine_regex(include_pat, exclude_pat):
@@ -253,13 +259,15 @@ def source_sets(source, refresh):
     return result
 
 
-def ordered_rules(source, sets):
+def ordered_rules(source, sets, *, keep_pre_matching=False):
     pre, regular = [], []
+    ignored = {'extended-matching', 'dns-failed'}
+    if not keep_pre_matching:
+        ignored.add('pre-matching')
     for line in source['Rule']:
         parts = fields(line)
         target = pre if 'pre-matching' in parts else regular
-        parts = [part for part in parts if part not in {'pre-matching', 'extended-matching', 'dns-failed'}
-                 and not part.startswith('update-interval=')]
+        parts = [part for part in parts if part not in ignored and not part.startswith('update-interval=')]
         if parts[0] in {'RULE-SET', 'DOMAIN-SET'}:
             parts[0] = 'RULE-SET'
             parts[1] = BASE + 'rules/source/' + sets[parts[1]][0] + '.list'
@@ -298,44 +306,68 @@ def translate_udp_rule(line, network_token, reject_policy):
     return updated
 
 
-def mihomo(source, rules, sets):
-    """Generate native Mihomo config: no Surge pool groups, native filter/exclude-filter, fallback for sticky accounts."""
+def clash_groups(source, *, stash):
+    """Keep explicit choices ahead of filtered nodes in both YAML clients."""
     general = mapping(source['General'])
     spec = groups(source['Proxy Group'])
     node_groups = []
     for name, (kind, members, attrs) in spec.items():
-        if name in SURGE_POOL_GROUPS:
+        if name in SURGE_POOL_GROUPS or (stash and name == 'AI全解锁'):
             continue
-        inc_pat, exc_pat = group_filter_spec(name)
-        if kind == 'select':
-            mh_type = 'select'
-        elif is_sticky_failover_group(name):
-            mh_type = 'fallback'
+        members = [m for m in members if m not in SURGE_POOL_GROUPS]
+        if is_sticky_failover_group(name):
+            kind = 'fallback'
+        elif kind == 'smart' and not stash:
+            kind = 'url-test'
+        if name == 'AI':
+            if stash:
+                # An empty Stash group becomes DIRECT. Keep a safe first choice even without tags.
+                members = ['REJECT'] + [m for m in members if m not in {'AI全解锁', 'REJECT'}]
+                inc_pat, exc_pat = STASH_AI_INCLUDE, NON_HK_EXCLUDE
+            else:
+                members = ['AI候选' if m == 'AI全解锁' else m for m in members]
+                inc_pat, exc_pat = ACCOUNT_INCLUDE, NON_HK_EXCLUDE
+        elif name == 'AI全解锁':
+            name = 'AI候选'
+            inc_pat, exc_pat = AI_CANDIDATE_INCLUDE, NON_HK_EXCLUDE
         else:
-            mh_type = {'smart': 'url-test'}.get(kind, kind)
-        group = {'name': name, 'type': mh_type}
+            inc_pat, exc_pat = group_filter_spec(name)
+        group = {'name': name, 'type': kind}
         if members:
-            group['proxies'] = [m for m in members if m not in SURGE_POOL_GROUPS]
+            group['proxies'] = members
         if inc_pat is not None or exc_pat is not None:
             group['include-all'] = True
             if inc_pat:
                 group['filter'] = '(?i)(' + inc_pat + ')'
             if exc_pat:
                 group['exclude-filter'] = '(?i)(' + exc_pat + ')'
-        if mh_type != 'select':
+        if stash:
+            if kind == 'select':
+                group['interval'] = -1  # Avoid recursively probing every child on mobile.
+            elif kind == 'fallback':
+                group.update(interval=600, lazy=True)
+            elif kind == 'smart' and 'policy-priority' in attrs:
+                group['policy-priority'] = attrs['policy-priority']
+        elif kind != 'select':
             group.update(
                 url=general['proxy-test-url'],
                 interval=int(attrs.get('interval', '300')),
                 lazy=True,
             )
-            if mh_type == 'url-test':
+            if kind == 'fallback':
+                group['empty-fallback'] = 'REJECT'
+            if kind == 'url-test':
                 group['tolerance'] = int(attrs.get('tolerance', '50'))
         icon = attrs.get('icon-url', '')
         if icon.startswith('https://'):
             group['icon'] = icon
         group['hidden'] = attrs.get('hidden') == '1'
         node_groups.append(group)
+    return node_groups
 
+
+def classical_providers(sets):
+    """Write the shared text rules once. Each client adds its own provider options."""
     providers = {}
     supported = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD', 'IP-CIDR', 'IP-CIDR6', 'IP-ASN', 'PROCESS-NAME'}
     omitted = Counter()
@@ -352,23 +384,35 @@ def mihomo(source, rules, sets):
             translated.append(','.join(parts))
         write('rules/mihomo/' + slug + '.list', '\n'.join(translated) + '\n')
         providers[slug] = {
-            'type': 'http', 'behavior': 'classical', 'format': 'text', 'interval': 43200,
-            'url': CDN + 'rules/mihomo/' + slug + '.list', 'path': './rules/' + slug + '.list',
-            'proxy': 'DIRECT',
+            'behavior': 'classical', 'format': 'text', 'interval': 43200,
+            'url': CDN + 'rules/mihomo/' + slug + '.list',
         }
+    return providers, dict(omitted)
 
+
+def clash_rules(rules, *, stash):
     translated = []
     for line in rules:
         parts = fields(line)
         if parts[0] == 'RULE-SET':
             parts[1] = parts[1].rsplit('/', 1)[1].removesuffix('.list')
+            if stash:
+                # Stash classical providers carry no-resolve on the individual IP rules.
+                parts = [part for part in parts if part != 'no-resolve']
             line = ','.join(parts)
         elif parts[0] == 'FINAL':
             parts[0] = 'MATCH'
             line = ','.join(parts)
-        line = translate_udp_rule(line, 'NETWORK,UDP', 'REJECT').replace('DEST-PORT,', 'DST-PORT,')
-        translated.append(line)
+        if not stash:
+            line = translate_udp_rule(line, 'NETWORK,UDP', 'REJECT')
+        translated.append(line.replace('DEST-PORT,', 'DST-PORT,'))
+    return translated
 
+
+def mihomo(source, rules, classical):
+    general = mapping(source['General'])
+    providers = {slug: {'type': 'http', **provider, 'path': './rules/' + slug + '.list', 'proxy': 'DIRECT'}
+                 for slug, provider in classical.items()}
     dns = {
         'enable': True, 'ipv6': False, 'enhanced-mode': 'fake-ip', 'fake-ip-range': '198.18.0.1/16',
         'default-nameserver': [item.strip() for item in general['dns-server'].split(',')],
@@ -387,7 +431,8 @@ def mihomo(source, rules, sets):
         ],
     }
     override = {
-        'dns': dns, 'proxy-groups': node_groups, 'rule-providers': providers, 'rules': translated,
+        'dns': dns, 'proxy-groups': clash_groups(source, stash=False),
+        'rule-providers': providers, 'rules': clash_rules(rules, stash=False),
         'geox-url': {
             'mmdb': 'https://fastly.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb',
             'asn': 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb',
@@ -406,7 +451,37 @@ def mihomo(source, rules, sets):
     write('mihomo/mihomo-override.yaml', yaml_text(override))
     write('mihomo/mihomo-override.js', 'function main(config) {\n  return Object.assign(config, ' +
           json.dumps(override, ensure_ascii=False, indent=2) + ');\n}\n')
-    return dict(omitted)
+
+
+def stash(source, sets, classical):
+    general = mapping(source['General'])
+    rules = ordered_rules(source, sets, keep_pre_matching=True)
+    providers = classical.copy()
+    for slug, entries in sets.values():
+        # Stash can read HTTP rules in place, preserving their order in the original list.
+        if any(entry.startswith(('URL-REGEX,', 'USER-AGENT,')) for entry in entries):
+            providers[slug] = {**classical[slug], 'url': CDN + 'rules/source/' + slug + '.list'}
+    doh = fields(general['encrypted-dns-server'])
+    dns = {
+        'ipv6': False, 'default-nameserver': fields(general['dns-server']),
+        'nameserver': doh, 'proxy-server-nameserver': doh,
+        'nameserver-policy': {host: value.removeprefix('server:')
+                              for host, value in mapping(source['Host']).items()},
+        'fake-ip-filter': fields(general['always-real-ip']) + ['*.local', '*.lan', 'localhost'],
+    }
+    http = {
+        'mitm': fields(mapping(source['MITM'])['hostname']),
+        'url-rewrite': [line.replace('"', '').replace('(?=/|$)(.*)$', '(/.*)?$').replace(' _ reject', ' - reject')
+                        for line in source['URL Rewrite']],
+        'header-rewrite': [line.removeprefix('http-request ').replace(' header-replace ', ' request-replace ')
+                           for line in source['Header Rewrite']],
+    }
+    config = {
+        'mode': 'rule', 'log-level': 'warning', 'dns': dns, 'http': http,
+        'proxy-groups': clash_groups(source, stash=True),
+        'rule-providers': providers, 'rules': clash_rules(rules, stash=True),
+    }
+    write('stash/stash.yaml', '# Stash 5.1+，添加订阅后请在 AI 组手选带完整标签的节点，默认 REJECT。\n' + yaml_text(config))
 
 
 def shadowrocket(source, rules):
@@ -782,7 +857,47 @@ def loon_groups(source):
     return result, remote_filters
 
 
-def loon(source, rules, template_path):
+def loon_rules(rules, sets):
+    by_slug = {slug: lines for slug, lines in sets.values()}
+    local, remote = ['DEST-PORT,53,REJECT'], []
+    earlier_domains = {}
+    last_domain = max((i for i, r in enumerate(rules) if r.startswith(('DOMAIN,', 'DOMAIN-SUFFIX,'))), default=-1)
+    for index, line in enumerate(rules):
+        if line.startswith('RULE-SET,'):
+            _, url, policy, *_ = fields(line)
+            tag = Path(urlsplit(url).path).stem
+            remote.append(f'{url},policy={policy},tag={tag},enabled=true')
+            if index > last_domain:
+                continue
+            for entry in by_slug[tag]:
+                if entry.startswith(('DOMAIN,', 'DOMAIN-SUFFIX,')):
+                    kind, host, *_ = entry.split(',')
+                    earlier_domains.setdefault((kind, host), policy)
+            continue
+        # Local rules outrank subscriptions in Loon. Preserve earlier specific
+        # matches (e.g. gemini.google before the local .google catch-all).
+        if line.startswith(('DOMAIN,', 'DOMAIN-SUFFIX,')):
+            kind, host, policy, *_ = fields(line)
+            children = []
+            for (match, domain), target in earlier_domains.items():
+                if (match == 'DOMAIN-SUFFIX' and (host == domain or host.endswith('.' + domain))) or (
+                        kind == 'DOMAIN' and domain == host):
+                    # Leave the full subtree to the subscriptions in their original order.
+                    break
+                if kind == 'DOMAIN-SUFFIX' and (domain == host or domain.endswith('.' + host)):
+                    children.append((match, domain, target))
+            else:
+                # A same-policy child may shield its own children from a later exception.
+                while children and children[-1][2] == policy:
+                    children.pop()
+                local.extend(','.join(child) for child in children)
+                local.append(line)
+            continue
+        local.append(translate_udp_rule(line, 'PROTOCOL,UDP', 'REJECT'))
+    return list(dict.fromkeys(local)), remote
+
+
+def loon(source, rules, sets, template_path):
     data = sections(template_path)
     groups_, filters = loon_groups(source)
     general = mapping(source['General'])
@@ -809,9 +924,7 @@ def loon(source, rules, template_path):
     data['Remote Proxy'] = []
     data['Remote Filter'] = filters
     data['Proxy Group'] = groups_
-    loon_rules = [translate_udp_rule(line, 'PROTOCOL,UDP', 'REJECT') for line in rules]
-    data['Rule'] = ['DEST-PORT,53,REJECT'] + loon_rules
-    data['Remote Rule'] = []
+    data['Rule'], data['Remote Rule'] = loon_rules(rules, sets)
 
     loon_host = mapping(data.get('Host', []))
     for host, value in mapping(source['Host']).items():
@@ -836,7 +949,7 @@ def loon(source, rules, template_path):
         updated_plugins.append(line)
     data['Plugin'] = updated_plugins
 
-    order = ['General', 'Proxy', 'Remote Proxy', 'Remote Filter', 'Proxy Group', 'Rule',
+    order = ['General', 'Proxy', 'Remote Proxy', 'Remote Filter', 'Proxy Group', 'Rule', 'Remote Rule',
              'Host', 'Rewrite', 'Script', 'Plugin', 'Mitm']
     write('loon/loon.lcf', '# 基础配置参考 iKeLee / luestr/ProxyResource（CC BY-NC-SA 4.0）。\n' + profile(data, order))
 
@@ -852,14 +965,18 @@ def main():
     source = sections(ROOT / 'surge/Surge.conf')
     sets = source_sets(source, args.refresh_rules)
     rules = ordered_rules(source, sets)
+    classical, skipped = classical_providers(sets)
+    mihomo(source, rules, classical)
+    stash(source, sets, classical)
     omitted = {
-        'Mihomo': mihomo(source, rules, sets),
+        'Mihomo': skipped,
+        'Stash': {kind: count for kind, count in skipped.items() if kind not in {'USER-AGENT', 'URL-REGEX'}},
         'Quantumult X': quantumultx(source, rules, sets),
         'Egern': egern(source, rules, sets),
     }
     shadowrocket(source, rules)
     loon_template = args.loon_source.resolve() if args.loon_source else (ROOT / 'loon/loon.lcf')
-    loon(source, rules, loon_template)
+    loon(source, rules, sets, loon_template)
     for index, line in enumerate(source['Rule']):
         parts = fields(line)
         if parts[0] in {'RULE-SET', 'DOMAIN-SET'}:
@@ -868,7 +985,7 @@ def main():
             source['Rule'][index] = ','.join(parts)
     write('surge/Surge.conf', profile(source, source))
     write('rules/unsupported.json', json.dumps(omitted, ensure_ascii=False, indent=2) + '\n')
-    print('Surge, Mihomo, Shadowrocket, Quantumult X, Egern, Loon configurations ready')
+    print('Surge, Mihomo, Stash, Shadowrocket, Quantumult X, Egern, Loon configurations ready')
 
 
 if __name__ == '__main__':
