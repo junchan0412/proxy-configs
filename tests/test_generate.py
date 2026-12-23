@@ -60,7 +60,9 @@ class SourceImportTests(unittest.TestCase):
             self.assertNotIn('policy-path', parsed['机场合集'][2])
             self.assertEqual(parsed['机场合集'][2]['include-all-proxies'], '1')
             self.assertEqual(parsed['账号合集'][2]['include-other-group'], '机场合集')
-            self.assertNotIn('policy-regex-filter', parsed['AI全解锁'][2])
+            self.assertEqual(
+                parsed['AI全解锁'][2]['policy-regex-filter'],
+                '(?i).*' + generate.AI_TAG_PATTERN + '.*')
             self.assertEqual(parsed['AI全解锁'][2]['include-other-group'], generate.PUBLIC_AI_REGIONS)
             self.assertEqual(generate.mapping(public['MITM']), {'hostname': 'g.cn, api.abema.io'})
 
@@ -69,24 +71,32 @@ class NonSurgeNativeAdaptationTests(unittest.TestCase):
     def test_semantic_filters_handle_transit_names_ai_tags_and_exclusions(self):
         ai_inc, ai_exc = generate.group_filter_spec('AI全解锁')
         ai_rx = re.compile(generate.combine_regex(ai_inc, ai_exc))
-        # Should match JP/US/EU, transit-prefixed JP, and non-HK residential/AI-tagged nodes.
+        # Only complete unlock tags qualify, regardless of their order or case.
+        for name in [
+            '🇺🇸 US-26 Enzonic [GPT|Gemini|Claude]',
+            '🇯🇵 JP-34 [claude | GPT | gemini]',
+            '🇬🇧 Britain 01 [Gemini|Claude|GPT]',
+            '🇸🇬 SG-02 家宽 [Claude|Gemini|GPT]',
+        ]:
+            self.assertRegex(name, ai_rx)
+        # Region, residential wording, or partial tags alone prove no service is unlocked.
         for name in [
             '🇯🇵 JP-01 飞鸟云',
             '广港IEPL 日本 01',
-            '🇺🇸 US-26 Enzonic [GPT|Gemini|Claude]',
             '🇬🇧 Britain 01',
             '🇪🇺 EU-01 Enzonic',
             '🇸🇬 SG-02 家宽',
+            '🇯🇵 JP-02 [GPT|Gemini]',
         ]:
-            self.assertRegex(name, ai_rx)
-        # Should reject HK (even with residential tag), Taiwan/Dubai (contains 'ai'), CN/MO/RU, ikuuu, junk.
+            self.assertNotRegex(name, ai_rx)
+        # Excluded regions and subscription metadata stay out even with a full tag.
         for name in [
-            '🇭🇰 HK-01 良心云',
+            '🇭🇰 HK-01 [GPT|Gemini|Claude]',
             '港01 家宽',
             '🇹🇼 Taiwan 01',
             '🇦🇪 Dubai 01',
-            '🇸🇬 SG-01 飞鸟云',
-            '🇯🇵 JP-19 ikuuu',
+            '🇸🇬 SG-01 ikuuu [GPT|Gemini|Claude]',
+            '🇯🇵 JP-19 [GPT|Gemini|Claude] ikuuu',
             '🇲🇴 澳门 01',
             '🇨🇳 回国 01',
             '🇷🇺 俄罗斯 01',
@@ -113,14 +123,107 @@ class ClientProfileTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.source = generate.sections(generate.ROOT / 'surge/Surge.conf')
-        cls.mihomo, cls.stash, cls.override = json.loads(subprocess.check_output([
+        cls.loon = generate.sections(generate.ROOT / 'loon/loon.lcf')
+        cls.shadowrocket = generate.sections(generate.ROOT / 'shadowrocket/shadowrocket.conf')
+        cls.mihomo, cls.stash, cls.override, cls.egern = json.loads(subprocess.check_output([
             'ruby', '-ryaml', '-rjson', '-e', 'puts ARGV.map { |p| YAML.load_file(p) }.to_json',
-            'mihomo/mihomo.yaml', 'stash/stash.yaml', 'mihomo/mihomo-override.yaml',
+            'mihomo/mihomo.yaml', 'stash/stash.yaml', 'mihomo/mihomo-override.yaml', 'egern/egern.yaml',
         ], cwd=generate.ROOT))
 
     @staticmethod
     def matches(group, node):
         return re.search(group['filter'], node) and not re.search(group['exclude-filter'], node)
+
+    def test_surge_pools_and_smart_priorities(self):
+        groups = generate.groups(self.source['Proxy Group'])
+        ai = groups['AI全解锁'][2]
+        self.assertEqual(ai['policy-regex-filter'], '(?i).*' + generate.AI_TAG_PATTERN + '.*')
+        self.assertEqual(ai['include-other-group'], '账号-日本, 账号-美国, 账号-欧洲')
+        account = groups['账号合集'][2]['policy-regex-filter']
+        self.assertRegex('广港IEPL 日本 01', account)
+        for name in ['香港 日本', 'jp IKUUU', 'US 到期', 'RU-01', '澳门 02']:
+            self.assertNotRegex(name, account)
+        hk = groups['香港'][2]['policy-regex-filter']
+        self.assertRegex('hk-01', hk)
+        self.assertNotRegex('深港专线 新加坡', hk)
+        self.assertNotRegex('广港IEPL 日本', hk)
+
+        stash = {g['name']: g for g in self.stash['proxy-groups']}
+        egern = {g['smart']['name']: g['smart'] for g in self.egern['policy_groups'] if 'smart' in g}
+        for name in ('Auto', 'Emby自动', 'AI全解锁'):
+            priority = groups[name][2]['policy-priority']
+            weights = {k: float(v) for k, v in (s.rsplit(':', 1) for s in priority.split(';'))}
+            if name != 'AI全解锁':
+                self.assertEqual(stash[name]['policy-priority'], priority)
+                self.assertEqual(egern[name]['priorities'], weights)
+            self.assertFalse(any(re.search(rx, 'Australia') for rx in weights))
+            if name == 'Auto':
+                for node, weight in [('广港IEPL 日本', 0.95), ('sg-02', 0.80)]:
+                    self.assertEqual([v for rx, v in weights.items() if re.search(rx, node)], [weight])
+
+    def test_local_dns_and_fake_ip_exceptions(self):
+        qx = (generate.ROOT / 'quantumultx/quantumultx.conf').read_text().splitlines()
+        real_ip = generate.fields(generate.mapping(self.source['General'])['always-real-ip'])
+        for host in ('*.lan', 'home.arpa', '*.home.arpa', '*.localdomain'):
+            self.assertIn(host, real_ip)
+            for profile in (self.source, self.loon, self.shadowrocket):
+                self.assertEqual(generate.mapping(profile['Host'])[host], 'server:system')
+            self.assertIn(f'server = /{host}/system', qx)
+            self.assertIn(host, self.egern['real_ip_domains'])
+            self.assertIn({'domain_wildcard': {'match': host, 'value': 'system'}}, self.egern['dns']['forward'])
+            self.assertEqual(self.stash['dns']['nameserver-policy'][host], 'system')
+            self.assertEqual(self.stash['dns']['fake-ip-filter'].count(host), 1)
+            self.assertEqual(self.mihomo['dns']['nameserver-policy'][host], 'system://')
+        self.assertEqual(self.mihomo['dns'], self.override['dns'])
+        filters = self.mihomo['dns']['fake-ip-filter']
+        for suffix in ('lan', 'local', 'localdomain', 'home.arpa'):
+            self.assertEqual(filters.count(f'DOMAIN-SUFFIX,{suffix},real-ip'), 1)
+        self.assertNotIn('DOMAIN,home.arpa,real-ip', filters)
+        self.assertEqual(filters[-1], 'MATCH,fake-ip')
+
+    def test_download_and_account_exceptions(self):
+        exceptions = ['DOMAIN,gateway.icloud.com,DIRECT', 'DOMAIN,api.github.com,国际基础服务']
+        edge = 'DOMAIN-SUFFIX,edgedl.me.gvt1.com,PROXY'
+        downloads = [r for r in self.source['Rule'] if r.startswith(('DOMAIN,', 'DOMAIN-SUFFIX,'))
+                     and r.endswith(',PROXY')]
+        self.assertIn(edge, downloads)
+        self.assertIn('DOMAIN,files.pythonhosted.org,PROXY', downloads)
+        self.assertIn('DOMAIN,packages.microsoft.com,PROXY', downloads)
+        for rules in (self.source['Rule'], self.shadowrocket['Rule'], self.mihomo['rules'],
+                      self.stash['rules'], self.loon['Rule']):
+            self.assertFalse(set(exceptions + downloads) - set(rules))
+            block = next(r for r in rules if r.startswith('AND,') and 'DOMAIN-SUFFIX,gemini.google' in r)
+            self.assertIn('PORT,443', block)
+            self.assertIn('UDP', block)
+            self.assertIn(',REJECT', block)
+            self.assertLess(rules.index(block), rules.index(exceptions[0]))
+            if rules is not self.loon['Rule']:
+                for policy, entries in [('AI', exceptions), ('国际媒体', [edge])]:
+                    pos = next(i for i, r in enumerate(rules) if r.startswith('RULE-SET,')
+                               and generate.fields(r)[2] == policy)
+                    for entry in entries:
+                        self.assertLess(rules.index(entry), pos)
+
+        qx = (generate.ROOT / 'quantumultx/routing.list').read_text().splitlines()
+        egern = self.egern['rules']
+        for rule in exceptions + downloads:
+            kind, host, policy = rule.split(',')
+            key = 'host' if kind == 'DOMAIN' else 'host-suffix'
+            target = 'direct' if policy == 'DIRECT' else policy
+            line = f'{key}, {host}, {target}'
+            self.assertIn(line, qx)
+            if key == 'host':
+                self.assertEqual([r for r in qx if r.startswith(f'host, {host}, ')], [line])
+            native = {kind.lower().replace('-', '_'): {'match': host, 'policy': policy}}
+            self.assertIn(native, egern)
+            if rule in exceptions or rule == edge:
+                group = '国际媒体' if rule == edge else 'AI'
+                pos = next(i for i, r in enumerate(egern) if r.get('rule_set', {}).get('policy') == group)
+                self.assertLess(egern.index(native), pos)
+        self.assertLess(qx.index('host-suffix, edgedl.me.gvt1.com, PROXY'),
+                        qx.index('host-suffix, gvt1.com, 国际媒体'))
+        self.assertLess(qx.index('host, gateway.icloud.com, direct'),
+                        qx.index('host-suffix, gateway.icloud.com, AI'))
 
     def test_mihomo_candidates_work_without_tags(self):
         groups = {g['name']: g for g in self.mihomo['proxy-groups']}
@@ -193,7 +296,7 @@ class ClientProfileTests(unittest.TestCase):
         self.assertEqual(omissions['Stash'], {})
 
     def test_loon_remote_rules_keep_policy_order_and_local_ip_flags(self):
-        loon = generate.sections(generate.ROOT / 'loon/loon.lcf')
+        loon = self.loon
         expected = [generate.fields(r)[1:3] for r in self.source['Rule'] if r.startswith('RULE-SET,')]
         self.assertEqual(loon['Remote Rule'], [
             f'{url},policy={policy},tag={Path(url).stem},enabled=true' for url, policy in expected])
@@ -204,6 +307,20 @@ class ClientProfileTests(unittest.TestCase):
             r.replace(',pre-matching', '') for r in self.source['Rule'] if r.startswith('IP-CIDR,')])
         self.assertLess(local.index('DOMAIN-SUFFIX,gemini.google,AI'),
                         local.index('DOMAIN-SUFFIX,google,国际基础服务'))
+        self.assertLess(local.index('DOMAIN-SUFFIX,yt3.ggpht.com,国际媒体'),
+                        local.index('DOMAIN-SUFFIX,ggpht.com,国际基础服务'))
+
+    def test_loon_account_filters_exclude_mixed_regions(self):
+        filters = generate.mapping(self.loon['Remote Filter'])
+        groups = generate.mapping(self.loon['Proxy Group'])
+        for name in generate.ACCOUNT_REGION_GROUPS:
+            key = name + '节点'
+            self.assertIn(key, generate.fields(groups[name]))
+            rx = json.loads(filters[key].split('FilterKey = ', 1)[1])
+            region = name.removeprefix('账号-')
+            self.assertRegex('广港IEPL ' + region, rx)
+            self.assertNotRegex('香港 ' + region, rx)
+            self.assertNotRegex(region + ' IKUUU', rx)
 
     def test_loon_preserves_overlapping_subscription_domains(self):
         first, second = 'https://example.org/a.list', 'https://example.org/b.list'

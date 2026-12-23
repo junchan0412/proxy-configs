@@ -35,8 +35,13 @@ bypass-tun = 0.0.0.0/8,127.0.0.0/8,169.254.0.0/16,224.0.0.0/4,255.255.255.255/32
 日本节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
 美国节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b)"
 欧洲节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+账号-日本节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+账号-美国节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b)"
+账号-新加坡节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)"
+账号-欧洲节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+账号-台湾节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
 账号节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇸🇬|新加坡|Singapore|\\bSG\\b|SGP|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
-AI节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z]))"
+AI节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\\[\\s*(?:GPT\\s*\\|\\s*Gemini\\s*\\|\\s*Claude|GPT\\s*\\|\\s*Claude\\s*\\|\\s*Gemini|Gemini\\s*\\|\\s*GPT\\s*\\|\\s*Claude|Gemini\\s*\\|\\s*Claude\\s*\\|\\s*GPT|Claude\\s*\\|\\s*GPT\\s*\\|\\s*Gemini|Claude\\s*\\|\\s*Gemini\\s*\\|\\s*GPT)\\s*\\])"
 全部节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*"
 
 [Proxy Group]
@@ -59,11 +64,11 @@ AI全解锁 = fallback,AI节点,interval = 300,img-url = https://raw.githubuserc
 日本 = url-test,日本节点,interval = 300,tolerance = 50
 美国 = url-test,美国节点,interval = 300,tolerance = 50
 欧洲 = url-test,欧洲节点,interval = 300,tolerance = 50
-账号-日本 = fallback,日本节点,interval = 300
-账号-美国 = fallback,美国节点,interval = 300,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png
-账号-新加坡 = fallback,新加坡节点,interval = 300,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
-账号-欧洲 = fallback,欧洲节点,interval = 300
-账号-台湾 = fallback,台湾节点,interval = 300,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
+账号-日本 = fallback,账号-日本节点,interval = 300
+账号-美国 = fallback,账号-美国节点,interval = 300,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/US.png
+账号-新加坡 = fallback,账号-新加坡节点,interval = 300,img-url = https://gitlab.com/lodepuly/iconlibrary/-/raw/main/Flag_icon/120px/SG.png
+账号-欧洲 = fallback,账号-欧洲节点,interval = 300
+账号-台湾 = fallback,账号-台湾节点,interval = 300,img-url = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/flag/TW_01.png
 
 [Rule]
 DEST-PORT,53,REJECT
@@ -79,9 +84,11 @@ IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
 IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
 IP-CIDR,1.12.12.12/32,DIRECT,no-resolve
 IP-CIDR,120.53.53.53/32,DIRECT,no-resolve
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(OR,((DOMAIN-SUFFIX,google.com),(DOMAIN-SUFFIX,googleapis.com),(DOMAIN-SUFFIX,gstatic.com),(DOMAIN-SUFFIX,googleusercontent.com),(DOMAIN-SUFFIX,youtube.com),(DOMAIN-SUFFIX,googlevideo.com),(DOMAIN-SUFFIX,ytimg.com),(DOMAIN-SUFFIX,ggpht.com),(DOMAIN-SUFFIX,gvt1.com),(DOMAIN-SUFFIX,gvt2.com),(DOMAIN-SUFFIX,gateway.icloud.com),(DOMAIN-SUFFIX,openai.com),(DOMAIN-SUFFIX,chatgpt.com),(DOMAIN-SUFFIX,oaistatic.com),(DOMAIN-SUFFIX,oaiusercontent.com),(DOMAIN-SUFFIX,claude.ai),(DOMAIN-SUFFIX,anthropic.com),(DOMAIN-SUFFIX,perplexity.ai)))),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(OR,((DOMAIN-SUFFIX,gemini.google),(DOMAIN-SUFFIX,google.com),(DOMAIN-SUFFIX,googleapis.com),(DOMAIN-SUFFIX,gstatic.com),(DOMAIN-SUFFIX,googleusercontent.com),(DOMAIN-SUFFIX,youtube.com),(DOMAIN-SUFFIX,googlevideo.com),(DOMAIN-SUFFIX,ytimg.com),(DOMAIN-SUFFIX,ggpht.com),(DOMAIN-SUFFIX,gvt1.com),(DOMAIN-SUFFIX,gvt2.com),(DOMAIN-SUFFIX,gateway.icloud.com),(DOMAIN-SUFFIX,openai.com),(DOMAIN-SUFFIX,chatgpt.com),(DOMAIN-SUFFIX,oaistatic.com),(DOMAIN-SUFFIX,oaiusercontent.com),(DOMAIN-SUFFIX,claude.ai),(DOMAIN-SUFFIX,anthropic.com),(DOMAIN-SUFFIX,perplexity.ai)))),REJECT
 OR,((DEST-PORT,25),(DEST-PORT,110),(DEST-PORT,143),(DEST-PORT,465),(DEST-PORT,587)),DIRECT
 AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com),(DOMAIN-SUFFIX,pool.ntp.org))),(DEST-PORT,123)),DIRECT
+DOMAIN,gateway.icloud.com,DIRECT
+DOMAIN,api.github.com,国际基础服务
 DOMAIN-SUFFIX,augment.com,AI
 DOMAIN-SUFFIX,augmentcode.com,AI
 DOMAIN-SUFFIX,grokusercontent.com,AI
@@ -91,6 +98,7 @@ DOMAIN-SUFFIX,udify.app,AI
 DOMAIN-SUFFIX,traeapi.us,AI
 DOMAIN,trae-api-sg.mchost.guru,AI
 DOMAIN,trae-api-us.mchost.guru,AI
+DOMAIN-SUFFIX,edgedl.me.gvt1.com,PROXY
 DOMAIN-SUFFIX,yt3.googleusercontent.com,国际媒体
 DOMAIN-SUFFIX,wide-youtube.l.google.com,国际媒体
 DOMAIN-SUFFIX,withyoutube.com,国际媒体
@@ -106,6 +114,21 @@ DOMAIN,raw.githubusercontent.com,PROXY
 DOMAIN,codeload.github.com,PROXY
 DOMAIN,storage.googleapis.com,PROXY
 DOMAIN-SUFFIX,dl.google.com,PROXY
+DOMAIN,objects-origin.githubusercontent.com,PROXY
+DOMAIN,media.githubusercontent.com,PROXY
+DOMAIN,pkg-containers.githubusercontent.com,PROXY
+DOMAIN,github-registry-files.githubusercontent.com,PROXY
+DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com,PROXY
+DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com,PROXY
+DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com,PROXY
+DOMAIN-SUFFIX,gallerycdn.vsassets.io,PROXY
+DOMAIN,vscode.blob.core.windows.net,PROXY
+DOMAIN,globalcdn.nuget.org,PROXY
+DOMAIN,packages.microsoft.com,PROXY
+DOMAIN,dl-ssl.google.com,PROXY
+DOMAIN,dl.googleusercontent.com,PROXY
+DOMAIN,files.pythonhosted.org,PROXY
+DOMAIN,dl.k8s.io,PROXY
 DOMAIN-SUFFIX,antigravity.google,AI
 DOMAIN-SUFFIX,deepmind.google,AI
 DOMAIN-SUFFIX,flow.google,AI
@@ -244,6 +267,10 @@ _hotspot_.m2m = server:system
 hotspot.cslwifi.com = server:system
 stun.l.google.com = server:system
 stun?.l.google.com = server:system
+*.lan = server:system
+home.arpa = server:system
+*.home.arpa = server:system
+*.localdomain = server:system
 
 [Rewrite]
 request if ${url} ~= /^https?:\/\/(www\.)?(g|google)\.cn/i then redirect(302, "https://www.google.com")

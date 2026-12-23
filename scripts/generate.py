@@ -50,10 +50,11 @@ REGION_PATTERNS = {
     ),
 }
 
-AI_TAG_PATTERN = (
-    r'ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|'
-    r'(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z])'
-)
+# Match one complete Sub-Store result without relying on regex lookaheads.
+AI_TAG_PATTERN = r'\[\s*(?:' + '|'.join(
+    r'\s*\|\s*'.join(tags)
+    for tags in permutations(('GPT', 'Gemini', 'Claude'))
+) + r')\s*\]'
 
 SURGE_POOL_GROUPS = {'机场合集', '账号合集'}
 ACCOUNT_REGION_GROUPS = {'账号-日本', '账号-美国', '账号-新加坡', '账号-欧洲', '账号-台湾'}
@@ -67,12 +68,8 @@ AUTO_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '台湾',
 EMBY_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '新加坡', '台湾', '日本')))
 ACCOUNT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '新加坡', '欧洲', '台湾')))
 AI_CANDIDATE_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲')))
-AI_UNLOCK_INCLUDE = union_patterns(AI_CANDIDATE_INCLUDE, AI_TAG_PATTERN)
+AI_UNLOCK_INCLUDE = AI_TAG_PATTERN
 AI_SELECT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲', '新加坡', '台湾')), AI_TAG_PATTERN)
-# Match one complete Sub-Store result without relying on regex lookaheads.
-STASH_AI_INCLUDE = r'\[\s*(?:' + union_patterns(*(
-    r'\s*\|\s*'.join(tags) for tags in permutations(('GPT', 'Gemini', 'Claude'))
-)) + r')\s*\]'
 
 
 def combine_regex(include_pat, exclude_pat):
@@ -199,7 +196,7 @@ def import_surge(path):
             attrs['include-other-group'] = '机场合集'
             attrs.pop('update-interval', None)
         elif name == 'AI全解锁':
-            attrs.pop('policy-regex-filter', None)
+            attrs['policy-regex-filter'] = '(?i).*' + AI_TAG_PATTERN + '.*'
             attrs['include-other-group'] = PUBLIC_AI_REGIONS
         parts = [kind] + members + [format_attr(key, value) for key, value in attrs.items()]
         public_groups.append(name + ' = ' + ', '.join(parts))
@@ -323,7 +320,7 @@ def clash_groups(source, *, stash):
             if stash:
                 # An empty Stash group becomes DIRECT. Keep a safe first choice even without tags.
                 members = ['REJECT'] + [m for m in members if m not in {'AI全解锁', 'REJECT'}]
-                inc_pat, exc_pat = STASH_AI_INCLUDE, NON_HK_EXCLUDE
+                inc_pat, exc_pat = AI_UNLOCK_INCLUDE, NON_HK_EXCLUDE
             else:
                 members = ['AI候选' if m == 'AI全解锁' else m for m in members]
                 inc_pat, exc_pat = ACCOUNT_INCLUDE, NON_HK_EXCLUDE
@@ -409,6 +406,27 @@ def clash_rules(rules, *, stash):
     return translated
 
 
+def clash_real_ip_domains(general):
+    return list(dict.fromkeys(fields(general['always-real-ip']) + ['*.local', '*.lan', 'localhost']))
+
+
+def mihomo_ip_filter(general):
+    domains = clash_real_ip_domains(general)
+    suffixes = {key for key in ('local', 'lan', 'localdomain', 'home.arpa') if '*.' + key in domains}
+    rules = []
+    for item in domains:
+        if item in suffixes:
+            continue  # DOMAIN-SUFFIX also covers the apex.
+        if item.startswith('*.') and item[2:] in suffixes:
+            rules.append('DOMAIN-SUFFIX,' + item[2:] + ',real-ip')
+        elif '*' not in item and '?' not in item:
+            rules.append('DOMAIN,' + item + ',real-ip')
+        else:
+            pattern = re.escape(item).replace(r'\*', '.*').replace(r'\?', '.')
+            rules.append('DOMAIN-REGEX,^' + pattern + '$,real-ip')
+    return rules + ['MATCH,fake-ip']
+
+
 def mihomo(source, rules, classical):
     general = mapping(source['General'])
     providers = {slug: {'type': 'http', **provider, 'path': './rules/' + slug + '.list', 'proxy': 'DIRECT'}
@@ -422,13 +440,7 @@ def mihomo(source, rules, classical):
             for host, value in mapping(source['Host']).items()
         },
         'fake-ip-filter-mode': 'rule',
-        'fake-ip-filter': [
-            'DOMAIN-REGEX,^' + re.escape(item.strip()).replace(r'\*', '.*').replace(r'\?', '.') + '$,real-ip'
-            for item in general['always-real-ip'].split(',')
-        ] + [
-            'DOMAIN-SUFFIX,local,real-ip', 'DOMAIN-SUFFIX,lan,real-ip',
-            'DOMAIN,localhost,real-ip', 'MATCH,fake-ip',
-        ],
+        'fake-ip-filter': mihomo_ip_filter(general),
     }
     override = {
         'dns': dns, 'proxy-groups': clash_groups(source, stash=False),
@@ -467,7 +479,7 @@ def stash(source, sets, classical):
         'nameserver': doh, 'proxy-server-nameserver': doh,
         'nameserver-policy': {host: value.removeprefix('server:')
                               for host, value in mapping(source['Host']).items()},
-        'fake-ip-filter': fields(general['always-real-ip']) + ['*.local', '*.lan', 'localhost'],
+        'fake-ip-filter': clash_real_ip_domains(general),
     }
     http = {
         'mitm': fields(mapping(source['MITM'])['hostname']),
@@ -574,7 +586,14 @@ def quantumultx(source, rules, sets):
         'IP-ASN': 'ip-asn', 'GEOIP': 'geoip', 'USER-AGENT': 'user-agent',
     }
     result, omitted, final = [], Counter(), None
+    # An explicit host exception can also occur in a later flattened subscription.
+    explicit_hosts = {fields(line)[1] for line in rules if line.startswith('DOMAIN,')}
+    seen_hosts = set()
     for kind, value, policy, _ in expanded_rules(rules, sets):
+        if kind == 'DOMAIN' and value in explicit_hosts:
+            if value in seen_hosts:
+                continue
+            seen_hosts.add(value)
         if kind == 'FINAL':
             final = 'final, ' + builtin(policy)
         elif kind in types:
@@ -797,15 +816,11 @@ def egern(source, rules, sets):
 
 
 def loon_groups(source):
-    """Build native Loon Remote Filters (9 clean filters) and Proxy Groups (no Surge pool groups, fallback for sticky accounts)."""
+    """Keep account exclusions separate from ordinary Loon region filters."""
     spec = groups(source['Proxy Group'])
     filter_defs = {
-        '香港节点': combine_regex(REGION_PATTERNS['香港'], CLEAN_EXCLUDE),
-        '台湾节点': combine_regex(REGION_PATTERNS['台湾'], CLEAN_EXCLUDE),
-        '新加坡节点': combine_regex(REGION_PATTERNS['新加坡'], CLEAN_EXCLUDE),
-        '日本节点': combine_regex(REGION_PATTERNS['日本'], CLEAN_EXCLUDE),
-        '美国节点': combine_regex(REGION_PATTERNS['美国'], CLEAN_EXCLUDE),
-        '欧洲节点': combine_regex(REGION_PATTERNS['欧洲'], CLEAN_EXCLUDE),
+        **{name + '节点': combine_regex(*group_filter_spec(name))
+           for name in spec if name in REGION_PATTERNS or name in ACCOUNT_REGION_GROUPS},
         '账号节点': combine_regex(ACCOUNT_INCLUDE, NON_HK_EXCLUDE),
         'AI节点': combine_regex(AI_UNLOCK_INCLUDE, NON_HK_EXCLUDE),
         '全部节点': combine_regex(None, JUNK_EXCLUDE),
@@ -823,10 +838,8 @@ def loon_groups(source):
             loon_kind = {'smart': 'url-test'}.get(kind, kind)
 
         expanded = [m for m in members if m not in SURGE_POOL_GROUPS]
-        if name in REGION_PATTERNS:
+        if name in REGION_PATTERNS or name in ACCOUNT_REGION_GROUPS:
             expanded.append(name + '节点')
-        elif name in ACCOUNT_REGION_GROUPS:
-            expanded.append(name.removeprefix('账号-') + '节点')
         elif name == 'Auto':
             expanded += ['香港节点', '台湾节点', '新加坡节点', '日本节点', '美国节点']
         elif name == 'Emby自动':

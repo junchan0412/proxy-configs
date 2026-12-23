@@ -27,6 +27,10 @@ real_ip_domains:
 - "*.pool.ntp.org"
 - time*.cloud.tencent.com
 - ntp?.aliyun.com
+- "*.lan"
+- home.arpa
+- "*.home.arpa"
+- "*.localdomain"
 dns:
   bootstrap:
   - 223.5.5.5
@@ -115,6 +119,18 @@ dns:
   - domain_wildcard:
       match: "*.xiaomi.com"
       value: https://1.12.12.12/dns-query
+  - domain_wildcard:
+      match: "*.lan"
+      value: system
+  - domain_wildcard:
+      match: home.arpa
+      value: system
+  - domain_wildcard:
+      match: "*.home.arpa"
+      value: system
+  - domain_wildcard:
+      match: "*.localdomain"
+      value: system
   - domain_wildcard:
       match: amplifi.lan
       value: system
@@ -366,10 +382,10 @@ policy_groups:
       States|\\bUSA\\b|\\bUS\\b)"
     hidden: true
     priorities:
-      "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK)": 0.7
-      "(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore)": 0.8
-      "(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai)": 0.9
-      "(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪)": 0.95
+      "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(^|[\\s\\-_|])港)": 0.7
+      "(?i)(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)": 0.8
+      "(?i)(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)": 0.9
+      "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)": 0.95
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
 - smart:
@@ -380,10 +396,10 @@ policy_groups:
     filter: "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
     hidden: true
     priorities:
-      "(\U0001F1ED\U0001F1F0|香港|港|Hong|HK)": 0.7
-      "(\U0001F1F8\U0001F1EC|新加坡|SG|Singapore)": 0.8
-      "(\U0001F1F9\U0001F1FC|台湾|台|TW|Tai)": 0.9
-      "(\U0001F1EF\U0001F1F5|日本|JP|Japan|东京|大阪)": 0.95
+      "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(^|[\\s\\-_|])港)": 0.7
+      "(?i)(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)": 0.8
+      "(?i)(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)": 0.9
+      "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)": 0.95
     latency_test_url: http://cp.cloudflare.com/generate_204
     icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/emby.png
 - fallback:
@@ -391,9 +407,7 @@ policy_groups:
     policies:
     - 机场合集
     flatten: true
-    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-      States|\\bUSA\\b|\\bUS\\b|\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
-      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|ChatGPT|OpenAI|Gemini|Claude|家宽|家寬|住宅|原生|(?:^|[^A-Za-z])(?:GPT|AI|ISP)(?:$|[^A-Za-z]))"
+    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\\[\\s*(?:GPT\\s*\\|\\s*Gemini\\s*\\|\\s*Claude|GPT\\s*\\|\\s*Claude\\s*\\|\\s*Gemini|Gemini\\s*\\|\\s*GPT\\s*\\|\\s*Claude|Gemini\\s*\\|\\s*Claude\\s*\\|\\s*GPT|Claude\\s*\\|\\s*GPT\\s*\\|\\s*Gemini|Claude\\s*\\|\\s*Gemini\\s*\\|\\s*GPT)\\s*\\])"
     hidden: true
     interval: 300
     latency_test_url: http://cp.cloudflare.com/generate_204
@@ -561,6 +575,8 @@ rules:
     - or:
         match:
         - domain_suffix:
+            match: gemini.google
+        - domain_suffix:
             match: google.com
         - domain_suffix:
             match: googleapis.com
@@ -635,6 +651,12 @@ rules:
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/apple-cn.yaml
     policy: DIRECT
+- domain:
+    match: gateway.icloud.com
+    policy: DIRECT
+- domain:
+    match: api.github.com
+    policy: 国际基础服务
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/ai.yaml
     policy: AI
@@ -671,6 +693,9 @@ rules:
 - domain:
     match: trae-api-us.mchost.guru
     policy: AI
+- domain_suffix:
+    match: edgedl.me.gvt1.com
+    policy: PROXY
 - domain_suffix:
     match: yt3.googleusercontent.com
     policy: 国际媒体
@@ -731,8 +756,50 @@ rules:
 - domain_suffix:
     match: dl.google.com
     policy: PROXY
+- domain:
+    match: objects-origin.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: media.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: pkg-containers.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: github-registry-files.githubusercontent.com
+    policy: PROXY
+- domain:
+    match: github-production-release-asset-2e65be.s3.amazonaws.com
+    policy: PROXY
+- domain:
+    match: github-production-repository-file-5c1aeb.s3.amazonaws.com
+    policy: PROXY
+- domain:
+    match: github-production-user-asset-6210df.s3.amazonaws.com
+    policy: PROXY
 - domain_suffix:
-    match: edgedl.me.gvt1.com
+    match: gallerycdn.vsassets.io
+    policy: PROXY
+- domain:
+    match: vscode.blob.core.windows.net
+    policy: PROXY
+- domain:
+    match: globalcdn.nuget.org
+    policy: PROXY
+- domain:
+    match: packages.microsoft.com
+    policy: PROXY
+- domain:
+    match: dl-ssl.google.com
+    policy: PROXY
+- domain:
+    match: dl.googleusercontent.com
+    policy: PROXY
+- domain:
+    match: files.pythonhosted.org
+    policy: PROXY
+- domain:
+    match: dl.k8s.io
     policy: PROXY
 - rule_set:
     match: https://raw.githubusercontent.com/junchan0412/proxy-configs/main/rules/egern/google-fcm.yaml

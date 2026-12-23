@@ -34,6 +34,10 @@ policy-path=你的Surge订阅地址
 
 地区组按节点名称筛选，节点备注需包含常见地区标识（如 `香港`/`HK`、`台湾`/`TW`、`新加坡`/`SG`、`日本`/`JP`、`美国`/`US`、`欧洲`/`EU`/`英国`/`GB`/`德国`/`荷兰` 等）。
 
+公开模板的 `AI全解锁` 只从日本、美国和欧洲三个账号组中筛选带完整 `[GPT|Gemini|Claude]` 标签的节点。三项须在同一对方括号中，顺序、大小写和空格不限。检测由 Sub-Store 等订阅端工具完成。没有完整标签时，请在 `AI` 中手选有节点的 `账号出口` 或账号地区。[Smart 权重](https://manual.nssurge.com/policy-groups/smart.html)会影响选点，无法保证出口固定。需要固定节点时，请在 `账号出口` 中直接选择单个节点。
+
+局域网域名 `*.lan`、`home.arpa`、`*.home.arpa` 和 `*.localdomain` 使用[系统 DNS](https://manual.nssurge.com/dns/local-dns-mapping.html)，并加入 `always-real-ip`。请确保当前网络的系统 DNS 能解析这些名称。
+
 ### Mihomo
 
 在完整配置中添加自己的 `proxies` 或 `proxy-providers`（模板不含占位项）：
@@ -104,7 +108,7 @@ Loon 使用 [原生订阅规则](https://nsloon.app/docs/Loon/config-example) �
 
 ## 策略组架构
 
-面板仅显示 **10 个顶层可见组**，底层节点池、自动 Smart 组和 6 大地区组（香港 / 台湾 / 新加坡 / 日本 / 美国 / 欧洲，合并英欧）全部隐藏归位，并全局过滤低质或未标地区节点：
+Surge 面板显示 **10 个顶层策略组**，隐藏节点池、自动组和六个地区组（香港、台湾、新加坡、日本、美国、欧洲）。地区筛选依据节点名称，无法核验实际出口位置或线路质量。
 
 | 层级 | 策略组 | 用途与默认选择 |
 |---|---|---|
@@ -123,11 +127,11 @@ Loon 使用 [原生订阅规则](https://nsloon.app/docs/Loon/config-example) �
 
 Surge 的 `pre-matching` 拦截优先执行，其余规则按配置顺序匹配：
 
-1. 国内加密 DNS IP 直连、已知 App 自带 DoH 拦截、恶意 IP 拦截、海外核心站点 QUIC（UDP 443）优雅拦截与广告拦截；
+1. 国内加密 DNS IP 直连，拦截已知 App 自带 DoH、恶意 IP、广告及 `gemini.google` 等站点的 UDP/QUIC 443 流量。
 2. 局域网/私网、邮件端口、NTP 授时、APNs 与中国区 Apple 直连；
-3. AI 服务（`AI`）；
-4. 国际媒体：YouTube、Spotify、Netflix、Disney+、Twitch（`国际媒体`）；
-5. 大流量静态资源与下载 CDN 减负：`static.microsoft`、`objects/release-assets/raw/codeload.githubusercontent.com`、`storage.googleapis.com`、`dl.google.com` 等提前分流至高速 `PROXY`；
+3. 在 AI 规则集之前指定 `gateway.icloud.com` 直连、`api.github.com` 走 `国际基础服务`。其余匹配 AI 规则的请求走 `AI`。
+4. 将 `edgedl.me.gvt1.com` 及其子域优先分配给 `PROXY`，避免被 YouTube 的 `gvt1.com` 后缀规则覆盖。`redirector.gvt1.com` 等媒体请求仍走 `国际媒体`。
+5. GitHub 发布包、对象和容器层，VS Code 扩展、NuGet、Microsoft 软件包、Google 下载、Python 包及 Kubernetes 下载等静态资源走 `PROXY`，减少账号出口的下载流量。
 6. Google 全家桶生态（`国际基础服务`）；
 7. 测速（`SpeedTest`）与开发/国际基础设施（GitHub、Cloudflare、PayPal、Notion、Wikipedia、Dropbox、AOL → `国际基础服务`）；
 8. 海外通信与国际社媒（`国际社媒`）；
@@ -178,7 +182,9 @@ python3 scripts/check-native.py /path/to/mihomo
 
 - **订阅容器与代理集差异**：Surge 需要通过 `[Proxy Group]` 中的 `机场合集`/`账号合集` 挂载 `policy-path`；Mihomo、Stash、Shadowrocket、Quantumult X 和 Loon 均在顶层原生管理订阅/代理集，因此**不生成多余的 `机场合集` 与 `账号合集` 策略组**，改由各客户端原生过滤机制直接从订阅池筛选节点。Egern 因通过策略组 `urls` 挂载订阅，仅保留 1 个隐藏的 `机场合集` 挂载点（移除 `账号合集`），且仅在叶子组启用 `flatten`。
 - **自动选点**。Stash 使用 [Smart 策略组](https://stash.wiki/proxy-protocols/smart-group) 处理日常地区、`Auto` 和 `Emby自动`，后两组沿用 Surge 权重。手选组关闭递归测速。Mihomo 使用 `url-test`，保留 TUN、GeoData 下载地址和 DNS 规则模式。Stash 单独配置节点域名解析、局域网系统 DNS 和 Fake IP 例外。
-- **账号与 AI**。Mihomo 和 Stash 的账号地区组均使用 `fallback`。两端动态筛选账号和 AI 节点时会排除香港、澳门、回国、俄罗斯、`ikuuu` 和套餐信息行，保留 `广港IEPL 日本` 等中转名称。Surge 使用 Smart，Shadowrocket、Loon、Egern 的账号地区与 `AI全解锁` 使用 `fallback`，Quantumult X 使用 `available`。组名不代表实测结果。
+- **账号节点**按地区和排除条件筛选，排除香港、澳门、回国、俄罗斯、`ikuuu` 和套餐信息行，保留 `广港IEPL 日本` 等中转名称。Loon 为五个账号地区各设独立的 `NameRegex` 筛选器，避免混合地区的节点通过普通地区组进入账号组。
+- **AI 选点**在 Mihomo 上只使用地区和连通性。公开 Surge 模板在三个账号地区中匹配完整标签并使用 Smart。Stash 在手选组中列出符合条件的带标签节点。Shadowrocket、Loon、Egern 和 Quantumult X 从订阅池按完整标签和排除条件筛选，前三者使用 `fallback`，Quantumult X 使用 `available`。
+- **Quantumult X** 展开订阅时，若配置中单独指定的精确域名重复出现，只保留首次匹配的策略，避免后续订阅覆盖 GitHub API 和下载分流。
 - **QUIC 拦截规则**：Surge 和 Stash 使用 `PROTOCOL,UDP/QUIC` + `REJECT-NO-DROP`，Mihomo 自动转换为 `NETWORK,UDP` + `REJECT`，Egern 使用原生 `protocol: udp/quic` + `REJECT`，Shadowrocket/Loon 转换为 `PROTOCOL,UDP` + `REJECT`。
 - **Stash 规则**保留 8 条 `pre-matching` 提前拦截规则、41 条 URL 规则和 15 条 User-Agent 规则。匹配 HTTPS 请求的 URL 或 User-Agent 需要对相应主机启用 MITM。受 Network Extension 限制，iOS 和 tvOS 会忽略 `PROCESS-NAME`。详见 [Stash 规则类型](https://stash.wiki/rules/rule-types)。
 - **其他客户端的规则差异**见 [rules/unsupported.json](rules/unsupported.json)。Mihomo 省略上述 41 条 URL 与 15 条 User-Agent 规则。Quantumult X 不支持逻辑规则（`AND`/`OR`）、进程规则与 URL 规则。Egern 快照不含 120 条进程规则，逻辑规则以原生 `and`/`or` 表达。
