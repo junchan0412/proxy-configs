@@ -36,11 +36,11 @@ class SourceImportTests(unittest.TestCase):
                 '[General]\nhttp-api = test@127.0.0.1:6171\n'
                 'http-api-mcp = true\nhttp-api-tls = true\n'
                 'http-api-web-dashboard = true\nexternal-controller-access = test\n'
-                'dns-server = 223.5.5.5\n'
+                'HTTP-API = secret\ndns-server = 223.5.5.5\n'
                 '[Proxy]\nPrivate = snell, example.test, 443, psk=test\n'
                 '[Proxy Group]\n'
                 '机场合集 = select, Private, REJECT, '
-                'policy-path=https://example.test/private-subscription, update-interval=3600\n'
+                'Policy-Path=https://example.test/private-subscription, update-interval=3600\n'
                 '账号合集 = select, REJECT, '
                 'policy-path=https://example.test/account-subscription, update-interval=-1\n'
                 'AI全解锁 = smart, policy-regex-filter=^(?!.*ikuuu).*Gemini.*, include-other-group=账号合集\n'
@@ -49,10 +49,12 @@ class SourceImportTests(unittest.TestCase):
                 '[URL Rewrite]\n'
                 '[Header Rewrite]\n'
                 '[MITM]\nhostname = g.cn, api.abema.io\nca-p12 = test\nca-passphrase = test\n'
+                'CA-P12 = test\nca-keystore-name = private\nserver-certificates = private\n'
                 '[Script]\ntask = type=cron,cronexp=0 0 * * *,script-path=https://example.test/a.js\n')
             with patch.object(generate, 'ROOT', root):
                 generate.import_surge(source)
             public = generate.sections(root / 'surge/Surge.conf')
+            self.assertNotIn('private-subscription', (root / 'surge/Surge.conf').read_text())
             self.assertEqual(public['General'], ['dns-server = 223.5.5.5'])
             self.assertEqual(public['Proxy'], [])
             self.assertEqual(public['Script'], [])
@@ -189,6 +191,142 @@ class ClientProfileTests(unittest.TestCase):
             self.assertEqual(filters.count(f'DOMAIN-SUFFIX,{suffix},real-ip'), 1)
         self.assertNotIn('DOMAIN,home.arpa,real-ip', filters)
         self.assertEqual(filters[-1], 'MATCH,fake-ip')
+
+    def test_unknown_domains_do_not_require_ip_lookup(self):
+        for rules in (self.source['Rule'], self.shadowrocket['Rule'], self.mihomo['rules'],
+                      self.override['rules'], self.stash['rules'], self.loon['Rule']):
+            self.assertEqual(rules[-2], 'GEOIP,CN,DIRECT,no-resolve')
+            self.assertIn(',兜底', rules[-1])
+            for line in rules:
+                if line.startswith(('IP-CIDR,', 'IP-CIDR6,', 'IP-ASN,')):
+                    self.assertIn('no-resolve', generate.fields(line))
+        for rules in (self.source['Rule'], self.shadowrocket['Rule'], self.mihomo['rules']):
+            self.assertTrue(next(r for r in rules if 'asn.china' in r).endswith(',DIRECT,no-resolve'))
+        for folder in ('source', 'mihomo'):
+            for path in (generate.ROOT / 'rules' / folder).glob('*.list'):
+                for line in generate.active(path.read_text()):
+                    if line.startswith(('IP-CIDR,', 'IP-CIDR6,', 'IP-ASN,')):
+                        self.assertIn('no-resolve', generate.fields(line), (path, line))
+        self.assertTrue(self.egern['rules'][-2]['geoip']['no_resolve'])
+        self.assertTrue((generate.ROOT / 'rules/egern/asn.china.yaml').read_text().startswith('no_resolve: true'))
+
+    def test_dns_and_real_ip_scope(self):
+        general = generate.mapping(self.source['General'])
+        real = generate.fields(general['always-real-ip'])
+        self.assertEqual(general['hijack-dns'], '*:53')
+        self.assertEqual(general['allow-dns-svcb'], 'false')
+        self.assertEqual(general['encrypted-dns-skip-cert-verification'], 'false')
+        self.assertEqual(general['proxy-test-url'], 'https://cp.cloudflare.com/generate_204')
+        for pattern in ('time.*.com', 'ntp.*.com', '*.stun.twilio.com', '*.turn.twilio.com'):
+            self.assertNotIn(pattern, real)
+        for host in ('captive.apple.com', 'time.windows.com', 'router.asus.com', 'tplogin.cn'):
+            self.assertIn(host, real)
+        hosts = generate.mapping(self.source['Host'])
+        self.assertFalse(any('google.com' in name for name in hosts))
+        self.assertEqual(self.loon['Host'], self.source['Host'])
+        self.assertEqual(self.shadowrocket['Host'], self.source['Host'])
+        doh = generate.fields(general['encrypted-dns-server'])
+        self.assertEqual(len(doh), 2)
+        for cfg in (self.stash, self.mihomo):
+            self.assertEqual(cfg['dns']['nameserver'], doh)
+            self.assertEqual(cfg['dns']['proxy-server-nameserver'], doh)
+            self.assertEqual(set(cfg['dns']['nameserver-policy']), set(hosts))
+        qx = generate.sections(generate.ROOT / 'quantumultx/quantumultx.conf')
+        self.assertEqual(generate.mapping(qx['general'])['dns_exclusion_list'], general['always-real-ip'])
+        self.assertIn('no-system', qx['dns'])
+        self.assertEqual(self.egern['dns']['upstreams']['默认DNS'], doh)
+        self.assertEqual(generate.mapping(self.shadowrocket['General'])['dns-fallback-system'], 'false')
+
+    def test_qx_domain_fallback_precedes_only_ip_rules(self):
+        config = generate.sections(generate.ROOT / 'quantumultx/quantumultx.conf')
+        rules = (generate.ROOT / 'quantumultx/routing.list').read_text().splitlines()
+        self.assertEqual(config['filter_local'], ['final, 兜底'])
+        guard = 'host-keyword, ., 兜底'
+        self.assertEqual(rules.count(guard), 1)
+        index = rules.index(guard)
+        self.assertTrue(all(r.startswith(('host', 'user-agent,')) for r in rules[:index]))
+        self.assertTrue(all(r.startswith(('ip-cidr,', 'ip6-cidr,', 'ip-asn,', 'geoip,'))
+                            for r in rules[index+1:]))
+        self.assertIn('ip-cidr, 192.168.0.0/16, direct', rules[index+1:])
+        self.assertEqual(rules[-1], 'geoip, CN, direct')
+
+    def test_qx_first_match_across_subscriptions(self):
+        rules = ['DOMAIN,login.example.com,AI', 'RULE-SET,https://example.com/a.list,REJECT',
+                 'RULE-SET,https://example.com/b.list,DIRECT', 'FINAL,兜底']
+        sets = {
+            'a': ('a', ['DOMAIN-SUFFIX,example.com', 'DOMAIN,ads.test', 'IP-CIDR,192.0.2.1/32']),
+            'b': ('b', ['DOMAIN,ADS.test', 'DOMAIN,ad.example.com', 'DOMAIN-SUFFIX,sub.example.com',
+                        'DOMAIN-SUFFIX,EXAMPLE.COM', 'DOMAIN,notexample.com', 'IP-CIDR,192.0.2.1/32']),
+        }
+        with tempfile.TemporaryDirectory() as directory, patch.object(generate, 'ROOT', Path(directory)):
+            generate.quantumultx(self.source, rules, sets)
+            lines = (Path(directory) / 'quantumultx/routing.list').read_text().splitlines()
+        self.assertEqual(lines, [
+            'host, login.example.com, AI', 'host-suffix, example.com, reject', 'host, ads.test, reject',
+            'host, notexample.com, direct', 'host-keyword, ., 兜底', 'ip-cidr, 192.0.2.1/32, reject',
+        ])
+
+    def test_awavenue_and_statsig_exception_across_clients(self):
+        slug = 'awavenue-ads-rule-surge-rule-set'
+        url = generate.BASE + f'rules/source/{slug}.list'
+        exception = 'DOMAIN,api.statsig.com,AI'
+        for rules in (self.source['Rule'], self.shadowrocket['Rule'], self.mihomo['rules'],
+                      self.override['rules'], self.stash['rules']):
+            ads = [r for r in rules if slug in r]
+            self.assertEqual(len(ads), 1)
+            self.assertEqual(generate.fields(ads[0])[2], 'REJECT')
+            self.assertLess(rules.index(exception), rules.index(ads[0]))
+        self.assertIn(exception, self.loon['Rule'])
+        self.assertIn(f'{url},policy=REJECT,tag={slug},enabled=true', self.loon['Remote Rule'])
+        egern = self.egern['rules']
+        self.assertLess(egern.index({'domain': {'match': 'api.statsig.com', 'policy': 'AI'}}),
+                        egern.index({'rule_set': {'match': generate.BASE + f'rules/egern/{slug}.yaml',
+                                                 'policy': 'REJECT'}}))
+        lines = (generate.ROOT / 'quantumultx/routing.list').read_text().splitlines()
+        keys = [line.rsplit(', ', 1)[0].lower() for line in lines]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertIn('host, api.statsig.com, AI', lines)
+        self.assertIn('host, statsigapi.net, reject', lines)
+        self.assertIn('host-suffix, download.microsoft.com, PROXY', lines)
+        self.assertNotIn('host, download.microsoft.com, direct', lines)
+
+    def test_direct_and_proxy_overrides(self):
+        qx = (generate.ROOT / 'quantumultx/routing.list').read_text().splitlines()
+        for kind, host, target in [('DOMAIN-SUFFIX', 'steamcontent.com', 'DIRECT'),
+                                   ('DOMAIN-SUFFIX', 'msftconnecttest.com', 'DIRECT'),
+                                   ('DOMAIN-SUFFIX', 'browserleaks.com', 'PROXY'),
+                                   ('DOMAIN', 'time.windows.com', 'DIRECT'),
+                                   ('DOMAIN', 'stun.voip.blackberry.com', 'PROXY'),
+                                   ('DOMAIN', 'fonts.gstatic.com', 'DIRECT'),
+                                   ('DOMAIN', 'fonts.googleapis.com', 'DIRECT')]:
+            rule = ','.join([kind, host, target])
+            for rules in (self.source['Rule'], self.shadowrocket['Rule'], self.loon['Rule'],
+                          self.stash['rules'], self.mihomo['rules']):
+                self.assertIn(rule, rules)
+                if host.startswith('fonts.'):
+                    self.assertLess(rules.index(rule), next(i for i, r in enumerate(rules) if 'gemini.google)' in r))
+            key = 'host' if kind == 'DOMAIN' else 'host-suffix'
+            prefix = f'{key}, {host}, '
+            self.assertEqual([r for r in qx if r.startswith(prefix)],
+                             [prefix + ('direct' if target == 'DIRECT' else target)])
+            self.assertIn({kind.lower().replace('-', '_'): {'match': host, 'policy': target}}, self.egern['rules'])
+
+    def test_surge_rewrite_boundaries_and_mitm(self):
+        self.assertFalse(self.source['Header Rewrite'])
+        mitm = generate.mapping(self.source['MITM'])
+        self.assertEqual(mitm['skip-server-cert-verify'], 'false')
+        hosts = generate.fields(mitm['hostname'])
+        self.assertIn('-*.icloud.com.cn', hosts)
+        self.assertIn('-pay.weixin.qq.com', hosts)
+        self.assertEqual([h for h in hosts if not h.startswith('-')],
+                         ['g.cn', 'www.g.cn', 'google.cn', 'www.google.cn', 'ditu.google.cn',
+                          'maps.google.cn', 'api.abema.io'])
+        search, maps, check = [re.compile(r.split()[0].strip('"')) for r in self.source['URL Rewrite']]
+        self.assertEqual(search.fullmatch('https://www.google.cn/search?q=a%2Bb').group(1), '/search?q=a%2Bb')
+        self.assertEqual(maps.fullmatch('https://maps.google.cn:443?q=1').group(1), '?q=1')
+        self.assertIsNone(search.match('https://google.cn.example.org/'))
+        self.assertTrue(check.match('https://api.abema.io/v12/ip/check?x=1'))
+        self.assertIsNone(check.match('https://api.abema.io/v1/ip/checkout'))
 
     def test_download_and_account_exceptions(self):
         exceptions = ['DOMAIN,gateway.icloud.com,DIRECT', 'DOMAIN,api.github.com,国际基础服务']
@@ -340,7 +478,7 @@ class ClientProfileTests(unittest.TestCase):
             template.write_text(
                 '[Rule]\nDOMAIN-SUFFIX,legacy.test,PROXY\nRULE-SET,Self-Use Rules,DIRECT\n'
                 '[Remote Rule]\nhttps://legacy.test/custom.list,policy=PROXY\n'
-                '[Plugin]\nhttps://legacy.test/Sub-Store.lpx, enabled=true\n'
+                '[Host]\nlegacy.test = server:system\n[Plugin]\nhttps://legacy.test/Sub-Store.lpx, enabled=true\n'
                 'https://legacy.test/extra.lpx, enabled=true\n'
                 '[Mitm]\nhostname = legacy.test\n[Rewrite]\nlegacy.test\n[Script]\nlegacy.test\n')
             with patch.object(generate, 'ROOT', root):
@@ -436,6 +574,25 @@ class ClientProfileTests(unittest.TestCase):
 
 
 class RuleSnapshotTests(unittest.TestCase):
+    def test_refresh_and_cache_keep_no_resolve_on_ip_entries_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            url = 'https://example.org/test.list'
+            source = {'Rule': [f'RULE-SET,{url},DIRECT,no-resolve']}
+            data = ('IP-ASN,4134\nIP-CIDR,10.0.0.0/8,no-resolve\n'
+                    'IP-CIDR6,fc00::/7\nDOMAIN,example.org\n')
+            expected = ['IP-ASN,4134,no-resolve', 'IP-CIDR,10.0.0.0/8,no-resolve',
+                        'IP-CIDR6,fc00::/7,no-resolve', 'DOMAIN,example.org']
+            with patch.object(generate, 'ROOT', root), patch.object(
+                    generate, 'download', return_value=data) as download:
+                self.assertEqual(generate.source_sets(source, True)[url][1], expected)
+                path = root / 'rules/source/test.list'
+                path.write_text(data.replace('4134', '4134 // comment'))
+                for _ in range(2):
+                    self.assertEqual(generate.source_sets(source, False)[url][1], expected)
+                self.assertIn('4134,no-resolve // comment', path.read_text())
+                download.assert_called_once_with(url)
+
     def test_changed_upstream_refreshes_snapshot_and_removes_obsolete_outputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

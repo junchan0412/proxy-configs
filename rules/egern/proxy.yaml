@@ -370,6 +370,9 @@ domain_suffix_set:
 - line.me
 - line.naver.jp
 - nhncorp.jp
+- element.io
+- matrix.org
+- vector.im
 - bidobido.xyz
 - bikaios.xyz
 - bikawebapp.com
@@ -391,6 +394,8 @@ domain_suffix_set:
 - tesla.cn
 - tesla.com
 - teslamotors.com
+- gotinder.com
+- tindersparks.com
 - 2o7.net
 - 4everProxy.com
 - 4shared.com
@@ -1018,6 +1023,9 @@ domain_suffix_set:
 - twitterinc.com
 - twitteroauth.com
 - twitterstat.us
+- greasyfork.org
+- sleazyfork.org
+- tampermonkey.net
 - v2ex.com
 - picjs.xyz
 - vikacg.com
@@ -1028,6 +1036,11 @@ domain_set:
 - cdp.cloud.unity3d.com
 - github-api.arkoselabs.com
 - testflight.apple.com
+- mhg0jr.launches.appsflyersdk.com
+- mhg0jr-launches.appsflyersdk.com
+- mhg0jr.skadsdkless.appsflyersdk.com
+- mhg0jr-skadsdkless.appsflyersdk.com
+- o825645.ingest.us.sentry.io
 - api.waqi.info
 - aqi.aqicn.org
 user_agent_set:

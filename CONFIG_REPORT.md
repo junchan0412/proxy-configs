@@ -6,7 +6,32 @@
 
 ## Surge 实机快照
 
-Surge 6.13.1 当前使用 `Surge` 配置，运行在规则模式。增强模式、MITM、重写和脚本已开启，系统代理、HTTP 抓取和数据包抓取关闭。活动配置通过原生校验，51 项外部资源全部就绪。共有 26 个策略组，`AI全解锁` 当前有 6 个候选。候选数来自节点名称，未对服务逐一登录验证。
+Surge 6.13.1 使用 `Surge` 配置，运行在规则模式。增强模式、MITM、重写和脚本已开启，系统代理、HTTP 抓取和数据包抓取关闭。活动配置通过原生校验，52 项外部资源均有可用内容。复查时有两个节点订阅上次刷新超时，仍可使用缓存。共有 26 个策略组，`AI全解锁` 本次读取到 10 个选项。候选数来自节点名称，未对服务逐一登录验证。
+
+### Cloudflare 服务状态
+
+[IPCheck 服务状态](https://ipcheck.ing/tools/servicestatus)通过[服务商状态接口](https://github.com/jason5ng32/MyIP/blob/main/server/service-status-providers.js)汇总信息。12 月 27 日复核时，[Cloudflare 官方状态](https://www.cloudflarestatus.com/api/v2/summary.json)同样显示 WARP、Workers、Queues 性能下降。官方分别记录了[部分 WARP 出口定位错误](https://www.cloudflarestatus.com/incidents/qknwl1v68721)和 [Workers 变更未产生事件订阅通知](https://www.cloudflarestatus.com/incidents/0ocqieaifg7h)。CDN、网络和 DNS 当时正常。
+
+Surge 中状态站、控制台和验证组件均命中 `国际基础服务`。连通性探针返回 204，状态接口与 Turnstile 脚本返回 200。控制台曾出现验证挑战，复测 HEAD 返回 200，未验证登录。保留现有 Cloudflare 分流，测速站仍走 `SpeedTest`。
+
+### 秋风广告规则与例外
+
+新增 [AWAvenue](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 1.8.0-release 快照，共 1,013 条，含 982 条精确域名、14 条后缀、4 条关键词和 13 条 IPv4 规则。Surge 实机验证 `statsigapi.net` 和 `111.20.26.186` 命中秋风并被拒绝。`api.statsig.com` 同时出现在 AI 和秋风表，七端保留此精确域名的 AI 策略。实机直接订阅上游，公开模板随仓库快照更新。
+
+Quantumult X 展开后有 147,835 条可转换规则。按匹配类型和值去掉 2,648 条重复项，其中 1,272 组匹配条件曾指向多个策略。再去掉 518 条已被前序后缀覆盖的规则，补入 1 条域名兜底规则，最终共 144,670 条，无重复项。微软下载域名沿用较早的代理策略，`edgedl.me.gvt1.com` 仍优先于 `gvt1.com` 媒体规则。
+
+### DNS 泄漏复测
+
+原配置的中国 ASN 和 GeoIP 规则会为未知域名主动查 IP。Surge 的规则解释在 ASN 处记录了本地查询，即使请求最后走代理，解析也已经发生。两条规则现在都带 `no-resolve`。另有一项独立问题，ChinaMax 把 `browserleaks.com` 列为直连，现已在它之前指定代理。随机探针所在的 .org、.net 和 IPLeak 域名没有加专用规则。
+
+| 检查 | 改动前 | 改动后 |
+|---|---|---|
+| [BrowserLeaks DNS](https://browserleaks.com/dns) | 108 个解析器中 21 个位于中国大陆，网页出口也在大陆 | 两轮分别识别到 77、92 个解析器，大陆均为 0 |
+| [IPLeak](https://ipleak.net/) | 网页走境外出口，31 次探测识别到 15 个大陆解析器 | 首轮未识别出解析器。延长观察后，63 次探测识别到 2 个境外解析器 |
+| [IPCheck](https://ipcheck.ing/) | 自动化浏览器停在真人验证页 | 内置浏览器 4 个 DNS 和 4 个 WebRTC 探针均显示境外出口，WebRTC 与网页地区不同 |
+| 独立域名检查 | 一个未匹配域名在 ASN 规则处等待 DNS 约 83 毫秒 | 20 个新域名均由兜底代理接管，规则解释未出现 DNS 查询，匹配时间中位数约 3.4 毫秒 |
+
+前两项使用同一台 Mac 的独立 Chrome 会话。IPCheck 使用内置浏览器，Surge 的 Applications 模块把该进程送到 AI 组，不能据此判断普通 Chrome 的出口。独立 Chrome 的 [WebRTC 检查](https://browserleaks.com/webrtc)未显示公网候选地址。这些结果不能推断所有应用、节点或双栈网络的表现。直连域名仍使用国内加密 DNS，路由器和内网仍有系统解析例外。
 
 ### 当前路由
 
@@ -15,6 +40,8 @@ Surge 6.13.1 当前使用 `Surge` 配置，运行在规则模式。增强模式�
 | 请求场景 | 样例 | 命中策略 | 当前去向 |
 |---|---|---|---|
 | 国内站点 | `www.taobao.com`、`www.bilibili.com` | DIRECT | 直连 |
+| 系统联网与授时 | `www.msftconnecttest.com`、`time.windows.com` | DIRECT | 直连 |
+| 字体和 Steam 内容 | `fonts.gstatic.com`、`*.steamcontent.com` | DIRECT | 直连 |
 | iCloud 网关 | `gateway.icloud.com` | DIRECT | 直连 |
 | AI 和编程助手 | `chatgpt.com`、`claude.ai`、`gemini.google`、`githubcopilot.com` | AI | AI全解锁 |
 | 网页、登录和 API | `github.com`、`api.github.com`、`login.microsoftonline.com`、`www.google.com` | 国际基础服务 | 账号出口 → 账号-日本 |
@@ -26,9 +53,9 @@ Surge 6.13.1 当前使用 `Surge` 配置，运行在规则模式。增强模式�
 
 ### 模块与配置边界
 
-实机启用 11 个模块。Sub-Store 和 Script Hub 负责订阅与转换，Self-Use Rules、Applications 和 Emby 分流处理自用规则，另外六项涉及 HTTP 下载优化、HTTPDNS 拦截、DNS 缓存清理、HomeKit、游戏主机 STUN 和 Windows 网络状态提示。此次只读核查，未切换策略或修改模块。Surge 仍使用原有账号节点池，不套用其他六端的单项标签门槛。
+实机启用 11 个模块。Sub-Store 和 Script Hub 负责订阅与转换，Self-Use Rules、Applications 和 Emby 分流处理自用规则，另外六项涉及 HTTP 下载优化、HTTPDNS 拦截、DNS 缓存清理、HomeKit、游戏主机 STUN 和 Windows 网络状态提示。本次更新了主配置的 6 个章节，未切换策略或修改模块。Surge 仍使用原有账号节点池，不套用其他六端的单项标签门槛。
 
-Self-Use Rules 包含 71 条域名及关键词规则。去掉注释并按匹配值逐项对照，旧 Loon 根配置有 57 项重合，当前 [Loon 模板](loon/loon.lcf) 的本地 `[Rule]` 重合 **0 项**。生成器重新构建 77 条公共本地规则和 40 项远程规则引用。自用规则留给单独的 Loon 插件。该比对只针对本地规则，不排除公共远程规则集也覆盖相同站点。旧根配置作为导入原件保留，请使用生成后的文件。
+旧 Loon 根配置的自用规则留给单独的 Loon 插件。生成器从公共源重新构建 [Loon 模板](loon/loon.lcf) 的 107 条本地规则和 41 项远程引用。为保留订阅优先级，`beacons.gvt2.com` 在本地先于 `gvt2.com` 后缀拦截。旧根配置作为导入原件保留，请使用生成后的文件。
 
 ## 其他六端怎么选
 
@@ -72,6 +99,8 @@ Self-Use Rules 包含 71 条域名及关键词规则。去掉注释并按匹配�
 
 ## 验证范围
 
-19 项回归测试通过，44 份 YAML 解析通过。Mihomo 原生加载 40 个规则集，并用 10 个模拟节点核对普通组、账号组和 AI 候选组。JS 与 YAML 覆写一致，132 个配置和规则文件重复生成内容一致，公开配置凭据扫描通过。Surge 公开模板通过原生校验，文件内容与本轮修改前一致。
+27 项回归测试与 45 份 YAML 解析通过。Mihomo 1.19.33 原生加载 41 个规则集，10 个模拟节点覆盖 5 组筛选。JS 与 YAML 覆写一致。两种生成入口重复生成的 136 个文件均一致，公开配置凭据扫描通过。活动配置、拆分导入副本和 Surge 公开模板均通过原生校验。
 
-实机路由模拟只验证策略选择。尚未在其余五款客户端实机导入，也未测试第三方模块运行、实际带宽或逐节点 AI 解锁。
+浏览器实测 Google 搜索和地图的三条 HTTP/HTTPS 请求，首次跳转均为 302，保留原路径和查询参数。直连和代理连通性探针均返回 204。GitHub 主页返回 200，匿名 API 测试返回 403，响应头显示匿名额度已耗尽。联网检测按 Windows 使用的 HTTP 地址返回 200，同路径的 HTTPS 证书名称不匹配，仍保留证书验证。
+
+未实机导入其余五款客户端，未逐节点验证 AI 解锁、实际带宽或视频通话。部分 HTTP 请求耗时增加，现有样本无法证明整体网速翻倍。

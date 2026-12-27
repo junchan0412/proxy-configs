@@ -142,24 +142,39 @@ Surge 面板显示 **10 个顶层策略组**，隐藏节点池、自动组和六
 | 业务分流 | `Game` | 游戏平台与海外联机，默认 `PROXY`，支持六大地区与 `DIRECT` |
 | 业务分流 | `SpeedTest` | 默认 `DIRECT` 直连测速，也可在组内直接手选任意单节点测速 |
 
+## DNS 与隐私
+
+保持规则模式、增强模式或 VPN 接管，并让 `兜底` 选择 `PROXY`。域名先按服务和大陆域名表匹配。未知域名直接交给兜底策略，国内 ASN 和 GeoIP 只检查已经取得的 IP。代价是未收录的国内域名可能走代理。需要直连时，在通用海外规则之前添加已核实的精确域名。
+
+- **Surge** 接管进入虚拟接口的 53 端口查询。直连站点共用阿里和腾讯两路 DoH。局域网管理域名保留系统 DNS，代理域名优先由节点解析。保留加密 DNS 证书校验。代理服务器自身如果用域名，需要本地解析，直接把所有 DNS 改成跟随代理可能触发循环。详见 [Surge 加密 DNS](https://manual.nssurge.com/dns/encrypted-dns.html) 和 [IP 规则](https://manual.nssurge.com/rules/ip.html)。
+- **真实 IP 例外**限于系统联网检测、常用授时、游戏主机和内网管理等场景。Google STUN 不再指定系统 DNS，Twilio STUN/TURN 不再要求真实地址。普通浏览器访问指定公共中继时使用代理，节点须支持 UDP。视频通话仍需按应用验证。
+- **HTTPS 解密**仅保留 Google 中国域名跳转和 Abema 接口所需的 7 个主机，排除 iCloud、Apple 登录和指定支付入口。GitHub 保留客户端语言。独立模块可以增加主机，启用模块后应查看生效列表。[Surge MITM 文档](https://manual.nssurge.com/http/mitm.html)说明了排除项顺序。
+- **复测**先在 [BrowserLeaks](https://browserleaks.com/dns) 和 [IPLeak](https://ipleak.net/) 对比公网地址和解析器，再用 [IPCheck](https://ipcheck.ing/) 单独核对 WebRTC。自动组可能按站点选择不同地区，零解析器代表缺少样本。测试结果只适用于当时的浏览器、网络和节点。切换网络、更新订阅或更改模块后请重新检查。
+
 ## 分流顺序
 
 Surge 的 `pre-matching` 拦截优先执行，其余规则按配置顺序匹配：
 
-1. 国内加密 DNS IP 直连，拦截已知 App 自带 DoH、恶意 IP、广告及 `gemini.google` 等站点的 UDP/QUIC 443 流量。
-2. 局域网/私网、邮件端口、NTP 授时、APNs 与中国区 Apple 直连；
+1. 国内加密 DNS IP 直连，拦截指定的应用内 DoH 和恶意 IP。Google Fonts 两个精确域名直连，随后限制 `gemini.google` 等站点的 UDP/QUIC 443 流量。
+2. 先匹配 AdBlock，再将 `api.statsig.com` 交给 `AI`，随后用秋风规则拦截广告。联网探测、局域网、邮件端口、NTP 授时、APNs 和中国区 Apple 直连。
 3. 在 AI 规则集之前指定 `gateway.icloud.com` 直连、`api.github.com` 走 `国际基础服务`。其余匹配 AI 规则的请求走 `AI`。
 4. 将 `edgedl.me.gvt1.com` 及其子域优先分配给 `PROXY`，避免被 YouTube 的 `gvt1.com` 后缀规则覆盖。`redirector.gvt1.com` 等媒体请求仍走 `国际媒体`。
 5. GitHub 发布包、对象和容器层，VS Code 扩展、NuGet、Microsoft 软件包、Google 下载、Python 包及 Kubernetes 下载等静态资源走 `PROXY`，减少账号出口的下载流量。
 6. Google 全家桶生态（`国际基础服务`）；
 7. 测速（`SpeedTest`）与开发/国际基础设施（GitHub、Cloudflare、PayPal、Notion、Wikipedia、Dropbox、AOL → `国际基础服务`）；
 8. 海外通信与国际社媒（`国际社媒`）；
-9. Apple / OneDrive / 中国区 Microsoft / 国内游戏直连，国际 Microsoft 走 `国际基础服务`，海外游戏走 `Game`；
+9. Apple、OneDrive、中国区 Microsoft、Steam 内容下载和国内游戏直连。国际 Microsoft 走 `国际基础服务`，海外游戏走 `Game`。
 10. 通用海外域名表（`PROXY`）；
 11. 中国大陆域名与指定直连服务（`DIRECT`）；
-12. 平衡模式国内 ASN / GeoIP 直连兜底与最终 `FINAL` 兜底。
+12. 国内 ASN 和 GeoIP 只匹配已有 IP。未知域名由 `FINAL` 交给 `兜底`，默认走代理。
 
 公共规则快照保存在 `rules/source/`。Stash 直接读取其中含 `URL-REGEX` 或 `USER-AGENT` 的 8 个规则集，其余与 Mihomo 共用 `rules/mihomo/` 下的 classical 文本规则集。Egern 使用原生 YAML 规则集。Quantumult X 使用带策略名称的 `routing.list`。规则来源记录在 [rules/sources.json](rules/sources.json)。
+
+### 秋风广告规则
+
+七端使用 [AWAvenue 官方 Surge 规则集](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list) 及其转换结果。原始 Adblock 文本不能直接作为 Surge 的 `RULE-SET` 使用。精确域名和后缀分别保留，例如 `statsigapi.net` 被拦截，子域 `events.statsigapi.net` 仍按 AI 规则处理。IP 条目不主动触发 DNS 查询。
+
+更新时请同时刷新主配置和规则资源。若应用登录或内容加载异常，先在请求记录中确认拒绝请求命中的规则集，再在该规则集之前给必要的精确域名指定策略。避免放行整个父域。Quantumult X 用户应重新加载 `Surge规则`，单独更新主配置不会替换已缓存的展开列表。
 
 ## 维护
 
@@ -203,10 +218,11 @@ python3 scripts/check-native.py /path/to/mihomo
 - **自动选点**。Stash 使用 [Smart 策略组](https://stash.wiki/proxy-protocols/smart-group) 处理日常地区、`Auto` 和 `Emby自动`，后两组沿用 Surge 权重。手选组关闭递归测速。Mihomo 使用 `url-test`，保留 TUN、GeoData 下载地址和 DNS 规则模式。Stash 单独配置节点域名解析、局域网系统 DNS 和 Fake IP 例外。
 - **六端账号筛选**要求至少一个 AI 标签，排除香港、澳门、回国、俄罗斯、`ikuuu` 和套餐信息行。`广港IEPL 日本 [GPT]` 等中转名称可保留。Surge 单独沿用原有节点池。
 - **AI 选点**。Mihomo 的 `AI候选` 只看地区和连通性。Surge 在三个账号地区中匹配完整标签并使用 Smart。Stash 在 `AI` 手选组中直接列出完整标签节点。Shadowrocket、Loon、Egern 和 Quantumult X 保留 `AI全解锁`，前三者使用 `fallback`，Quantumult X 使用 `available`。
-- **Quantumult X** 展开订阅时，若配置中单独指定的精确域名重复出现，只保留首次匹配的策略，避免后续订阅覆盖 GitHub API 和下载分流。
+- **Quantumult X** 按源顺序展开订阅。同类型、同匹配值只保留首条，跳过已被前面后缀完整覆盖的域名规则。较早的精确域名例外仍优先于后面的后缀。按[官方示例](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)在域名规则后放置 `host-keyword, ., 兜底`，之后才匹配 IP、ASN 和 GeoIP。该规则随 `routing.list` 更新，勿将它单独提到订阅前。
+- **IP 规则集**。Stash 和 Loon 读取的 IP 子规则各自携带 `no-resolve`。Egern 规则文件使用 `no_resolve: true`。Mihomo 完整配置与覆写都单独指定节点域名的加密 DNS。更新主配置后也需刷新相应的规则订阅。
 - **QUIC 拦截规则**：Surge 和 Stash 使用 `PROTOCOL,UDP/QUIC` + `REJECT-NO-DROP`，Mihomo 自动转换为 `NETWORK,UDP` + `REJECT`，Egern 使用原生 `protocol: udp/quic` + `REJECT`，Shadowrocket/Loon 转换为 `PROTOCOL,UDP` + `REJECT`。
 - **Stash 规则**保留 `pre-matching` 和含 URL、User-Agent 的规则集。[HTTP 规则](https://stash.wiki/rules/rule-types)与重写分开管理，HTTPS 内容匹配还需对应主机的 MITM。
-- **规则差异**见 [rules/unsupported.json](rules/unsupported.json)。Mihomo 省略 41 条 URL 和 15 条 User-Agent 规则。Quantumult X 省略逻辑、进程和 URL 规则。Egern 省略 120 条进程规则，逻辑规则以原生 `and`/`or` 表达。
+- **规则差异**见 [rules/unsupported.json](rules/unsupported.json)。Mihomo 省略 41 条 URL 和 15 条 User-Agent 规则。Quantumult X 省略逻辑、进程和 URL 规则。Egern 省略 114 条进程规则，逻辑规则以原生 `and`/`or` 表达。
 
 ## 参考与许可
 
@@ -215,9 +231,10 @@ python3 scripts/check-native.py /path/to/mihomo
 - [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set)
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
 - [dler-io/Rules](https://github.com/dler-io/Rules)
+- [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（[上游许可](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE)）
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules)
 - [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts)
 
 客户端格式说明：[Surge](https://manual.nssurge.com/)、[Mihomo](https://wiki.metacubex.one/)、[Stash](https://stash.wiki/proxy-protocols/proxy-groups)、[Loon](https://nsloon.app/docs/)、[Quantumult X 官方示例](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf)、[Egern](https://egernapp.com/docs/configuration/example/)。
 
-原创配置与脚本采用 [MIT](LICENSE)。上游规则和资源保留各自许可；QuixoticHeart 的规则适用 [GPL-3.0](rules/LICENSE.GPL-3.0)。Loon 基础配置保留 iKeLee / luestr/ProxyResource 的署名与 CC BY-NC-SA 4.0 许可。
+原创配置与脚本采用 [MIT](LICENSE)。上游规则和资源保留各自许可。QuixoticHeart 和 AWAvenue 规则及对应转换内容适用 [GPL-3.0](rules/LICENSE.GPL-3.0)。2026 年 12 月 27 日引入秋风 Surge 快照，整理注释并转换为 Mihomo、Egern 和 Quantumult X 格式，转换代码见 [生成器](scripts/generate.py)。Loon 基础配置保留 iKeLee / luestr/ProxyResource 的署名与 CC BY-NC-SA 4.0 许可。

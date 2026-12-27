@@ -5,6 +5,7 @@ domain_suffix_set:
 - apple-dns.net
 - apple-livephotoskit.com
 - apple-mapkit.com
+- apple-support.akadns.net
 - apple.co
 - apple.com
 - apple.com.akadns.net
@@ -14,7 +15,9 @@ domain_suffix_set:
 - icloud.com
 - icloud.com.akadns.net
 - itunes.com
+- ls-apple.com.akadns.net
 - me.com
+- me.com.akadns.net
 - mzstatic.com
 ip_cidr_set:
 - 17.0.0.0/8

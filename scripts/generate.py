@@ -193,7 +193,7 @@ def import_surge(path):
     data = sections(path)
     data['General'] = [
         line for line in data['General']
-        if line.split('=', 1)[0].strip() not in {
+        if line.split('=', 1)[0].strip().lower() not in {
             'http-api', 'http-api-mcp', 'http-api-web-dashboard', 'http-api-tls',
             'external-controller-access',
         }
@@ -204,8 +204,7 @@ def import_surge(path):
     public_groups = []
     for name, (kind, members, attrs) in source_groups.items():
         members = [member for member in members if member in names]
-        attrs = dict(attrs)
-        attrs.pop('policy-path', None)
+        attrs = {k: v for k, v in attrs.items() if k.lower() != 'policy-path'}
         if name == '机场合集':
             attrs['include-all-proxies'] = '1'
             attrs.pop('update-interval', None)
@@ -218,10 +217,10 @@ def import_surge(path):
         parts = [kind] + members + [format_attr(key, value) for key, value in attrs.items()]
         public_groups.append(name + ' = ' + ', '.join(parts))
     data['Proxy Group'] = public_groups
-    mitm = mapping(data['MITM'])
-    mitm.pop('ca-p12', None)
-    mitm.pop('ca-passphrase', None)
-    data['MITM'] = [key + ' = ' + value for key, value in mitm.items()]
+    # Export behaviour only, never inline keys or keystore references.
+    public_mitm = {'hostname', 'hostname-disabled', 'tcp-connection', 'h2', 'skip-server-cert-verify'}
+    data['MITM'] = [line for line in data['MITM']
+                    if line.split('=', 1)[0].strip().lower() in public_mitm]
     data['Script'] = []
     order = ['General', 'Proxy', 'Proxy Group', 'Rule', 'Host', 'URL Rewrite', 'Header Rewrite', 'MITM', 'Script']
     write('surge/Surge.conf', profile(data, order))
@@ -241,6 +240,7 @@ def source_sets(source, refresh):
     manifest_path = ROOT / 'rules/sources.json'
     previous = {entry['name']: entry for entry in json.loads(manifest_path.read_text())} if manifest_path.exists() else {}
     entries = []
+    no_resolve = set()
     for line in source['Rule']:
         if line.startswith(('RULE-SET,', 'DOMAIN-SET,')):
             kind, url = fields(line)[:2]
@@ -248,6 +248,8 @@ def source_sets(source, refresh):
             upstream = previous[slug]['url'] if url.startswith(BASE) else url
             kind = previous[slug]['type'] if url.startswith(BASE) else kind
             entries.append((url, upstream, kind, slug))
+            if 'no-resolve' in fields(line):
+                no_resolve.add(slug)
     entries = list(dict.fromkeys(entries))
     urls = [upstream for _, upstream, kind, slug in entries
             if refresh or not (ROOT / 'rules' / 'source' / (slug + '.list')).exists()
@@ -264,7 +266,17 @@ def source_sets(source, refresh):
                 text = '\n'.join(('DOMAIN-SUFFIX,' + line[1:] if line.startswith('.') else 'DOMAIN,' + line)
                                  for line in active(text)) + '\n'
             write(path, '# Source: ' + upstream + '\n' + '\n'.join(active(text)) + '\n')
-        result[url] = (slug, active((ROOT / path).read_text()))
+        snapshot = (ROOT / path).read_text()
+        if slug in no_resolve:
+            # Loon subscriptions and Stash classical providers need the flag
+            # on each IP entry. Preserve upstream comments in cached snapshots.
+            normalized = re.sub(
+                r'^(IP-(?:CIDR6?|ASN),[^,\s]+)(?=[ \t]*(?://|$))',
+                r'\1,no-resolve', snapshot, flags=re.MULTILINE)
+            if normalized != snapshot:
+                write(path, normalized)
+                snapshot = normalized
+        result[url] = (slug, active(snapshot))
         manifest.append({'name': slug, 'url': upstream, 'type': kind})
     write('rules/sources.json', json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     for slug in previous.keys() - {entry['name'] for entry in manifest}:
@@ -452,6 +464,7 @@ def mihomo(source, rules, classical):
         'enable': True, 'ipv6': False, 'enhanced-mode': 'fake-ip', 'fake-ip-range': '198.18.0.1/16',
         'default-nameserver': [item.strip() for item in general['dns-server'].split(',')],
         'nameserver': [item.strip() for item in general['encrypted-dns-server'].split(',')],
+        'proxy-server-nameserver': fields(general['encrypted-dns-server']),
         'nameserver-policy': {
             host: 'system://' if value == 'server:system' else value.removeprefix('server:')
             for host, value in mapping(source['Host']).items()
@@ -517,6 +530,8 @@ def shadowrocket(source, rules):
         'General': [
             'ipv6 = false',
             'dns-server = ' + general['encrypted-dns-server'],
+            'dns-fallback-system = false',
+            'dns-direct-system = false',
             'skip-proxy = localhost, *.local',
             'hijack-dns = *:53',
             'udp-policy-not-supported-behaviour = REJECT',
@@ -591,21 +606,35 @@ def quantumultx(source, rules, sets):
         'DOMAIN-WILDCARD': 'host-wildcard', 'IP-CIDR': 'ip-cidr', 'IP-CIDR6': 'ip6-cidr',
         'IP-ASN': 'ip-asn', 'GEOIP': 'geoip', 'USER-AGENT': 'user-agent',
     }
-    result, omitted, final = [], Counter(), None
-    # An explicit host exception can also occur in a later flattened subscription.
-    explicit_hosts = {fields(line)[1] for line in rules if line.startswith('DOMAIN,')}
-    seen_hosts = set()
+    result, ip_rules, omitted, final = [], [], Counter(), None
+    # A flattened subscription can repeat a key across multiple providers.
+    # Preserve the first policy and keep exact names distinct from suffixes.
+    seen = set()
     for kind, value, policy, _ in expanded_rules(rules, sets):
-        if kind == 'DOMAIN' and value in explicit_hosts:
-            if value in seen_hosts:
-                continue
-            seen_hosts.add(value)
         if kind == 'FINAL':
-            final = 'final, ' + builtin(policy)
+            final = builtin(policy)
         elif kind in types:
-            result.append(', '.join([types[kind], value, builtin(policy)]))
+            key = (kind, value if kind == 'USER-AGENT' else value.lower())
+            if key in seen:
+                continue
+            if kind in {'DOMAIN', 'DOMAIN-SUFFIX'}:
+                # A later, more specific rule must not undo an earlier suffix
+                # (e.g. a DIRECT download host under a PROXY suffix).
+                domain = key[1]
+                while domain and ('DOMAIN-SUFFIX', domain) not in seen:
+                    domain = domain.partition('.')[2]
+                if domain:
+                    continue
+            seen.add(key)
+            target = ip_rules if kind in {'IP-CIDR', 'IP-CIDR6', 'IP-ASN', 'GEOIP'} else result
+            target.append(', '.join([types[kind], value, builtin(policy)]))
         else:
             omitted[kind] += 1
+    # Quantumult X sample.conf uses a last host-keyword to avoid resolving
+    # unmatched domains. Keep this inside the remote list, after domain rules.
+    if ('DOMAIN-KEYWORD', '.') not in seen:
+        result.append('host-keyword, ., ' + final)
+    result.extend(ip_rules)
     write('quantumultx/routing.list', '\n'.join(result) + '\n')
 
     dns_servers = ['server = ' + item.strip() for item in general['dns-server'].split(',') if item.strip()]
@@ -614,6 +643,7 @@ def quantumultx(source, rules, sets):
             'network_check_url = ' + general['internet-test-url'],
             'server_check_url = ' + general['proxy-test-url'],
             'server_check_timeout = ' + str(int(general['test-timeout']) * 1000),
+            'dns_exclusion_list = ' + general['always-real-ip'],
         ],
         'dns': ['no-ipv6', 'no-system'] + dns_servers + [
             'doh-server = ' + general['encrypted-dns-server'],
@@ -626,7 +656,7 @@ def quantumultx(source, rules, sets):
         'server_remote': [],
         'policy': policies,
         'filter_remote': [BASE + 'quantumultx/routing.list, tag=Surge规则, enabled=true'],
-        'filter_local': [final],
+        'filter_local': ['final, ' + final],
         'rewrite_remote': [
             SUB_STORE + 'QX.snippet, tag=Sub-Store, enabled=false',
             SCRIPT_HUB + 'qx.conf, tag=Script-Hub, enabled=false',
@@ -914,10 +944,9 @@ def loon(source, rules, sets, template_path):
     data['Proxy Group'] = groups_
     data['Rule'], data['Remote Rule'] = loon_rules(rules, sets)
 
-    loon_host = mapping(data.get('Host', []))
-    for host, value in mapping(source['Host']).items():
-        loon_host.setdefault(host, value)
-    data['Host'] = [host + ' = ' + value for host, value in loon_host.items()]
+    # The prior output is also the default template. Merging it back would
+    # restore stale DNS overrides and could publish private host mappings.
+    data['Host'] = list(source['Host'])
 
     data['Mitm'] = []
     data['Rewrite'] = []

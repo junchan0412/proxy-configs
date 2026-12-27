@@ -5,6 +5,11 @@
     "type": "RULE-SET"
   },
   {
+    "name": "awavenue-ads-rule-surge-rule-set",
+    "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list",
+    "type": "RULE-SET"
+  },
+  {
     "name": "private",
     "url": "https://fastly.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/surge/private.list",
     "type": "RULE-SET"

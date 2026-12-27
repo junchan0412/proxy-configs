@@ -25,34 +25,10 @@ dns:
   nameserver:
   - https://223.5.5.5/dns-query
   - https://1.12.12.12/dns-query
-  - https://120.53.53.53/dns-query
+  proxy-server-nameserver:
+  - https://223.5.5.5/dns-query
+  - https://1.12.12.12/dns-query
   nameserver-policy:
-    "*.taobao.com": https://223.5.5.5/dns-query
-    "*.tmall.com": https://223.5.5.5/dns-query
-    "*.tbcache.com": https://223.5.5.5/dns-query
-    tb.cn: https://223.5.5.5/dns-query
-    "*.alipay.com": https://223.5.5.5/dns-query
-    "*.alipay.com.cn": https://223.5.5.5/dns-query
-    "*.alipaydns.com": https://223.5.5.5/dns-query
-    "*.qq.com": https://1.12.12.12/dns-query
-    "*.weixin.com": https://1.12.12.12/dns-query
-    "*.wechat.com": https://1.12.12.12/dns-query
-    "*.servicewechat.com": https://1.12.12.12/dns-query
-    url.cn: https://1.12.12.12/dns-query
-    "*.alicdn.com": https://223.5.5.5/dns-query
-    "*.aliyun.com": https://223.5.5.5/dns-query
-    "*.jd.com": https://1.12.12.12/dns-query
-    "*.tencent.com": https://1.12.12.12/dns-query
-    "*.bilibili.com": https://1.12.12.12/dns-query
-    "*.hdslb.com": https://1.12.12.12/dns-query
-    hdslb.com: https://1.12.12.12/dns-query
-    "*.163.com": https://1.12.12.12/dns-query
-    "*.126.com": https://1.12.12.12/dns-query
-    "*.126.net": https://1.12.12.12/dns-query
-    "*.127.net": https://1.12.12.12/dns-query
-    "*.netease.com": https://1.12.12.12/dns-query
-    "*.mi.com": https://1.12.12.12/dns-query
-    "*.xiaomi.com": https://1.12.12.12/dns-query
     "*.lan": system://
     home.arpa: system://
     "*.home.arpa": system://
@@ -87,34 +63,39 @@ dns:
     peiluyou.com: system://
     _hotspot_.m2m: system://
     hotspot.cslwifi.com: system://
-    stun.l.google.com: system://
-    stun?.l.google.com: system://
   fake-ip-filter-mode: rule
   fake-ip-filter:
   - DOMAIN-REGEX,^.*\.msftncsi\.com$,real-ip
   - DOMAIN-REGEX,^.*\.msftconnecttest\.com$,real-ip
-  - DOMAIN,dns.msftncsi.com,real-ip
+  - DOMAIN,captive.apple.com,real-ip
+  - DOMAIN,connectivitycheck.platform.hicloud.com,real-ip
+  - DOMAIN,connect.rom.miui.com,real-ip
   - DOMAIN-REGEX,^.*\.stun\.playstation\.net$,real-ip
   - DOMAIN-REGEX,^xbox\..*\.microsoft\.com$,real-ip
   - DOMAIN-REGEX,^.*\.xboxlive\.com$,real-ip
   - DOMAIN-REGEX,^.*\.srv\.nintendo\.net$,real-ip
-  - DOMAIN-REGEX,^.*\.stun\.twilio\.com$,real-ip
-  - DOMAIN-REGEX,^.*\.turn\.twilio\.com$,real-ip
-  - DOMAIN-REGEX,^time\..*\.com$,real-ip
-  - DOMAIN-REGEX,^time\..*\.gov$,real-ip
-  - DOMAIN-REGEX,^time\..*\.edu\.cn$,real-ip
+  - DOMAIN,time.windows.com,real-ip
+  - DOMAIN,time.apple.com,real-ip
+  - DOMAIN,time-ios.apple.com,real-ip
+  - DOMAIN,time.nist.gov,real-ip
   - DOMAIN-REGEX,^time\..*\.apple\.com$,real-ip
-  - DOMAIN-REGEX,^time.\..*\.com$,real-ip
-  - DOMAIN-REGEX,^ntp\..*\.com$,real-ip
-  - DOMAIN-REGEX,^ntp.\..*\.com$,real-ip
+  - DOMAIN,ntp.aliyun.com,real-ip
+  - DOMAIN,ntp.tencent.com,real-ip
   - DOMAIN-REGEX,^.*\.time\.edu\.cn$,real-ip
   - DOMAIN-REGEX,^.*\.ntp\.org\.cn$,real-ip
+  - DOMAIN,pool.ntp.org,real-ip
   - DOMAIN-REGEX,^.*\.pool\.ntp\.org$,real-ip
   - DOMAIN-REGEX,^time.*\.cloud\.tencent\.com$,real-ip
   - DOMAIN-REGEX,^ntp.\.aliyun\.com$,real-ip
   - DOMAIN-SUFFIX,lan,real-ip
   - DOMAIN-SUFFIX,home.arpa,real-ip
   - DOMAIN-SUFFIX,localdomain,real-ip
+  - DOMAIN,router.asus.com,real-ip
+  - DOMAIN,routerlogin.net,real-ip
+  - DOMAIN,tplogin.cn,real-ip
+  - DOMAIN,tplinkwifi.net,real-ip
+  - DOMAIN,miwifi.com,real-ip
+  - DOMAIN,www.miwifi.com,real-ip
   - DOMAIN-SUFFIX,local,real-ip
   - DOMAIN,localhost,real-ip
   - MATCH,fake-ip
@@ -253,7 +234,7 @@ proxy-groups:
   filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan|\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
     States|\\bUSA\\b|\\bUS\\b)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -264,7 +245,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP|\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan|\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -277,7 +258,7 @@ proxy-groups:
     States|\\bUSA\\b|\\bUS\\b|\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
     Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
   exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   empty-fallback: REJECT
@@ -288,7 +269,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -298,7 +279,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)(\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -309,7 +290,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)(\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -319,7 +300,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)(\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -330,7 +311,7 @@ proxy-groups:
   filter: "(?i)(\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
     States|\\bUSA\\b|\\bUS\\b)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -341,7 +322,7 @@ proxy-groups:
   filter: "(?i)(\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
     Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
   exclude-filter: "(?i)(ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   tolerance: 50
@@ -351,7 +332,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)((?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)|(?:\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
   exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   empty-fallback: REJECT
@@ -363,7 +344,7 @@ proxy-groups:
     States|\\bUSA\\b|\\bUS\\b)|(?:\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
     States|\\bUSA\\b|\\bUS\\b).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
   exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   empty-fallback: REJECT
@@ -374,7 +355,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)((?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)|(?:\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
   exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   empty-fallback: REJECT
@@ -387,7 +368,7 @@ proxy-groups:
     Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)|(?:\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
     Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
   exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   empty-fallback: REJECT
@@ -397,7 +378,7 @@ proxy-groups:
   include-all: true
   filter: "(?i)((?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)|(?:\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
   exclude-filter: "(?i)(\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)"
-  url: http://cp.cloudflare.com/generate_204
+  url: https://cp.cloudflare.com/generate_204
   interval: 300
   lazy: true
   empty-fallback: REJECT
@@ -411,6 +392,14 @@ rule-providers:
     interval: 43200
     url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/adblock.list
     path: "./rules/adblock.list"
+    proxy: DIRECT
+  awavenue-ads-rule-surge-rule-set:
+    type: http
+    behavior: classical
+    format: text
+    interval: 43200
+    url: https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/rules/mihomo/awavenue-ads-rule-surge-rule-set.list
+    path: "./rules/awavenue-ads-rule-surge-rule-set.list"
     proxy: DIRECT
   private:
     type: http
@@ -737,8 +726,24 @@ rules:
 - IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
 - IP-CIDR,1.12.12.12/32,DIRECT,no-resolve
 - IP-CIDR,120.53.53.53/32,DIRECT,no-resolve
+- DOMAIN,fonts.googleapis.com,DIRECT
+- DOMAIN,fonts.gstatic.com,DIRECT
 - AND,((NETWORK,UDP),(DST-PORT,443),(OR,((DOMAIN-SUFFIX,gemini.google),(DOMAIN-SUFFIX,google.com),(DOMAIN-SUFFIX,googleapis.com),(DOMAIN-SUFFIX,gstatic.com),(DOMAIN-SUFFIX,googleusercontent.com),(DOMAIN-SUFFIX,youtube.com),(DOMAIN-SUFFIX,googlevideo.com),(DOMAIN-SUFFIX,ytimg.com),(DOMAIN-SUFFIX,ggpht.com),(DOMAIN-SUFFIX,gvt1.com),(DOMAIN-SUFFIX,gvt2.com),(DOMAIN-SUFFIX,gateway.icloud.com),(DOMAIN-SUFFIX,openai.com),(DOMAIN-SUFFIX,chatgpt.com),(DOMAIN-SUFFIX,oaistatic.com),(DOMAIN-SUFFIX,oaiusercontent.com),(DOMAIN-SUFFIX,claude.ai),(DOMAIN-SUFFIX,anthropic.com),(DOMAIN-SUFFIX,perplexity.ai)))),REJECT
 - RULE-SET,adblock,REJECT,no-resolve
+- DOMAIN,api.statsig.com,AI
+- RULE-SET,awavenue-ads-rule-surge-rule-set,REJECT,no-resolve
+- DOMAIN-SUFFIX,msftconnecttest.com,DIRECT
+- DOMAIN-SUFFIX,msftncsi.com,DIRECT
+- DOMAIN,captive.apple.com,DIRECT
+- DOMAIN,connectivitycheck.platform.hicloud.com,DIRECT
+- DOMAIN,connect.rom.miui.com,DIRECT
+- DOMAIN,time.windows.com,DIRECT
+- DOMAIN,router.asus.com,DIRECT
+- DOMAIN,routerlogin.net,DIRECT
+- DOMAIN,tplogin.cn,DIRECT
+- DOMAIN,tplinkwifi.net,DIRECT
+- DOMAIN,miwifi.com,DIRECT
+- DOMAIN,www.miwifi.com,DIRECT
 - RULE-SET,private,DIRECT,no-resolve
 - OR,((DST-PORT,25),(DST-PORT,110),(DST-PORT,143),(DST-PORT,465),(DST-PORT,587)),DIRECT
 - AND,((OR,((DOMAIN,time-ios.apple.com),(DOMAIN,time.apple.com),(DOMAIN-SUFFIX,pool.ntp.org))),(DST-PORT,123)),DIRECT
@@ -746,6 +751,15 @@ rules:
 - RULE-SET,apple-cn,DIRECT,no-resolve
 - DOMAIN,gateway.icloud.com,DIRECT
 - DOMAIN,api.github.com,国际基础服务
+- DOMAIN,stun.voip.blackberry.com,PROXY
+- DOMAIN,stun.cloudflare.com,PROXY
+- DOMAIN-SUFFIX,stun.twilio.com,PROXY
+- DOMAIN-SUFFIX,turn.twilio.com,PROXY
+- DOMAIN,stun.l.google.com,PROXY
+- DOMAIN,stun1.l.google.com,PROXY
+- DOMAIN,stun2.l.google.com,PROXY
+- DOMAIN,stun3.l.google.com,PROXY
+- DOMAIN,stun4.l.google.com,PROXY
 - RULE-SET,ai,AI,no-resolve
 - DOMAIN-SUFFIX,augment.com,AI
 - DOMAIN-SUFFIX,augmentcode.com,AI
@@ -794,6 +808,10 @@ rules:
 - DOMAIN,dl.googleusercontent.com,PROXY
 - DOMAIN,files.pythonhosted.org,PROXY
 - DOMAIN,dl.k8s.io,PROXY
+- DOMAIN,pypi.org,PROXY
+- DOMAIN,registry.yarnpkg.com,PROXY
+- DOMAIN,services.gradle.org,PROXY
+- DOMAIN,downloads.gradle.org,PROXY
 - RULE-SET,google-fcm,国际基础服务,no-resolve
 - RULE-SET,google,国际基础服务,no-resolve
 - DOMAIN-SUFFIX,google,国际基础服务
@@ -804,6 +822,7 @@ rules:
 - DOMAIN-SUFFIX,firebase.com,国际基础服务
 - DOMAIN-SUFFIX,app-measurement.com,国际基础服务
 - DOMAIN-SUFFIX,googleadservices.com,国际基础服务
+- DOMAIN-SUFFIX,browserleaks.com,PROXY
 - DOMAIN,speed.cloudflare.com,SpeedTest
 - RULE-SET,speedtest,SpeedTest,no-resolve
 - RULE-SET,gits,国际基础服务,no-resolve
@@ -817,6 +836,7 @@ rules:
 - RULE-SET,socialmedia,国际社媒,no-resolve
 - RULE-SET,forum,国际社媒,no-resolve
 - RULE-SET,pornhub,国际社媒,no-resolve
+- DOMAIN-SUFFIX,steamcontent.com,DIRECT
 - RULE-SET,apple-tv,DIRECT,no-resolve
 - RULE-SET,apple,DIRECT,no-resolve
 - RULE-SET,onedrive,DIRECT,no-resolve
@@ -832,8 +852,8 @@ rules:
 - RULE-SET,douyin,DIRECT,no-resolve
 - RULE-SET,socialmedia-cn,DIRECT,no-resolve
 - RULE-SET,dmca,DIRECT,no-resolve
-- RULE-SET,asn.china,DIRECT
-- GEOIP,CN,DIRECT
+- RULE-SET,asn.china,DIRECT,no-resolve
+- GEOIP,CN,DIRECT,no-resolve
 - MATCH,兜底
 geox-url:
   mmdb: https://fastly.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb
