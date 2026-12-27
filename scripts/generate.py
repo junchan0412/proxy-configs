@@ -16,6 +16,17 @@ CDN = 'https://fastly.jsdelivr.net/gh/junchan0412/proxy-configs@main/'
 
 PUBLIC_AI_REGIONS = '账号-日本, 账号-美国, 账号-欧洲'
 
+SUB_STORE = 'https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/'
+SCRIPT_HUB = 'https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.'
+
+
+def module_instructions(sub_store_file, script_hub_file):
+    # These clients install extensions separately from the base profile.
+    return ('# 按需单独导入以下两项，主配置不会自动安装。\n'
+            f'# Sub-Store: {SUB_STORE}{sub_store_file}\n'
+            f'# Script-Hub: {SCRIPT_HUB}{script_hub_file}\n')
+
+
 # Semantic node-matching primitives for non-Surge clients (no Surge pool wrapper groups).
 JUNK_EXCLUDE = (
     r'官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|'
@@ -66,10 +77,11 @@ def union_patterns(*patterns):
 
 AUTO_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '台湾', '新加坡', '日本', '美国')))
 EMBY_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('香港', '新加坡', '台湾', '日本')))
-ACCOUNT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '新加坡', '欧洲', '台湾')))
+AI_MANUAL_REGIONS = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '新加坡', '欧洲', '台湾')))
 AI_CANDIDATE_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲')))
 AI_UNLOCK_INCLUDE = AI_TAG_PATTERN
-AI_SELECT_INCLUDE = union_patterns(*(REGION_PATTERNS[r] for r in ('日本', '美国', '欧洲', '新加坡', '台湾')), AI_TAG_PATTERN)
+AI_ACCOUNT_INCLUDE = r'\b(?:GPT|Claude|Gemini)\b'
+AI_SELECT_INCLUDE = union_patterns(AI_MANUAL_REGIONS, AI_TAG_PATTERN)
 
 
 def combine_regex(include_pat, exclude_pat):
@@ -81,13 +93,18 @@ def combine_regex(include_pat, exclude_pat):
     return '(?i)(?:' + include_pat + ')'
 
 
+def both_patterns(first, second):
+    """Require both tokens in either order without lookahead (Mihomo/RE2)."""
+    return '(?:' + first + ').*(?:' + second + ')|(?:' + second + ').*(?:' + first + ')'
+
+
 def group_filter_spec(name):
     """Return (include_pat, exclude_pat) for a non-Surge dynamic group, or (None, None) if static."""
     if name in REGION_PATTERNS:
         return REGION_PATTERNS[name], CLEAN_EXCLUDE
     if name in ACCOUNT_REGION_GROUPS:
         region = name.removeprefix('账号-')
-        return REGION_PATTERNS[region], NON_HK_EXCLUDE
+        return both_patterns(AI_ACCOUNT_INCLUDE, REGION_PATTERNS[region]), NON_HK_EXCLUDE
     if name == 'Auto':
         return AUTO_INCLUDE, CLEAN_EXCLUDE
     if name == 'Emby自动':
@@ -95,7 +112,7 @@ def group_filter_spec(name):
     if name == 'AI全解锁':
         return AI_UNLOCK_INCLUDE, NON_HK_EXCLUDE
     if name == '账号出口':
-        return ACCOUNT_INCLUDE, NON_HK_EXCLUDE
+        return AI_ACCOUNT_INCLUDE, NON_HK_EXCLUDE
     if name == 'AI':
         return AI_SELECT_INCLUDE, NON_HK_EXCLUDE
     if name == 'SpeedTest':
@@ -323,7 +340,7 @@ def clash_groups(source, *, stash):
                 inc_pat, exc_pat = AI_UNLOCK_INCLUDE, NON_HK_EXCLUDE
             else:
                 members = ['AI候选' if m == 'AI全解锁' else m for m in members]
-                inc_pat, exc_pat = ACCOUNT_INCLUDE, NON_HK_EXCLUDE
+                inc_pat, exc_pat = AI_MANUAL_REGIONS, NON_HK_EXCLUDE
         elif name == 'AI全解锁':
             name = 'AI候选'
             inc_pat, exc_pat = AI_CANDIDATE_INCLUDE, NON_HK_EXCLUDE
@@ -481,19 +498,14 @@ def stash(source, sets, classical):
                               for host, value in mapping(source['Host']).items()},
         'fake-ip-filter': clash_real_ip_domains(general),
     }
-    http = {
-        'mitm': fields(mapping(source['MITM'])['hostname']),
-        'url-rewrite': [line.replace('"', '').replace('(?=/|$)(.*)$', '(/.*)?$').replace(' _ reject', ' - reject')
-                        for line in source['URL Rewrite']],
-        'header-rewrite': [line.removeprefix('http-request ').replace(' header-replace ', ' request-replace ')
-                           for line in source['Header Rewrite']],
-    }
+    http = {'mitm': [], 'url-rewrite': [], 'header-rewrite': []}
     config = {
         'mode': 'rule', 'log-level': 'warning', 'dns': dns, 'http': http,
         'proxy-groups': clash_groups(source, stash=True),
         'rule-providers': providers, 'rules': clash_rules(rules, stash=True),
     }
-    write('stash/stash.yaml', '# Stash 5.1+，添加订阅后请在 AI 组手选带完整标签的节点，默认 REJECT。\n' + yaml_text(config))
+    write('stash/stash.yaml', '# Stash 5.1+，添加订阅后请在 AI 组手选带完整标签的节点，默认 REJECT。\n'
+          + module_instructions('Stash.stoverride', 'stash.stoverride') + yaml_text(config))
 
 
 def shadowrocket(source, rules):
@@ -513,12 +525,11 @@ def shadowrocket(source, rules):
         'Proxy Group': [],
         'Rule': sr_rules,
         'Host': source['Host'],
-        'URL Rewrite': source['URL Rewrite'],
+        'URL Rewrite': [],
         'Script': [],
         'MITM': [
             'enable = false',
             'skip-server-cert-verify = false',
-            next(line for line in source['MITM'] if line.startswith('hostname =')),
         ],
     }
     for name, (kind, members, attrs) in spec.items():
@@ -544,13 +555,8 @@ def shadowrocket(source, rules):
             if sr_kind == 'url-test':
                 parts.append('tolerance=' + attrs.get('tolerance', '50'))
         data['Proxy Group'].append(name + ' = ' + ', '.join(parts))
-    for index, line in enumerate(source['Header Rewrite']):
-        _, pattern, _, _, _ = line.split()
-        data['Script'].append(
-            '请求头-' + str(index) + ' = type=http-request,engine=jsc,script-path=' +
-            BASE + 'scripts/http-header-' + str(index) + '.js,pattern=' + pattern + ',timeout=10'
-        )
-    write('shadowrocket/shadowrocket.conf', profile(data, data))
+    write('shadowrocket/shadowrocket.conf',
+          module_instructions('Surge-Noability.sgmodule', 'rocket.module') + profile(data, data))
 
 
 def quantumultx(source, rules, sets):
@@ -602,23 +608,6 @@ def quantumultx(source, rules, sets):
             omitted[kind] += 1
     write('quantumultx/routing.list', '\n'.join(result) + '\n')
 
-    rewrites = []
-    for line in source['URL Rewrite']:
-        parts = re.findall(r'"[^"]*"|\S+', line)
-        pattern, replacement, action = [part.strip('"') for part in parts]
-        rewrites.append(pattern + ' url ' + ('reject' if action == 'reject' else action + ' ' + replacement))
-    for index, line in enumerate(source['Header Rewrite']):
-        _, pattern, _, name, value = line.split()
-        script = (
-            'const headers = $request.headers;\n'
-            'const key = Object.keys(headers).find(key => key.toLowerCase() === ' + json.dumps(name.lower()) + ') || ' + json.dumps(name) + ';\n'
-            'headers[key] = ' + json.dumps(value) + ';\n'
-            '$done({ headers });\n'
-        )
-        path = 'scripts/http-header-' + str(index) + '.js'
-        write(path, script)
-        rewrites.append(pattern + ' url script-request-header ' + BASE + path)
-
     dns_servers = ['server = ' + item.strip() for item in general['dns-server'].split(',') if item.strip()]
     data = {
         'general': [
@@ -638,12 +627,14 @@ def quantumultx(source, rules, sets):
         'policy': policies,
         'filter_remote': [BASE + 'quantumultx/routing.list, tag=Surge规则, enabled=true'],
         'filter_local': [final],
-        'rewrite_remote': [],
-        'rewrite_local': rewrites,
+        'rewrite_remote': [
+            SUB_STORE + 'QX.snippet, tag=Sub-Store, enabled=false',
+            SCRIPT_HUB + 'qx.conf, tag=Script-Hub, enabled=false',
+        ],
+        'rewrite_local': [],
         'task_local': [],
         'mitm': [
             ';请在客户端内创建并信任自己的证书。',
-            next(line for line in source['MITM'] if line.startswith('hostname =')),
         ],
     }
     write('quantumultx/quantumultx.conf', profile(data, data))
@@ -774,21 +765,6 @@ def egern(source, rules, sets):
         forward.append({'domain_wildcard': {'match': host, 'value': value.removeprefix('server:')}})
     forward.append({'domain_wildcard': {'match': '*', 'value': '默认DNS'}})
 
-    rewrites = []
-    for line in source['URL Rewrite']:
-        pattern, location, status = [part.strip('"') for part in re.findall(r'"[^"]*"|\S+', line)]
-        entry = {'match': pattern, 'location': 'http://reject/' if status == 'reject' else location}
-        if status != 'reject':
-            entry['status_code'] = int(status)
-        rewrites.append(entry)
-
-    headers = []
-    for line in source['Header Rewrite']:
-        _, pattern, _, name, value = line.split()
-        headers.append({'replace': {'match': pattern, 'name': name, 'value': value, 'type': 'request'}})
-
-    mitm = mapping(source['MITM'])
-    hosts = [host.strip() for host in mitm['hostname'].split(',')]
     config = {
         'ipv6': False, 'allow_external_connections': False, 'hijack_dns': ['*'],
         'geoip_db_url': general['geoip-maxmind-url'],
@@ -802,14 +778,13 @@ def egern(source, rules, sets):
         },
         'policy_groups': policy_groups,
         'rules': native_rules,
-        'url_rewrites': rewrites,
-        'header_rewrites': headers,
-        'mitm': {
-            'hostnames': {
-                'includes': [host for host in hosts if not host.startswith('-')],
-                'excludes': [host[1:] for host in hosts if host.startswith('-')],
-            },
-        },
+        'url_rewrites': [],
+        'header_rewrites': [],
+        'mitm': {'hostnames': {'includes': [], 'excludes': []}},
+        'modules': [
+            {'name': 'Sub-Store', 'url': SUB_STORE + 'Egern.yaml', 'enabled': False},
+            {'name': 'Script-Hub', 'url': SCRIPT_HUB + 'egern.yaml', 'enabled': False},
+        ],
     }
     write('egern/egern.yaml', yaml_text(config))
     return dict(omitted)
@@ -821,7 +796,7 @@ def loon_groups(source):
     filter_defs = {
         **{name + '节点': combine_regex(*group_filter_spec(name))
            for name in spec if name in REGION_PATTERNS or name in ACCOUNT_REGION_GROUPS},
-        '账号节点': combine_regex(ACCOUNT_INCLUDE, NON_HK_EXCLUDE),
+        '账号节点': combine_regex(*group_filter_spec('账号出口')),
         'AI节点': combine_regex(AI_UNLOCK_INCLUDE, NON_HK_EXCLUDE),
         '全部节点': combine_regex(None, JUNK_EXCLUDE),
     }
@@ -944,27 +919,18 @@ def loon(source, rules, sets, template_path):
         loon_host.setdefault(host, value)
     data['Host'] = [host + ' = ' + value for host, value in loon_host.items()]
 
-    data['Mitm'] = [
-        line for line in data.get('Mitm', [])
-        if line.split('=', 1)[0].strip() not in {'ca-p12', 'ca-passphrase'}
+    data['Mitm'] = []
+    data['Rewrite'] = []
+    data['Script'] = []
+    # Rebuild from a fixed list instead of copying plugin URLs or arguments from a local export.
+    data['Plugin'] = [
+        f'https://kelee.one/Tool/Loon/Lpx/{name}.lpx, policy=PROXY, pin=true, enabled=true'
+        for name in ('Sub-Store', 'Script-Hub')
     ]
-    aliases = {
-        '代理策略': 'PROXY',
-        '兜底策略': '兜底',
-        'Apple服务': '国际基础服务',
-        'YouTube': '国际媒体',
-    }
-    updated_plugins = []
-    for line in data.get('Plugin', []):
-        if not line.startswith('https://'):
-            continue
-        line = re.sub(r'(?<=policy=)([^, ]+)', lambda m: aliases.get(m.group(1), m.group(1)), line)
-        updated_plugins.append(line)
-    data['Plugin'] = updated_plugins
 
     order = ['General', 'Proxy', 'Remote Proxy', 'Remote Filter', 'Proxy Group', 'Rule', 'Remote Rule',
              'Host', 'Rewrite', 'Script', 'Plugin', 'Mitm']
-    write('loon/loon.lcf', '# 基础配置参考 iKeLee / luestr/ProxyResource（CC BY-NC-SA 4.0）。\n' + profile(data, order))
+    write('loon/loon.lcf', '# 基础配置参考 iKeLee / luestr/ProxyResource（CC BY-NC-SA 4.0）。\n' + profile(data, order).rstrip() + '\n')
 
 
 def main():

@@ -10,6 +10,23 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import urlopen
 
+
+def check_group_members(groups, samples):
+    expected = {
+        '账号-日本': {1, 2, 3, 9},
+        '账号-美国': {6},
+        '账号出口': {1, 2, 3, 6, 9},
+        '日本': {0, 1, 2, 3, 4, 5, 9},
+        'AI候选': {0, 1, 2, 3, 5, 6, 9},
+    }
+    for name, indices in expected.items():
+        actual = set(groups[name]['all']).intersection(samples)
+        wanted = {samples[i] for i in indices}
+        if actual != wanted:
+            raise AssertionError(f'{name}: missing {wanted - actual}, unexpected {actual - wanted}')
+    print(f'{len(expected)} native group filters checked with {len(samples)} sample nodes')
+
+
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
 parser.add_argument('core')
@@ -36,6 +53,14 @@ with tempfile.TemporaryDirectory(prefix='proxy-configs-') as directory:
         port = listener.getsockname()[1]
     config['tun']['enable'] = False
     config['mixed-port'] = 0
+    # Exercise real regex matching without contacting a subscription or a proxy.
+    samples = ['JP-01', 'JP-02 [GPT]', '[cLaude] 日本', '日本 Gemini', '香港 JP GPT',
+               'JP GPTPlus', 'US-01 [Gemini]', 'JP GPT 到期', 'SG-01', '日本 [GPT|Gemini|Claude]']
+    config['proxies'] = [dict(name=node, type='http', server='127.0.0.1', port=1) for node in samples]
+    config['dns']['enable'] = False
+    for group in config['proxy-groups']:
+        if 'url' in group:
+            group['url'] = 'http://127.0.0.1:1/test'
     config['external-controller'] = '127.0.0.1:' + str(port)
     expected = {name: len((work / (name + '.list')).read_text().splitlines())
                 for name in config['rule-providers']}
@@ -53,6 +78,8 @@ with tempfile.TemporaryDirectory(prefix='proxy-configs-') as directory:
                 if set(counts) == set(expected) and all(counts.values()):
                     assert counts == expected, {name: (expected[name], counts[name])
                                                 for name in expected if counts[name] != expected[name]}
+                    with urlopen('http://127.0.0.1:' + str(port) + '/proxies', timeout=1) as response:
+                        check_group_members(json.load(response)['proxies'], samples)
                     print(str(len(counts)) + ' native rule providers loaded completely')
                     break
             except URLError:

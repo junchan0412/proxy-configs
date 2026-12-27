@@ -35,12 +35,12 @@ bypass-tun = 0.0.0.0/8,127.0.0.0/8,169.254.0.0/16,224.0.0.0/4,255.255.255.255/32
 日本节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
 美国节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b)"
 欧洲节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
-账号-日本节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
-账号-美国节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b)"
-账号-新加坡节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)"
-账号-欧洲节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
-账号-台湾节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
-账号节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan|🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b|🇸🇬|新加坡|Singapore|\\bSG\\b|SGP|🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b|🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+账号-日本节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan)|(?:🇯🇵|日本|东京|大阪|埼玉|\\bJP\\b|Japan).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
+账号-美国节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b)|(?:🇺🇸|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United States|\\bUSA\\b|\\bUS\\b).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
+账号-新加坡节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:🇸🇬|新加坡|Singapore|\\bSG\\b|SGP)|(?:🇸🇬|新加坡|Singapore|\\bSG\\b|SGP).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
+账号-欧洲节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)|(?:🇪🇺|🇬🇧|🇩🇪|🇳🇱|🇫🇷|🇨🇭|🇮🇪|🇸🇪|🇫🇮|🇮🇹|🇪🇸|🇵🇱|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
+账号-台湾节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)|(?:🇹🇼|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
+账号节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\\b(?:GPT|Claude|Gemini)\\b)"
 AI节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:🇭🇰|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|🇲🇴|澳门|澳門|\\bMO\\b|Macau|🇨🇳|中国|中國|回国|🇷🇺|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\\[\\s*(?:GPT\\s*\\|\\s*Gemini\\s*\\|\\s*Claude|GPT\\s*\\|\\s*Claude\\s*\\|\\s*Gemini|Gemini\\s*\\|\\s*GPT\\s*\\|\\s*Claude|Gemini\\s*\\|\\s*Claude\\s*\\|\\s*GPT|Claude\\s*\\|\\s*GPT\\s*\\|\\s*Gemini|Claude\\s*\\|\\s*Gemini\\s*\\|\\s*GPT)\\s*\\])"
 全部节点 = NameRegex, FilterKey = "(?i)^(?!.*(?:官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*"
 
@@ -273,8 +273,7 @@ home.arpa = server:system
 *.localdomain = server:system
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/(www\.)?(g|google)\.cn/i then redirect(302, "https://www.google.com")
-request if ${url} ~= /^(http|https):\/\/(ditu|maps)\.google\.cn/i then redirect(302, "https://maps.google.com")
+
 
 [Script]
 
@@ -282,29 +281,5 @@ request if ${url} ~= /^(http|https):\/\/(ditu|maps)\.google\.cn/i then redirect(
 [Plugin]
 https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=PROXY, pin=true, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=PROXY, pin=true, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=PROXY, tag=DNS检测站点代理, enabled=true
-https://kelee.one/Tool/Loon/Lpx/NodeLinkCheck.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/QQ_Redirect.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Reddit_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Cainiao_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/QiDian_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/XiaoCan_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/LuckinCoffee_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/MrHema_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/FenBi_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Soul_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Uki_remove_ads.lpx, enabled=true
 
 [Mitm]
-hostname = g.cn,www.g.cn,google.cn,www.google.cn,ditu.google.cn,maps.google.cn,scholar.google.cn,translate.google.cn,books.google.cn
-skip-server-cert-verify = false

@@ -473,7 +473,7 @@ policy_groups:
     policies:
     - 机场合集
     flatten: true
-    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)"
+    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan)|(?:\U0001F1EF\U0001F1F5|日本|东京|大阪|埼玉|\\bJP\\b|Japan).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
     hidden: true
     interval: 300
     latency_test_url: http://cp.cloudflare.com/generate_204
@@ -483,8 +483,9 @@ policy_groups:
     policies:
     - 机场合集
     flatten: true
-    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
-      States|\\bUSA\\b|\\bUS\\b)"
+    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+      States|\\bUSA\\b|\\bUS\\b)|(?:\U0001F1FA\U0001F1F8|美国|美國|美西|美东|美南|美北|洛杉矶|旧金山|圣何塞|西雅图|芝加哥|达拉斯|亚特兰大|硅谷|拉斯维加斯|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|United
+      States|\\bUSA\\b|\\bUS\\b).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
     hidden: true
     interval: 300
     latency_test_url: http://cp.cloudflare.com/generate_204
@@ -494,7 +495,7 @@ policy_groups:
     policies:
     - 机场合集
     flatten: true
-    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)"
+    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP)|(?:\U0001F1F8\U0001F1EC|新加坡|Singapore|\\bSG\\b|SGP).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
     hidden: true
     interval: 300
     latency_test_url: http://cp.cloudflare.com/generate_204
@@ -504,8 +505,9 @@ policy_groups:
     policies:
     - 机场合集
     flatten: true
-    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
-      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)"
+    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b)|(?:\U0001F1EA\U0001F1FA|\U0001F1EC\U0001F1E7|\U0001F1E9\U0001F1EA|\U0001F1F3\U0001F1F1|\U0001F1EB\U0001F1F7|\U0001F1E8\U0001F1ED|\U0001F1EE\U0001F1EA|\U0001F1F8\U0001F1EA|\U0001F1EB\U0001F1EE|\U0001F1EE\U0001F1F9|\U0001F1EA\U0001F1F8|\U0001F1F5\U0001F1F1|欧洲|歐洲|英国|英國|英格兰|英格蘭|德国|德國|荷兰|荷蘭|法国|法國|瑞士|伦敦|法兰克福|阿姆斯特丹|巴黎|Europe|London|United
+      Kingdom|Britain|British|Germany|Frankfurt|Netherlands|Amsterdam|France|Paris|\\bEU\\b|\\bUK\\b|\\bGB\\b|\\bDE\\b|\\bNL\\b|\\bFR\\b).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
     hidden: true
     interval: 300
     latency_test_url: http://cp.cloudflare.com/generate_204
@@ -515,7 +517,7 @@ policy_groups:
     policies:
     - 机场合集
     flatten: true
-    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)"
+    filter: "(?i)^(?!.*(?:\U0001F1ED\U0001F1F0|香港|虚通|HKG|\\bHK\\b|Hong\\s?Kong|(?:^|[\\s\\-_|])港|\U0001F1F2\U0001F1F4|澳门|澳門|\\bMO\\b|Macau|\U0001F1E8\U0001F1F3|中国|中國|回国|\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|\\bRU\\b|Russia|ikuuu|官网|套餐|重置|剩余|过期|到期|流量|导航|通知|更新|刷新|付费解锁|免费用户|防失联|电报|文档|签到|白嫖网|维护|用户|https?://|\\.(?:com|org|net|top|co|cn|xyz|cc|io|me)\\b)).*(?:(?:\\b(?:GPT|Claude|Gemini)\\b).*(?:\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan)|(?:\U0001F1F9\U0001F1FC|台湾|臺灣|台北|台中|高雄|\\bTW\\b|Taipei|Taiwan).*(?:\\b(?:GPT|Claude|Gemini)\\b))"
     hidden: true
     interval: 300
     latency_test_url: http://cp.cloudflare.com/generate_204
@@ -923,35 +925,16 @@ rules:
     policy: DIRECT
 - default:
     policy: 兜底
-url_rewrites:
-- match: "^https?://(?:www\\.)?(?:g|google)\\.cn(?=/|$)(.*)$"
-  location: https://www.google.com$1
-  status_code: 302
-- match: "^https?://(?:ditu|maps)\\.google\\.cn(?=/|$)(.*)$"
-  location: https://maps.google.com$1
-  status_code: 302
-- match: "^https?://api\\.abema\\.io/v\\d/ip/check"
-  location: http://reject/
-header_rewrites:
-- replace:
-    match: "^https:\\/\\/github\\.com\\/"
-    name: Accept-Language
-    value: en-us
-    type: request
-- replace:
-    match: "^https:\\/\\/(raw|gist)\\.githubusercontent\\.com\\/"
-    name: Accept-Language
-    value: en-us
-    type: request
+url_rewrites: []
+header_rewrites: []
 mitm:
   hostnames:
-    includes:
-    - g.cn
-    - www.g.cn
-    - google.cn
-    - www.google.cn
-    - ditu.google.cn
-    - maps.google.cn
-    - api.abema.io
-    excludes:
-    - "*.icloud.com"
+    includes: []
+    excludes: []
+modules:
+- name: Sub-Store
+  url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Egern.yaml
+  enabled: false
+- name: Script-Hub
+  url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.egern.yaml
+  enabled: false

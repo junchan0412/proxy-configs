@@ -118,6 +118,15 @@ class NonSurgeNativeAdaptationTests(unittest.TestCase):
         self.assertFalse(generate.is_sticky_failover_group('Auto'))
         self.assertFalse(generate.is_sticky_failover_group('Emby自动'))
 
+    def test_account_filters_require_ai_label_and_region(self):
+        for name, region in [('账号-日本', '日本'), ('账号-美国', 'US')]:
+            inc, exc = generate.group_filter_spec(name)
+            rx = re.compile(generate.combine_regex(inc, exc))
+            self.assertRegex('GPT ' + region, rx)
+            self.assertRegex(region + ' [Claude]', rx)
+            self.assertNotRegex(region, rx)
+            self.assertNotRegex('GPT 香港 ' + region, rx)
+
 
 class ClientProfileTests(unittest.TestCase):
     @classmethod
@@ -273,8 +282,9 @@ class ClientProfileTests(unittest.TestCase):
         self.assertFalse({'tun', 'geox-url', 'proxies', 'proxy-providers'} & self.stash.keys())
         self.assertEqual(self.stash['dns']['nameserver-policy']['myrouter.local'], 'system')
         self.assertIn('*.lan', self.stash['dns']['fake-ip-filter'])
-        self.assertIn('request-replace', self.stash['http']['header-rewrite'][0])
-        self.assertTrue(self.stash['http']['url-rewrite'][-1].endswith(' - reject'))
+        self.assertEqual(self.stash['http']['mitm'], [])
+        self.assertEqual(self.stash['http']['header-rewrite'], [])
+        self.assertEqual(self.stash['http']['url-rewrite'], [])
         rules = self.stash['rules']
         self.assertEqual([r for r in rules if ',pre-matching' in r],
                          [r for r in self.source['Rule'] if ',pre-matching' in r])
@@ -318,9 +328,92 @@ class ClientProfileTests(unittest.TestCase):
             self.assertIn(key, generate.fields(groups[name]))
             rx = json.loads(filters[key].split('FilterKey = ', 1)[1])
             region = name.removeprefix('账号-')
-            self.assertRegex('广港IEPL ' + region, rx)
-            self.assertNotRegex('香港 ' + region, rx)
-            self.assertNotRegex(region + ' IKUUU', rx)
+            self.assertRegex('GPT ' + region, rx)
+            self.assertNotRegex('广港IEPL ' + region, rx)
+            self.assertNotRegex('GPT 香港 ' + region, rx)
+            self.assertNotRegex('GPT ' + region + ' IKUUU', rx)
+
+    def test_loon_reimport_discards_private_rules_and_plugins(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template = root / 'old.lcf'
+            template.write_text(
+                '[Rule]\nDOMAIN-SUFFIX,legacy.test,PROXY\nRULE-SET,Self-Use Rules,DIRECT\n'
+                '[Remote Rule]\nhttps://legacy.test/custom.list,policy=PROXY\n'
+                '[Plugin]\nhttps://legacy.test/Sub-Store.lpx, enabled=true\n'
+                'https://legacy.test/extra.lpx, enabled=true\n'
+                '[Mitm]\nhostname = legacy.test\n[Rewrite]\nlegacy.test\n[Script]\nlegacy.test\n')
+            with patch.object(generate, 'ROOT', root):
+                generate.loon(self.source, ['FINAL,兜底'], {}, template)
+            output = root / 'loon/loon.lcf'
+            self.assertNotIn('legacy.test', output.read_text())
+            clean = generate.sections(output)
+            self.assertEqual(clean['Rule'], ['DEST-PORT,53,REJECT', 'FINAL,兜底'])
+            self.assertEqual(clean['Remote Rule'], [])
+            self.assertEqual(clean['Plugin'], self.loon['Plugin'])
+
+    def test_non_surge_rewrite_cleanup_and_modules(self):
+        for section in ('Mitm', 'Rewrite', 'Script'):
+            self.assertEqual(self.loon[section], [])
+        self.assertEqual([line.split(',', 1)[0] for line in self.loon['Plugin']], [
+            'https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx',
+            'https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx',
+        ])
+        self.assertEqual(self.egern['url_rewrites'], [])
+        self.assertEqual(self.egern['header_rewrites'], [])
+        self.assertEqual(self.egern['mitm']['hostnames'], {'includes': [], 'excludes': []})
+        self.assertEqual([(m['name'], m['url'], m['enabled']) for m in self.egern['modules']], [
+            ('Sub-Store', generate.SUB_STORE + 'Egern.yaml', False),
+            ('Script-Hub', generate.SCRIPT_HUB + 'egern.yaml', False),
+        ])
+        qx = generate.sections(generate.ROOT / 'quantumultx/quantumultx.conf')
+        self.assertEqual(qx['rewrite_remote'], [
+            generate.SUB_STORE + 'QX.snippet, tag=Sub-Store, enabled=false',
+            generate.SCRIPT_HUB + 'qx.conf, tag=Script-Hub, enabled=false',
+        ])
+        for section in ('rewrite_local', 'task_local', 'mitm'):
+            self.assertEqual(qx[section], [])
+        for section in ('URL Rewrite', 'Script'):
+            self.assertEqual(self.shadowrocket[section], [])
+        self.assertNotIn('hostname', generate.mapping(self.shadowrocket['MITM']))
+        for path, sub, hub in [('stash/stash.yaml', 'Stash.stoverride', 'stash.stoverride'),
+                               ('shadowrocket/shadowrocket.conf', 'Surge-Noability.sgmodule', 'rocket.module')]:
+            text = (generate.ROOT / path).read_text()
+            self.assertIn('# Sub-Store: ' + generate.SUB_STORE + sub, text)
+            self.assertIn('# Script-Hub: ' + generate.SCRIPT_HUB + hub, text)
+
+    def test_account_policy_filters_use_any_ai_tag_across_clients(self):
+        qx = generate.sections(generate.ROOT / 'quantumultx/quantumultx.conf')['policy']
+        qx_filters = {line.split(' = ')[1].split(',')[0]: line.split('server-tag-regex=')[1].split(',')[0]
+                      for line in qx if 'server-tag-regex=' in line}
+        sr = generate.groups(self.shadowrocket['Proxy Group'])
+        loon = generate.mapping(self.loon['Remote Filter'])
+        eg = {v['name']: v for group in self.egern['policy_groups'] for v in group.values()}
+        self.assertCountEqual(eg['账号出口']['policies'], generate.ACCOUNT_REGION_GROUPS | {'REJECT'})
+        for name in sorted(generate.ACCOUNT_REGION_GROUPS | {'账号出口'}):
+            region = name.removeprefix('账号-') if name != '账号出口' else '日本'
+            key = '账号节点' if name == '账号出口' else name + '节点'
+            patterns = {
+                'Loon': json.loads(loon[key].split('FilterKey = ')[1]),
+                'Shadowrocket': sr[name][2]['policy-regex-filter'],
+                'Quantumult X': qx_filters[name],
+            }
+            if name != '账号出口':
+                patterns['Egern'] = eg[name]['filter']
+            cases = [(region + ' [gpt]', True), ('Claude ' + region, True),
+                     (region + ' [Gemini|GPT]', True), (region + ' Gemini', True),
+                     (region, False), (region + ' GPTPlus', False), (region + ' GPT 到期', False),
+                     ('香港 ' + region + ' [GPT]', False), (region + ' RU Gemini', False)]
+            if name != '账号出口':
+                cases.append(('美国 GPT' if region == '日本' else '日本 GPT', False))
+            for node, expected in cases:
+                for client, pattern in patterns.items():
+                    with self.subTest(client=client, group=name, node=node):
+                        self.assertEqual(bool(re.search(pattern, node)), expected)
+                for client, profile in [('Mihomo', self.mihomo), ('Stash', self.stash)]:
+                    with self.subTest(client=client, group=name, node=node):
+                        group = next(g for g in profile['proxy-groups'] if g['name'] == name)
+                        self.assertEqual(bool(self.matches(group, node)), expected)
 
     def test_loon_preserves_overlapping_subscription_domains(self):
         first, second = 'https://example.org/a.list', 'https://example.org/b.list'

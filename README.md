@@ -2,6 +2,8 @@
 
 以 Surge 为唯一分流源，通过 `scripts/generate.py` 同步 Surge、Mihomo、Stash、Shadowrocket、Quantumult X、Egern 和 Loon 七个客户端的配置。
 
+当前配置现状、客户端差异和中国大陆用户优化清单见 [配置报告](CONFIG_REPORT.md)。Surge 实机模块保持独立，其他客户端不会同步 Surge 的 `Self-Use Rules` 内容。
+
 这套配置采用**三层精简策略组架构**（面板仅保留 10 个核心可见组），将 AI 服务、账号出口与日常高速代理分开管理，同时将微软/GitHub/Google 的大流量静态下载剥离至高速代理、对海外核心站点优雅拦截 QUIC 防止长时间超时，国内服务与局域网默认直连。所有公开模板均不包含任何占位节点、空代理集或私有订阅，导入后需添加自己的节点或订阅。Stash 首次使用还需手选 AI 出口。
 
 ## 配置下载
@@ -32,7 +34,7 @@ policy-path=你的Surge订阅地址
 
 也可以直接在 `[Proxy]` 添加节点。公开模板中的 `账号合集` 默认继承 `机场合集`（开箱单订阅即可用）；如你有独立的洁净账号订阅，可将 `账号合集` 中的 `include-other-group=机场合集` 替换为专属 `policy-path`。
 
-地区组按节点名称筛选，节点备注需包含常见地区标识（如 `香港`/`HK`、`台湾`/`TW`、`新加坡`/`SG`、`日本`/`JP`、`美国`/`US`、`欧洲`/`EU`/`英国`/`GB`/`德国`/`荷兰` 等）。
+普通地区组按节点名称筛选，节点备注需包含常见地区标识（如 `香港`/`HK`、`台湾`/`TW`、`新加坡`/`SG`、`日本`/`JP`、`美国`/`US`、`欧洲`/`EU`/`英国`/`GB`/`德国`/`荷兰` 等）。Surge 的账号组沿用 `账号合集` 和地区筛选，不要求单项 AI 标签。
 
 公开模板的 `AI全解锁` 只从日本、美国和欧洲三个账号组中筛选带完整 `[GPT|Gemini|Claude]` 标签的节点。三项须在同一对方括号中，顺序、大小写和空格不限。检测由 Sub-Store 等订阅端工具完成。没有完整标签时，请在 `AI` 中手选有节点的 `账号出口` 或账号地区。[Smart 权重](https://manual.nssurge.com/policy-groups/smart.html)会影响选点，无法保证出口固定。需要固定节点时，请在 `账号出口` 中直接选择单个节点。
 
@@ -57,7 +59,7 @@ proxy-providers:
 
 策略组使用 `include-all: true` 读取配置中的节点和所有 provider，再按地区筛选。建议使用 Mihomo v1.19.33 或更新版本，支持 DNS 规则模式和 `empty-fallback`。
 
-`AI` 默认走 `AI候选`。它从普通订阅中按名称筛选日本、美国和欧洲节点，按顺序使用首个健康节点，无需 Sub-Store 或解锁标签。没有匹配节点时，`AI候选` 和各 `账号-地区` 组回退到 `REJECT`。也可以在 `AI` 中手选日本、美国、欧洲、新加坡或台湾节点。健康检查只验证连通性，不能确认各 AI 服务是否可用。
+`AI` 默认走 `AI候选`。它从普通订阅中按名称筛选日本、美国和欧洲节点，按顺序使用首个健康节点，无需 Sub-Store 或解锁标签。`账号出口` 和各 `账号-地区` 组仅收录名称带 GPT、Claude 或 Gemini 任一标签的节点，并排除港澳、回国、俄罗斯及套餐信息。没有匹配节点时，`AI候选` 和各账号地区组回退到 `REJECT`。也可以在 `AI` 中手选日本、美国、欧洲、新加坡或台湾的普通节点。健康检查只验证连通性，不能确认各 AI 服务是否可用。
 
 已有订阅配置时，推荐使用 JavaScript 覆写。它保留原配置的节点、provider、监听端口、控制器和 TUN 设置，替换 DNS、策略组、分流规则和 geodata 下载地址。YAML 覆写由客户端按顶层字段合并。
 
@@ -74,7 +76,7 @@ proxy-providers:
 
 **首次使用请打开 `AI` 组手选节点。** 默认选中 `REJECT`，避免缺少标签时因空组而直连。订阅更新后，组内会自动列出带完整 `[GPT|Gemini|Claude]` 标签的节点，允许顺序、大小写和空格不同。单项标签、家宽或原生等备注不会单独入选。模板只读取标签，检测由订阅端完成，实际可用性可能随时间变化。
 
-普通订阅也可使用。没有完整标签时，可手动选择 `账号出口` 或指定账号地区。Stash 会把空策略组当作直连，切换前请确认该组已有节点。
+缺少完整标签时，可选已有单项标签节点的 `账号出口` 或账号地区组。Stash 空组可能直连。无任何标签时，保留 `AI` 的 `REJECT`，并检查 `国际基础服务` 是否需要手选 `PROXY`。
 
 ### Shadowrocket
 
@@ -98,13 +100,30 @@ proxy-providers:
     update_interval: 3600
 ```
 
-其他地区组与账号组会展开该订阅池，并按地区正则保留对应节点。
+普通地区组按地区展开订阅池。`账号出口` 只列出五个账号地区组和 `REJECT`，地区组从订阅池筛选同时符合地区和 AI 标签的节点。
 
 ### Loon
 
-在 `[Remote Proxy]` 添加自己的 Loon 订阅即可，模板已与 Surge 同步策略组、分流规则、加密 DNS 和 `[Remote Filter]` 地区筛选器，同时保留原有实用去广告/工具插件。使用加密 DNS 时，请在 App 内关闭「加密 DNS 失败回落到普通 DNS」。
+在 `[Remote Proxy]` 添加自己的 Loon 订阅。`[Plugin]` 只保留 Sub-Store 和 Script-Hub。自用分流请另加 Loon 插件，避免重复写入 `[Rule]`。使用加密 DNS 时，请在 App 内关闭「加密 DNS 失败回落到普通 DNS」。
 
 Loon 使用 [原生订阅规则](https://nsloon.app/docs/Loon/config-example) 章节 `[Remote Rule]`，订阅引用只指定策略、标签和启用状态。`no-resolve` 保留在单条 IP 规则上。按 [Loon 3.0.3+ 规则优先级](https://nsloon.app/docs/Rule/)，域名请求先匹配域名，再解析并匹配 IP。本地规则优先于插件和订阅，所有规则未命中时才使用 `FINAL`。生成器会把订阅中优先级更高的具体域名放在有冲突的本地后缀规则前，例如 `gemini.google` 仍走 `AI`。
+
+## 非 Surge 客户端的账号筛选与工具
+
+`账号出口` 只接收带有独立 GPT、Claude 或 Gemini 标签的节点，大小写不限。`账号-日本` 等五个账号地区组还要求地区匹配。`日本 01` 只进入普通地区组，`日本 01 [GPT]` 同时进入普通日本组和账号日本组。`AI全解锁` 仍要求同一方括号中有三项完整标签。建议保留方括号或在标签两侧留空格。
+
+**无标签订阅**仍可用于普通地区组和 Mihomo 的 `AI候选`。`国际基础服务` 默认走 `账号出口`，请先确认选中的账号地区有节点。若可接受普通代理出口，可将 `国际基础服务` 手选为 `PROXY`。
+
+| 客户端 | Sub-Store 和 Script-Hub 的使用方式 |
+|---|---|
+| Loon | `[Plugin]` 已启用这两个插件。重新导入旧模板时不继承原插件、脚本、重写、MITM 或本地分流规则。 |
+| Egern | `modules` 预置两项，默认关闭，按需启用。[模块格式](https://egernapp.com/docs/configuration/modules/) |
+| Stash | 在[覆写](https://stash.wiki/configuration/override)中分别导入 [Sub-Store](https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Stash.stoverride) 和 [Script-Hub](https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.stash.stoverride)。 |
+| Shadowrocket | 在模块管理中单独导入 [Sub-Store](https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Surge-Noability.sgmodule) 和 [Script-Hub](https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.rocket.module)。 |
+| Quantumult X | 在 `[rewrite_remote]` 预置两项远程重写，默认关闭，按需启用。 |
+| Mihomo | 保留原生订阅和筛选机制，无需安装模块。 |
+
+以上模板不再内置 Surge 的 URL 重写、请求头脚本或 MITM 主机。升级后若仍看到旧插件，请检查客户端单独保存的模块和覆写。工具来源见 [Sub-Store 配置说明](https://github.com/sub-store-org/Sub-Store/blob/master/config/README.md) 与 [Script-Hub 模块目录](https://github.com/Script-Hub-Org/Script-Hub/tree/main/modules)。
 
 ## 策略组架构
 
@@ -113,7 +132,7 @@ Surge 面板显示 **10 个顶层策略组**，隐藏节点池、自动组和六
 | 层级 | 策略组 | 用途与默认选择 |
 |---|---|---|
 | 核心入口 | `PROXY` | 日常高速代理入口，默认走隐藏自动组 `Auto`，可随时手切 6 大地区 |
-| 核心入口 | `账号出口` | 默认走所选地区账号组，也可直接手锁单个节点 |
+| 核心入口 | `账号出口` | 默认走 `账号-日本`。Egern 通过地区组选择，其他客户端还可手选组内单个节点 |
 | 核心入口 | `兜底` | 未命中规则的流量，默认 `PROXY`，可切 `DIRECT` |
 | 业务分流 | `AI` | Mihomo 默认走 `AI候选`，Stash 默认 `REJECT`，其他客户端默认走 `AI全解锁`。可手选账号地区或单节点 |
 | 业务分流 | `国际基础服务` | Google、GitHub 登录/API、Microsoft、Cloudflare、PayPal、Notion 等，默认 `账号出口` |
@@ -182,13 +201,12 @@ python3 scripts/check-native.py /path/to/mihomo
 
 - **订阅容器与代理集差异**：Surge 需要通过 `[Proxy Group]` 中的 `机场合集`/`账号合集` 挂载 `policy-path`；Mihomo、Stash、Shadowrocket、Quantumult X 和 Loon 均在顶层原生管理订阅/代理集，因此**不生成多余的 `机场合集` 与 `账号合集` 策略组**，改由各客户端原生过滤机制直接从订阅池筛选节点。Egern 因通过策略组 `urls` 挂载订阅，仅保留 1 个隐藏的 `机场合集` 挂载点（移除 `账号合集`），且仅在叶子组启用 `flatten`。
 - **自动选点**。Stash 使用 [Smart 策略组](https://stash.wiki/proxy-protocols/smart-group) 处理日常地区、`Auto` 和 `Emby自动`，后两组沿用 Surge 权重。手选组关闭递归测速。Mihomo 使用 `url-test`，保留 TUN、GeoData 下载地址和 DNS 规则模式。Stash 单独配置节点域名解析、局域网系统 DNS 和 Fake IP 例外。
-- **账号节点**按地区和排除条件筛选，排除香港、澳门、回国、俄罗斯、`ikuuu` 和套餐信息行，保留 `广港IEPL 日本` 等中转名称。Loon 为五个账号地区各设独立的 `NameRegex` 筛选器，避免混合地区的节点通过普通地区组进入账号组。
-- **AI 选点**在 Mihomo 上只使用地区和连通性。公开 Surge 模板在三个账号地区中匹配完整标签并使用 Smart。Stash 在手选组中列出符合条件的带标签节点。Shadowrocket、Loon、Egern 和 Quantumult X 从订阅池按完整标签和排除条件筛选，前三者使用 `fallback`，Quantumult X 使用 `available`。
+- **六端账号筛选**要求至少一个 AI 标签，排除香港、澳门、回国、俄罗斯、`ikuuu` 和套餐信息行。`广港IEPL 日本 [GPT]` 等中转名称可保留。Surge 单独沿用原有节点池。
+- **AI 选点**。Mihomo 的 `AI候选` 只看地区和连通性。Surge 在三个账号地区中匹配完整标签并使用 Smart。Stash 在 `AI` 手选组中直接列出完整标签节点。Shadowrocket、Loon、Egern 和 Quantumult X 保留 `AI全解锁`，前三者使用 `fallback`，Quantumult X 使用 `available`。
 - **Quantumult X** 展开订阅时，若配置中单独指定的精确域名重复出现，只保留首次匹配的策略，避免后续订阅覆盖 GitHub API 和下载分流。
 - **QUIC 拦截规则**：Surge 和 Stash 使用 `PROTOCOL,UDP/QUIC` + `REJECT-NO-DROP`，Mihomo 自动转换为 `NETWORK,UDP` + `REJECT`，Egern 使用原生 `protocol: udp/quic` + `REJECT`，Shadowrocket/Loon 转换为 `PROTOCOL,UDP` + `REJECT`。
-- **Stash 规则**保留 8 条 `pre-matching` 提前拦截规则、41 条 URL 规则和 15 条 User-Agent 规则。匹配 HTTPS 请求的 URL 或 User-Agent 需要对相应主机启用 MITM。受 Network Extension 限制，iOS 和 tvOS 会忽略 `PROCESS-NAME`。详见 [Stash 规则类型](https://stash.wiki/rules/rule-types)。
-- **其他客户端的规则差异**见 [rules/unsupported.json](rules/unsupported.json)。Mihomo 省略上述 41 条 URL 与 15 条 User-Agent 规则。Quantumult X 不支持逻辑规则（`AND`/`OR`）、进程规则与 URL 规则。Egern 快照不含 120 条进程规则，逻辑规则以原生 `and`/`or` 表达。
-- **重写与 MITM**：URL 重写与请求头重写在 Surge、Stash、Shadowrocket、Quantumult X 和 Egern 中提供。HTTPS 重写需自行创建并信任 MITM 证书。Stash 沿用 Surge 主机列表，默认未包含 GitHub，相关 HTTPS 请求头重写只有在手动添加对应主机后才会生效。
+- **Stash 规则**保留 `pre-matching` 和含 URL、User-Agent 的规则集。[HTTP 规则](https://stash.wiki/rules/rule-types)与重写分开管理，HTTPS 内容匹配还需对应主机的 MITM。
+- **规则差异**见 [rules/unsupported.json](rules/unsupported.json)。Mihomo 省略 41 条 URL 和 15 条 User-Agent 规则。Quantumult X 省略逻辑、进程和 URL 规则。Egern 省略 120 条进程规则，逻辑规则以原生 `and`/`or` 表达。
 
 ## 参考与许可
 
